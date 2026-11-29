@@ -1139,7 +1139,8 @@ svg.sprite .eye { transform-box: fill-box; transform-origin: center; animation: 
   border-radius: 2px;
 }
 .floor .bubble { max-width: 116px; padding: 3px 7px; font-size: 8.5px; }
-.floor.is-focus .bubble { max-width: 170px; padding: 5px 9px; font-size: 11px; border-radius: 12px; }
+.floor.is-focus .bubble { max-width: 130px; padding: 5px 9px; font-size: 11px; border-radius: 12px; }
+/* 1F 왼쪽 끝 자리(피주임 24.6%)에서도 말풍선이 층 경계를 넘지 않도록 폭을 144px로 제한 (v18) */
 .agent.talk .bubble { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 .agent.p4 .bubble { background: #fbebef; color: #3d1220; }
 .agent.p0 .bubble { background: #fff1e8; }

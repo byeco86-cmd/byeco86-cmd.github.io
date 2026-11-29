@@ -18,7 +18,7 @@ SHOTS.mkdir(exist_ok=True)
 REQUIRED_LINES = [
     "🛠️ 웹앱 3F 개편", "📣 08:00 통합 브리핑", "🔗 GitHub 동기화",
     "🔍 교차 검증 완료", "💡 아이디어 제안", "💬 전략 조언",
-    "🛠️ 코드 리뷰 2건", "📈 X 실시간 트렌드", "🏃 하루 70건 응모 지원", "🌱 70건 응모 루틴 배우는 중",
+    "🛠️ 코드 리뷰 2건", "📈 X 실시간 트렌드", "🏃 하루 80건 응모 지원", "🌱 80건 응모 루틴 배우는 중",
     "🗣️ 수시 보고 체계",
     "🧾 응모 제외 · 기획·보고 전담",
 ]
@@ -157,19 +157,22 @@ def main():
           not [x for x in p1_team["duties"] if "응모" in x and "제외" not in x], p1_team["duties"])
     check("pibiseo_report_kept", "08:00" in json.dumps(p1_role, ensure_ascii=False)
           and "통합 브리핑" in p1_blob, "08:00 통합 보고 유지")
-    # 2026-11-28 v15 1F 3인 각자 하루 70건 · 합산 210건/일 (회장님 확정)
+    # 2026-11-29 v18 1F 3인 각자 하루 80건 · 합산 240건/일 (11/30부터 적용 · 회장님 확정)
     ones = {t["id"]: t for t in data["team"]}
-    check("floor1_quota_70_each",
-          all("70건" in json.dumps(ones[i], ensure_ascii=False) for i in ("p6", "p2", "p7")),
+    check("floor1_quota_80_each",
+          all("80건" in json.dumps(ones[i], ensure_ascii=False) for i in ("p6", "p2", "p7")),
           {i: ones[i]["note"] for i in ("p6", "p2", "p7")})
     f1_txt = json.dumps(fl["1"], ensure_ascii=False)
-    check("floor1_quota_210_team", "1인 하루 70건" in f1_txt and "210건" in f1_txt, fl["1"]["tasks"][:2])
+    check("floor1_quota_240_team", "1인 하루 80건" in f1_txt and "240건" in f1_txt, fl["1"]["tasks"][:2])
     check("floor1_quota_roles",
-          all("70건" in json.dumps([m for m in data["roleDetails"]["members"] if m["id"] == i][0],
-                                   ensure_ascii=False) for i in ("p6", "p2", "p7")), "역할 상세 70건")
+          all("80건" in json.dumps([m for m in data["roleDetails"]["members"] if m["id"] == i][0],
+                                   ensure_ascii=False) for i in ("p6", "p2", "p7")), "역할 상세 80건")
     ent = data["stats"]["entries"]
-    check("floor1_quota_stats", ent.get("dailyGoal") == 210 and ent.get("perPerson") == 70
-          and sum((ent.get("quota") or {}).values()) == 210, ent)
+    check("floor1_quota_stats", ent.get("dailyGoal") == 240 and ent.get("perPerson") == 80
+          and (ent.get("quota") or {}) == {"p6": 80, "p2": 80, "p7": 80}, ent)
+    # 2026-11-29 v18 1F 하루 240건 목표가 화면 문안·앱 기본값에도 남아 있는지
+    check("floor1_quota_app_240", "|| 240)" in appjs and "각 80건" in indexhtml
+          and "240건/일" in (ent.get("goalNote") or ""), ent.get("goalNote"))
     # 피주임 수시 보고 전환 · 오늘 36건(후보 풀 소진) — 정기 보고 시간이 남으면 실패
     p6_role_obj = [m for m in data["roleDetails"]["members"] if m["id"] == "p6"][0]
     p6_role_txt = json.dumps(p6_role_obj, ensure_ascii=False)
@@ -177,37 +180,46 @@ def main():
     p6_times = [r.get("time") for r in p6_role_obj.get("routine", [])]
     check("juim_susi_report", all(t in ("수시", "발표일", "08:00") for t in p6_times)
           and "정기 보고 중단" in p6_role_txt, p6_times)
-    check("juim_today_72", p6_credit.get("today") == "72건" and "72/70건" in p6_role_txt
-          and "72건" in ones["p6"]["note"], (p6_credit.get("today"), ones["p6"]["note"][:80]))
+    check("juim_today_71", p6_credit.get("today") == "71건" and "71/80건" in p6_role_txt
+          and "71건" in ones["p6"]["note"], (p6_credit.get("today"), ones["p6"]["note"][:80]))
     # 2026-11-29 v17 피주임 매일 08:00 자동 응모 루틴 세팅
     check("juim_auto_0800_v17", any(r.get("time") == "08:00" for r in p6_role_obj.get("routine", []))
           and "매일 08:00 자동 응모 루틴" in appjs
           and any(r.get("owner") == "피주임" and r.get("time") == "08:00" for r in data["routine"]),
           p6_times)
-    check("entries_today_breakdown", ent.get("today") == 111
-          and (ent.get("todayBy") or {}) == {"p6": 72, "p2": 18, "p7": 21}, ent)
+    check("entries_today_breakdown", ent.get("today") == 139
+          and (ent.get("todayBy") or {}) == {"p6": 71, "p2": 22, "p7": 46}, ent)
     # 2026-11-28 v15.1 개인별 오늘/총 누적 · 캐릭터 머리 위 숫자
     by = ent.get("byAgent") or {}
-    # 2026-11-29 v17 1F 실적 최신화 — 피주임 72 · 피사원 18/132 · 피인턴 21
-    check("entries_by_agent", by.get("p6") == {"today": 72, "total": 72}
-          and by.get("p2") == {"today": 18, "total": 132}
-          and (by.get("p7") or {}).get("today") == 21
-          and (by.get("p7") or {}).get("total") == 21, by)
-    check("entries_1f_actual_v17", ent.get("total") == 225
-          and data["stats"]["tracking"].get("entered") == 225
-          and "111" in (ent.get("todayNote") or ""), (ent.get("total"), ent.get("todayNote")))
+    # 2026-11-29 v18 11/29 현재 실적 — 피주임 71/143 · 피사원 22/149 · 피인턴 46/55
+    check("entries_by_agent", by.get("p6") == {"today": 71, "total": 143}
+          and by.get("p2") == {"today": 22, "total": 149}
+          and by.get("p7") == {"today": 46, "total": 55}, by)
+    check("entries_1f_actual_v18", ent.get("total") == 347
+          and ent.get("prev") == 208
+          and data["stats"]["tracking"].get("entered") == 347
+          and "139" in (ent.get("todayNote") or ""), (ent.get("total"), ent.get("todayNote")))
     check("no_unreported_1f_v17",
           "미보고" not in json.dumps(ent, ensure_ascii=False)
           and "미확인" not in json.dumps(ent, ensure_ascii=False), ent.get("byAgentNote"))
-    check("p7_dawn12_v16", "12건" in json.dumps(ones["p7"], ensure_ascii=False)
-          and "21건" in json.dumps(ones["p7"], ensure_ascii=False), ones["p7"]["note"])
-    check("floor1_day_total_card", "당일 누적 111건" in f1_txt and "총 누적 225건" in f1_txt,
+    check("p7_today_46_v18", "46건" in json.dumps(ones["p7"], ensure_ascii=False)
+          and "55건" in json.dumps(ones["p7"], ensure_ascii=False), ones["p7"]["note"])
+    check("floor1_day_total_card", "당일 누적 139건" in f1_txt and "총 누적 347건" in f1_txt,
           fl["1"]["tasks"][:3])
+    # 2026-11-29 v18 피사원 1일 5회 다회차 집중 실행 · 지과장 일일 보고 08:00 통합
+    p2_role = [m for m in data["roleDetails"]["members"] if m["id"] == "p2"][0]
+    p2_times = {r.get("time") for r in p2_role.get("routine", [])}
+    check("p2_five_rounds_v18", {"04:00", "10:00", "14:00", "18:00", "21:30"} <= p2_times, sorted(p2_times))
+    check("p2_jikwajang_0800_v18",
+          "지과장(ChatGPT) 일일 보고 통합 전달" in json.dumps(p2_role, ensure_ascii=False)
+          and "07:45 → 08:00" in json.dumps(p2_role, ensure_ascii=False)
+          and any(r.get("owner", "").startswith("지과장") and r.get("time") == "08:00" for r in data["routine"]),
+          [r.get("title") for r in data["routine"] if r.get("time") == "08:00"])
     check("v16_greeting_stagger", "seq * 1900" in appjs and "speak(a, lineFor(a), 2600, at)" in appjs,
           "같은 층 인사는 1.9초 간격으로 차례로")
     check("entry_badge_css", ".entry-count" in stylescss and "has-count .bubble" in stylescss,
           "styles.css 숫자 배지·말풍선 높이 조정")
-    check("version_v17", data["version"] == "v17", data["version"])
+    check("version_v18", data["version"] == "v18", data["version"])
     # 2026-11-28 21:20 피주임·피인턴 가동 전환 — 대기 표현이 데이터에 남으면 실패
     waiting_left = [name for name, obj in (("피주임", juim), ("피인턴", intern)) if "연동 대기" in json.dumps(obj, ensure_ascii=False)]
     waiting_left += [name for name, obj in (("p6 상세", [m for m in data["roleDetails"]["members"] if m["id"] == "p6"][0]),
@@ -226,7 +238,7 @@ def main():
           and '["p1", "p3", "p2", "p6"]' not in appjs,
           (relay_roles["p3"], data["credits"]["rules"][1]))
     check("bld_sign_v5", "바이코 AI 오피스" in indexhtml, "건물 간판·타이틀")
-    check("foot_v17", "바이코 AI 오피스 v17" in indexhtml and "피인턴" in indexhtml, "푸터 9명")
+    check("foot_v18", "바이코 AI 오피스 v18" in indexhtml and "피인턴" in indexhtml, "푸터 9명")
     check("title_v5", "<title>바이코 AI 오피스</title>" in indexhtml, "")
     dow_ko = ["월", "화", "수", "목", "금", "토", "일"]
     for a in data.get("awards", []):
@@ -868,15 +880,15 @@ def main():
         check("floor_visible_1", vis_1 == {"captain": False, "p1": False, "p2": True, "p4": False, "p0": False, "p3": False, "p5": False, "p6": True, "p7": True}, vis_1)
         cards_1 = page.inner_text("#floorCards")
         results.append(("floor_cards_1", cards_1[:220]))
-        check("floor_card_1", all(k in cards_1 for k in ["현장 실행·응모실", "피주임", "피사원", "1인 하루 70건 응모", "합산 210건/일", "0원 쿠폰 줍줍"]), cards_1[:160])
-        check("floor_card_1_quota_team", "하루 70건" in json.dumps(ones["p6"], ensure_ascii=False)
-              and "하루 70건" in cards_1, cards_1[:200])
+        check("floor_card_1", all(k in cards_1 for k in ["현장 실행·응모실", "피주임", "피사원", "1인 하루 80건 응모", "합산 240건/일", "0원 쿠폰 줍줍"]), cards_1[:160])
+        check("floor_card_1_quota_team", "하루 80건" in json.dumps(ones["p6"], ensure_ascii=False)
+              and "하루 80건" in cards_1, cards_1[:200])
         hud_1f = page.inner_text('#floorStack .floor[data-floor="1"] .floor-hud')
         results.append(("hud_1f", hud_1f))
-        check("floor_hud_1f_210", "210" in hud_1f and "1F" in hud_1f, hud_1f)
-        check("floor_hud_1f_day_total", "당일 누적" in hud_1f and "111" in hud_1f
-              and "총 누적" in hud_1f and "225" in hud_1f, hud_1f)
-        check("floor_card_1_day_total", "당일 누적 111건" in cards_1 and "총 누적 225건" in cards_1, cards_1[:200])
+        check("floor_hud_1f_240", "240" in hud_1f and "1F" in hud_1f, hud_1f)
+        check("floor_hud_1f_day_total", "당일 누적" in hud_1f and "139" in hud_1f
+              and "총 누적" in hud_1f and "347" in hud_1f, hud_1f)
+        check("floor_card_1_day_total", "당일 누적 139건" in cards_1 and "총 누적 347건" in cards_1, cards_1[:200])
         # 캐릭터 머리 위 개인별 응모 숫자 배지
         badges = {}
         for aid in ("p6", "p2", "p7"):
@@ -886,8 +898,8 @@ def main():
         results.append(("entry_badges", badges))
         check("map_entry_badges_1f",
               all(b["visible"] for b in badges.values())
-              and "72" in badges["p6"]["text"] and "18" in badges["p2"]["text"]
-              and "132" in badges["p2"]["text"] and "21" in badges["p7"]["text"]
+              and "71" in badges["p6"]["text"] and "22" in badges["p2"]["text"]
+              and "149" in badges["p2"]["text"] and "46" in badges["p7"]["text"]
               and "미보고" not in badges["p7"]["text"], badges)
         bb = page.locator('.floor[data-floor="1"] .agent.p6 .entry-count').bounding_box()
         tg = page.locator('.floor[data-floor="1"] .agent.p6 .agent-tag').bounding_box()
@@ -1014,7 +1026,7 @@ def main():
         check("team_grok_rendered", "Grok" in team_txt, team_txt[:120])
         check("team_juim_active", "가동 중" in team_txt and "응모·쿠폰 지원" in team_txt, team_txt[:120])
         check("team_pibiseo_scope_v14", "응모 제외" in team_txt and "토큰 절약" in team_txt, team_txt[:200])
-        check("team_1f_quota_v15", team_txt.count("하루 70건") >= 4, team_txt[:200])
+        check("team_1f_quota_v18", team_txt.count("하루 80건") >= 4, team_txt[:200])
         picker = page.eval_on_selector_all("#rolePicker button", "els => els.map(e => e.textContent.trim())")
         results.append(("role_picker", picker))
         check("role_picker_9", len(picker) == 9, picker)
@@ -1077,12 +1089,12 @@ def main():
         page.wait_for_timeout(200)
         goal_note = page.inner_text("#entryGoalNote")
         results.append(("entry_goal_note", goal_note))
-        check("entries_goal_note_v15", "각 70건" in goal_note and "210건" in goal_note
-              and "피비서" in goal_note and "72건" in goal_note, goal_note)
+        check("entries_goal_note_v18", "각 80건" in goal_note and "240건" in goal_note
+              and "피비서" in goal_note and "71건" in goal_note, goal_note)
         entries_sum = page.inner_text("#entriesSummary")
         results.append(("entries_summary", entries_sum.replace("\n", " ")))
-        check("entries_summary_goal_v17", "피주임 72" in entries_sum and "피사원 18" in entries_sum
-              and "피인턴 21" in entries_sum, entries_sum.replace("\n", " "))
+        check("entries_summary_goal_v18", "피주임 71" in entries_sum and "피사원 22" in entries_sum
+              and "피인턴 46" in entries_sum, entries_sum.replace("\n", " "))
         page.screenshot(path=str(SHOTS / "05-entries-extra.png"))
 
         # ---- 수익화 8대 트랙 렌더링 ----
