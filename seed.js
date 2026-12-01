@@ -1,7 +1,7 @@
 /* 자동 생성 파일입니다. 원본은 data.json — scripts/build-seed.py 로 다시 만듭니다. */
 window.SECRETARY_SEED = {
-  "version": "v24",
-  "updatedAt": "2026-12-01 07:55",
+  "version": "v25",
+  "updatedAt": "2026-12-02 07:55",
   "captain": {
     "name": "회장님",
     "badge": "회장님 전용",
@@ -172,7 +172,8 @@ window.SECRETARY_SEED = {
         "수시 보고·응모 결과 정리"
       ],
       "floor": "1",
-      "platform": "Pickle · @3ho8 (1F 현장 실행·응모실)"
+      "platform": "Pickle · @3ho8 (1F 현장 실행·응모실)",
+      "statusLine": "12/1 21건 · 누적 171건 · 토리유치원 08시 확인"
     },
     {
       "id": "p2",
@@ -187,7 +188,8 @@ window.SECRETARY_SEED = {
         "이 오피스 운영",
         "집안일 알람"
       ],
-      "floor": "1"
+      "floor": "1",
+      "statusLine": "금일 3건 · 누적 214건 · Npay +94원 · 체험단 105건"
     },
     {
       "id": "p7",
@@ -203,7 +205,8 @@ window.SECRETARY_SEED = {
         "자료 정리 보조"
       ],
       "floor": "1",
-      "platform": "Pickle · @5ho7 (1F 현장 실행·응모실)"
+      "platform": "Pickle · @5ho7 (1F 현장 실행·응모실)",
+      "statusLine": "12/1 18건 · 누적 125건 · 김인호 메일 20시 확인"
     }
   ],
   "pipeline": [
@@ -417,8 +420,8 @@ window.SECRETARY_SEED = {
   ],
   "stats": {
     "entries": {
-      "total": 455,
-      "prev": 452,
+      "total": 510,
+      "prev": 507,
       "today": 3,
       "todayClosed": 4,
       "perPerson": 80,
@@ -434,27 +437,27 @@ window.SECRETARY_SEED = {
         "p2": 3,
         "p7": 0
       },
-      "todayNote": "피사원 3건 (12/1 04:00 1회차 · 11/30 최종 71건 마감)",
+      "todayNote": "피사원 3건 (12/2 04:00 1회차 · 12/1 최종 55건 마감)",
       "byAgent": {
         "p6": {
           "today": 0,
-          "total": 150
+          "total": 171
         },
         "p2": {
           "today": 3,
-          "total": 198
+          "total": 214
         },
         "p7": {
           "today": 0,
-          "total": 107
+          "total": 125
         }
       },
-      "byAgentNote": "12/01 07:55 — 피주임 0/150 · 피사원 3/198 · 피인턴 0/107 (금일 3 · 총 455) · 1F 하루 목표 240건(각 80건)"
+      "byAgentNote": "12/02 07:55 — 피주임 0/171 · 피사원 3/214 · 피인턴 0/125 (금일 3 · 총 510) · 1F 하루 목표 240건(각 80건)"
     },
     "deals": {
-      "total": 39,
+      "total": 105,
       "under": 22,
-      "zero": 36,
+      "zero": 80,
       "low": 2,
       "collected": 1037,
       "applied": 18,
@@ -463,7 +466,7 @@ window.SECRETARY_SEED = {
     },
     "awards": {
       "today": 0,
-      "nextDate": "12/01",
+      "nextDate": "12/02",
       "nextCount": 3
     },
     "coupons": {
@@ -480,7 +483,7 @@ window.SECRETARY_SEED = {
       "total": 8
     },
     "tracking": {
-      "entered": 455,
+      "entered": 510,
       "resultChecked": 0,
       "wins": 0,
       "winRate": 0,
@@ -1494,6 +1497,12 @@ window.SECRETARY_SEED = {
     }
   },
   "alerts": [
+    {
+      "id": "al_v25",
+      "tag": "v25 최신화",
+      "title": "12/02 07:55 기준 1F 총 누적 510건 · 금일 3건",
+      "body": "피비서(@jei90)가 08:00 아침 브리핑과 함께 v25(하루 1회 통합 최신화)를 배포했습니다. 12/1 최종 55건(피주임 21 · 피사원 16 · 피인턴 18) 마감 후 12/2 새벽 피사원 3건이 추가돼 총 누적 510건(피주임 171 · 피사원 214 · 피인턴 125)을 달성했습니다."
+    },
     {
       "id": "al_v24",
       "tag": "v24 최신화",
