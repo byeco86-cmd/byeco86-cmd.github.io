@@ -1,7 +1,7 @@
 /* 자동 생성 파일입니다. 원본은 data.json — scripts/build-seed.py 로 다시 만듭니다. */
 window.SECRETARY_SEED = {
-  "version": "v25",
-  "updatedAt": "2026-12-02 07:55",
+  "version": "v26",
+  "updatedAt": "2026-12-03 07:55",
   "captain": {
     "name": "회장님",
     "badge": "회장님 전용",
@@ -173,7 +173,7 @@ window.SECRETARY_SEED = {
       ],
       "floor": "1",
       "platform": "Pickle · @3ho8 (1F 현장 실행·응모실)",
-      "statusLine": "12/1 21건 · 누적 171건 · 토리유치원 08시 확인"
+      "statusLine": "12/2 19건 · 누적 190건 · 토리유치원 08시 확인"
     },
     {
       "id": "p2",
@@ -189,7 +189,7 @@ window.SECRETARY_SEED = {
         "집안일 알람"
       ],
       "floor": "1",
-      "statusLine": "금일 3건 · 누적 214건 · Npay +94원 · 체험단 105건"
+      "statusLine": "금일 4건 · 누적 233건 · Npay +15원 · 체험단 61건"
     },
     {
       "id": "p7",
@@ -206,7 +206,7 @@ window.SECRETARY_SEED = {
       ],
       "floor": "1",
       "platform": "Pickle · @5ho7 (1F 현장 실행·응모실)",
-      "statusLine": "12/1 18건 · 누적 125건 · 김인호 메일 20시 확인"
+      "statusLine": "12/2 21건 · 누적 146건 · 김인호 메일 확인"
     }
   ],
   "pipeline": [
@@ -455,7 +455,7 @@ window.SECRETARY_SEED = {
       "byAgentNote": "12/02 07:55 — 피주임 0/171 · 피사원 3/214 · 피인턴 0/125 (금일 3 · 총 510) · 1F 하루 목표 240건(각 80건)"
     },
     "deals": {
-      "total": 105,
+      "total": 61,
       "under": 22,
       "zero": 80,
       "low": 2,
