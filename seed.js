@@ -1,7 +1,7 @@
 /* 자동 생성 파일입니다. 원본은 data.json — scripts/build-seed.py 로 다시 만듭니다. */
 window.SECRETARY_SEED = {
-  "version": "v26",
-  "updatedAt": "2026-12-03 07:55",
+  "version": "v27",
+  "updatedAt": "2026-12-04 07:52",
   "captain": {
     "name": "회장님",
     "badge": "회장님 전용",
@@ -420,10 +420,10 @@ window.SECRETARY_SEED = {
   ],
   "stats": {
     "entries": {
-      "total": 510,
-      "prev": 507,
-      "today": 3,
-      "todayClosed": 4,
+      "total": 645,
+      "prev": 639,
+      "today": 6,
+      "todayClosed": 74,
       "perPerson": 80,
       "dailyGoal": 240,
       "goalNote": "피주임 80 + 피사원 80 + 피인턴 80 = 240건/일 (11/30부터 적용)",
@@ -434,22 +434,22 @@ window.SECRETARY_SEED = {
       },
       "todayBy": {
         "p6": 0,
-        "p2": 3,
+        "p2": 6,
         "p7": 0
       },
-      "todayNote": "피사원 3건 (12/2 04:00 1회차 · 12/1 최종 55건 마감)",
+      "todayNote": "피사원 6건 (12/4 04:00 1회차 · 12/3 1층 최종 74건 마감)",
       "byAgent": {
         "p6": {
           "today": 0,
-          "total": 171
+          "total": 209
         },
         "p2": {
-          "today": 3,
-          "total": 214
+          "today": 6,
+          "total": 269
         },
         "p7": {
           "today": 0,
-          "total": 125
+          "total": 167
         }
       },
       "byAgentNote": "12/02 07:55 — 피주임 0/171 · 피사원 3/214 · 피인턴 0/125 (금일 3 · 총 510) · 1F 하루 목표 240건(각 80건)"
@@ -1206,6 +1206,13 @@ window.SECRETARY_SEED = {
     }
   ],
   "awards": [
+    {
+      "date": "2026-12-03",
+      "title": "BHC 뿌링클 + 콜라 1.25L",
+      "source": "환경보건포털 만족도 조사 (11/25 응모)",
+      "agent": "피사원(@jei848)",
+      "status": "당첨 확정 (비즈콘 기프티콘)"
+    },
     {
       "date": "11/30",
       "dow": "월",
