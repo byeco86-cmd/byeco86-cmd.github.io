@@ -482,13 +482,13 @@
       "total": 8
     },
     "tracking": {
-      "entered": 510,
-      "resultChecked": 0,
-      "wins": 0,
-      "winRate": 0,
-      "expectedValue": 0,
-      "received": 0,
-      "note": "당첨 0건 · 발표 확인 0건이라 당첨률 0% / 기대수익 0원으로 표기합니다."
+      "entered": 734,
+      "resultChecked": 7,
+      "wins": 7,
+      "winRate": 0.95,
+      "expectedValue": 95000,
+      "received": 7,
+      "note": "12/5 08:00 기준 누적 734건 중 7건 당첨 (식세기세제·맥날·패딩목도리2·이디야·BHC·투썸)"
     }
   },
   "entries": [
@@ -1206,7 +1206,22 @@
   ],
   "awards": [
     {
-      "date": "2026-12-03",
+      "date": "12/4",
+      "dateISO": "2026-12-04",
+      "count": 1,
+      "items": [
+        "투썸플레이스 생블루베리 요거트 생크림 · 수입식품정보마루 퀴즈(11/26 응모) · 피사원(@jei848) · 당첨 확정(비즈콘 기프티콘)"
+      ],
+      "dowAuto": true
+    },
+    {
+      "date": "12/3",
+      "dateISO": "2026-12-03",
+      "count": 1,
+      "items": [
+        "BHC 뿌링클 + 콜라 1.25L · 환경보건포털 만족도 조사(11/25 응모) · 피사원(@jei848) · 당첨 확정(비즈콘 기프티콘)"
+      ],
+      "dowAuto": true,
       "title": "BHC 뿌링클 + 콜라 1.25L",
       "source": "환경보건포털 만족도 조사 (11/25 응모)",
       "agent": "피사원(@jei848)",
