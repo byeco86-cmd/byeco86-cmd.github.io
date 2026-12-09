@@ -223,7 +223,27 @@ def main():
           "같은 층 인사는 1.9초 간격으로 차례로")
     check("entry_badge_css", ".entry-count" in stylescss and "has-count .bubble" in stylescss,
           "styles.css 숫자 배지·말풍선 높이 조정")
-    check("version_v35", data["version"] == "v35", data["version"])
+    check("version_v36", data["version"] == "v36", data["version"])
+    # 2026-12-10 v36 — 노션 「🔑 키노예 작업실」 연동 · 번호 분리(80+80) · 총 1,360건
+    k_team = {t["id"]: t for t in data["team"]}
+    check("v36_keynoye_active", k_team["k1"]["status"] == "가동 중" and k_team["k2"]["status"] == "가동 중",
+          (k_team["k1"]["status"], k_team["k2"]["status"]))
+    check("v36_keynoye_numbers", "010-3711-8587" in json.dumps(k_team["k1"], ensure_ascii=False)
+          and "010-8031-8576" in json.dumps(k_team["k2"], ensure_ascii=False),
+          (k_team["k1"].get("note", "")[:60], k_team["k2"].get("note", "")[:60]))
+    check("v36_keynoye_quota", all("80건" in json.dumps(k_team[i], ensure_ascii=False) for i in ("k1", "k2"))
+          and (ent.get("b1Quota") or {}) == {"k1": 80, "k2": 80}, ent.get("b1Quota"))
+    check("v36_entries_total", ent.get("total") == 1360
+          and (ent.get("byAgent") or {}).get("p6", {}).get("total") == 382
+          and (ent.get("byAgent") or {}).get("p2", {}).get("total") == 522
+          and (ent.get("byAgent") or {}).get("p7", {}).get("total") == 433
+          and (ent.get("byAgent") or {}).get("k1", {}).get("total") == 4, ent.get("byAgent"))
+    check("v36_keynoye1_today", ent.get("today") == 2 and (ent.get("todayBy") or {}).get("k1") == 2,
+          (ent.get("today"), ent.get("todayBy")))
+    check("v36_b1_floor", "가동 중" in json.dumps(fl["B1"], ensure_ascii=False)
+          and "010-8031-8576" in json.dumps(fl["B1"], ensure_ascii=False)
+          and "4건" in json.dumps(fl["B1"], ensure_ascii=False), fl["B1"].get("line"))
+    check("v36_keynoye_credit", all(a["state"] == "정상 가동" for a in data["credits"]["agents"] if a["id"] in ("k1", "k2")), "키노예 AI한도")
     # 2026-11-28 21:20 피주임·피인턴 가동 전환 — 대기 표현이 데이터에 남으면 실패
     waiting_left = [name for name, obj in (("피주임", juim), ("피인턴", intern)) if "연동 대기" in json.dumps(obj, ensure_ascii=False)]
     waiting_left += [name for name, obj in (("p6 상세", [m for m in data["roleDetails"]["members"] if m["id"] == "p6"][0]),
@@ -242,7 +262,7 @@ def main():
           and '["p1", "p3", "p2", "p6"]' not in appjs,
           (relay_roles["p3"], data["credits"]["rules"][1]))
     check("bld_sign_v5", "바이코 AI 오피스" in indexhtml, "건물 간판·타이틀")
-    check("foot_v35", "바이코 AI 오피스 v35" in indexhtml and "키노예1" in indexhtml, "푸터 v35·멤버 12명")
+    check("foot_v36", "바이코 AI 오피스 v36" in indexhtml and "키노예1" in indexhtml, "푸터 v36·멤버 12명")
     check("title_v5", "<title>바이코 AI 오피스</title>" in indexhtml, "")
     dow_ko = ["월", "화", "수", "목", "금", "토", "일"]
     for a in data.get("awards", []):
