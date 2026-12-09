@@ -59,6 +59,9 @@ def main():
     readme_ui = re.sub(r"<!-- legacy-titles:start -->.*?<!-- legacy-titles:end -->", "", readme, flags=re.S)
     stale = [w for w in legacy if any(w in s for s in (appjs, indexhtml, readme_ui))]
     check("no_legacy_titles", not stale, stale)
+    # 2026-12-09 v35 층 명칭 변경: 1F 작업장 · B1F 지하 키노예 응모실 (옛 층 이름은 화면 소스에 남기지 않음)
+    old_floors = [w for w in ("현장 실행·응모실", "키노예 실행실") if any(w in s for s in (appjs, indexhtml))]
+    check("no_legacy_floor_names", not old_floors, old_floors)
     # 2026-11-28 직책 개편: 피사장 → 피비서 (4F 회장·비서 기획실)
     check("new_title_pibiseo",
           all("피비서" in s for s in (appjs, indexhtml, readme_ui))
@@ -123,7 +126,8 @@ def main():
     check("floor4_name", fl["4"]["name"] == "회장·비서 기획실" and fl["4"]["short"] == "기획실", fl["4"]["name"])
     check("floor3_name", fl["3"]["name"] == "핵심 실무·개발실" and fl["3"]["short"] == "개발실", fl["3"]["name"])
     check("floor2_name", fl["2"]["name"] == "전략 검수실" and fl["2"]["short"] == "검수실", fl["2"]["name"])
-    check("floor1_name", fl["1"]["name"] == "현장 실행·응모실", fl["1"]["name"])
+    check("floor1_name", fl["1"]["name"] == "작업장" and fl["1"]["short"] == "작업장", fl["1"]["name"])
+    check("floor_b1_name", fl["B1"]["name"] == "지하 키노예 응모실" and fl["B1"]["short"] == "키노예 응모실", fl["B1"]["name"])
     check("floor3_dev_agents", fl["3"]["agents"] == ["p0", "p5"] and fl["3"]["members"] == "클부장 · 그록 차장", fl["3"])
     check("floor2_check_agents", fl["2"]["agents"] == ["p4", "p3"] and fl["2"]["members"] == "지과장 · 제미대리", fl["2"])
     check("floor1_agents", fl["1"]["agents"] == ["p6", "p2", "p7"] and fl["1"]["members"] == "피주임 · 피사원 · 피인턴", fl["1"])
@@ -666,7 +670,7 @@ def main():
         cards_all = page.eval_on_selector_all(
             "#floorCards .floor-card .fc-name", "els => els.map(e => e.textContent.trim())")
         results.append(("floor_cards_all", cards_all))
-        check("floor_cards_all", cards_all == ["회장·비서 기획실", "핵심 실무·개발실", "전략 검수실", "현장 실행·응모실"], cards_all)
+        check("floor_cards_all", cards_all == ["회장·비서 기획실", "핵심 실무·개발실", "전략 검수실", "작업장", "지하 키노예 응모실"], cards_all)
 
         # ---- 클부장·그록 차장·지과장 말풍선이 실제로 뜨는지 (최대 100초 관찰) ----
         seen = {"p0": "", "p4": "", "p5": "", "p6": ""}
@@ -880,7 +884,7 @@ def main():
         check("floor_visible_1", vis_1 == {"captain": False, "p1": False, "p2": True, "p4": False, "p0": False, "p3": False, "p5": False, "p6": True, "p7": True}, vis_1)
         cards_1 = page.inner_text("#floorCards")
         results.append(("floor_cards_1", cards_1[:220]))
-        check("floor_card_1", all(k in cards_1 for k in ["현장 실행·응모실", "피주임", "피사원", "1인 하루 80건 응모", "합산 240건/일", "0원 쿠폰 줍줍"]), cards_1[:160])
+        check("floor_card_1", all(k in cards_1 for k in ["작업장", "피주임", "피사원", "1인 하루 80건 응모", "합산 240건/일", "0원 쿠폰 줍줍"]), cards_1[:160])
         check("floor_card_1_quota_team", "하루 80건" in json.dumps(ones["p6"], ensure_ascii=False)
               and "하루 80건" in cards_1, cards_1[:200])
         hud_1f = page.inner_text('#floorStack .floor[data-floor="1"] .floor-hud')
