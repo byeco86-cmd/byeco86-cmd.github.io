@@ -134,9 +134,25 @@
       fur: "#E9C79A", furDark: "#C49A66", furLight: "#FFF8EC", cheek: "#F2B8B4",
       suit: "#6C7A8E", suitLight: "#8593A7", lapel: "#9BA9BC", trouser: "#5A6779",
       shirt: "#FFFFFF", tie: "#3F6EA8", tieStyle: "necktie"
+    },
+    /* B1F 키노예 3기 — 외부 키링 AI 앱에서 온 실행 담당 (보라·틸·자두 톤) */
+    k1: {
+      fur: "#DDD0EC", furDark: "#A794C4", furLight: "#FBF7FF", cheek: "#F0B9C8",
+      suit: "#3B2A5A", suitLight: "#4C3872", lapel: "#5E4788", trouser: "#2E2148",
+      shirt: "#FFFFFF", tie: "#C9A6E8", tieStyle: "necktie"
+    },
+    k2: {
+      fur: "#D8E7E1", furDark: "#9CB4AA", furLight: "#F8FFFC", cheek: "#F3B9BE",
+      suit: "#1F4A46", suitLight: "#2A625C", lapel: "#34756D", trouser: "#163833",
+      shirt: "#FFFFFF", tie: "#7FD6C2", tieStyle: "necktie"
+    },
+    k3: {
+      fur: "#F6DCC6", furDark: "#D2A98B", furLight: "#FFF7EF", cheek: "#F0A9A0",
+      suit: "#6A3B4E", suitLight: "#855064", lapel: "#9A6076", trouser: "#522C3B",
+      shirt: "#FFFFFF", tie: "#F2C46A", tieStyle: "necktie"
     }
   };
-  var EAR = { captain: "tiger", p1: "shiba", p2: "rabbit", p0: "bear", p4: "fox", p3: "squirrel", p5: "wolf", p6: "penguin", p7: "hamster" };
+  var EAR = { captain: "tiger", p1: "shiba", p2: "rabbit", p0: "bear", p4: "fox", p3: "squirrel", p5: "wolf", p6: "penguin", p7: "hamster", k1: "cat", k2: "mouse", k3: "hamster" };
 
   /* 직급별 수트 디테일 — 라펠·조끼·단추·포켓스퀘어·커프스 (회장님 호랑이는 별도 룩 유지) */
   var SUIT = {
@@ -147,7 +163,10 @@
     p3: { lapel: "notch", vest: true, db: false, sheen: "#8FD1CB", pin: "pearl", square: "#E7F5F3", squareEdge: "#7FBFB9", cuff: "#C9E4E0", watch: null, buttons: "silver" },
     p6: { lapel: "shawl", vest: false, db: false, sheen: "#4E6E96", pin: null, square: "#FFFFFF", squareEdge: "#CFDCEA", cuff: "#DCE7F3", watch: null, buttons: "pale" },
     p2: { lapel: "notch", vest: false, db: false, sheen: "#6FA3D2", pin: null, square: null, cuff: "#CFE3F5", watch: null, buttons: "pale" },
-    p7: { lapel: "notch", vest: false, db: false, sheen: "#AEBBCA", pin: null, square: null, cuff: "#DCE3EC", watch: null, buttons: "pale" }
+    p7: { lapel: "notch", vest: false, db: false, sheen: "#AEBBCA", pin: null, square: null, cuff: "#DCE3EC", watch: null, buttons: "pale" },
+    k1: { lapel: "peak", vest: false, db: false, sheen: "#C9B6E4", pin: "gold", square: "#F3ECFB", squareEdge: "#B49CD6", cuff: "#D9C8EE", watch: null, buttons: "silver" },
+    k2: { lapel: "notch", vest: false, db: false, sheen: "#8FC9BC", pin: "silver", square: "#E6F5F0", squareEdge: "#8FBDB2", cuff: "#CFE8E1", watch: null, buttons: "silver" },
+    k3: { lapel: "shawl", vest: false, db: false, sheen: "#E0A9B8", pin: "pearl", square: "#FBEDF1", squareEdge: "#C08E9C", cuff: "#EBCBD3", watch: null, buttons: "pale" }
   };
   var PIN_COL = { gold: "#E9C46A", silver: "#D2DCE6", pale: "#DFF7EE", pearl: "#FBF3F7" };
   var BTN_COL = { gold: "#E2BC5C", silver: "#C2CCD6", pale: "#5D6B80" };
@@ -296,6 +315,20 @@
         '<circle cx="36.3" cy="18.4" r="3.8" fill="' + a.fur + '"/>' +
         '<circle cx="36.3" cy="18.6" r="1.9" fill="' + (a.cheek || "#F0B9B4") + '" opacity=".85"/>';
     }
+    if (kind === "cat") {
+      /* 고양이 — 부드러운 삼각 귀 (B1F 키노예1) */
+      return '<path d="M20.2 21.8 15.4 8.6l10.4 6.1z" fill="' + a.fur + '"/>' +
+        '<path d="M20.1 19.2l-2.8-6.8 5.4 3.2z" fill="' + a.furLight + '"/>' +
+        '<path d="M35.8 21.8 40.6 8.6l-10.4 6.1z" fill="' + a.fur + '"/>' +
+        '<path d="M35.9 19.2l2.8-6.8-5.4 3.2z" fill="' + a.furLight + '"/>';
+    }
+    if (kind === "mouse") {
+      /* 생쥐 — 동그란 큰 귀 (B1F 키노예2) */
+      return '<circle cx="17.4" cy="15.6" r="6.1" fill="' + a.fur + '"/>' +
+        '<circle cx="17.4" cy="15.8" r="3.3" fill="' + (a.cheek || "#F2B8B4") + '" opacity=".8"/>' +
+        '<circle cx="38.6" cy="15.6" r="6.1" fill="' + a.fur + '"/>' +
+        '<circle cx="38.6" cy="15.8" r="3.3" fill="' + (a.cheek || "#F2B8B4") + '" opacity=".8"/>';
+    }
     /* squirrel */
     return '<path d="M19.4 20.6L16.2 11.2l6.6 3.7z" fill="' + a.fur + '"/>' +
       '<path d="M19.9 18.3l-1.5-4.4 3 1.7z" fill="' + a.furLight + '"/>' +
@@ -315,6 +348,16 @@
     if (kind === "penguin") {
       /* 펭귄 — 짧은 꽁지 */
       return '<path d="M38.4 56.6c3.6 1.2 5.6 3.4 5.4 6.2-2.6-.6-4.8-2.2-6.2-4.4z" fill="' + a.furDark + '"/>';
+    }
+    if (kind === "cat") {
+      /* 고양이 — 왼쪽으로 살짝 감긴 가는 꼬리 */
+      return '<path d="M17.8 58.2c-4.4 1.0-6.6 3.8-6.0 7.4.5 3.0 3.2 4.6 6.0 4.0" fill="none" stroke="' + a.fur + '"' +
+        ' stroke-width="3.2" stroke-linecap="round"/>';
+    }
+    if (kind === "mouse") {
+      /* 생쥐 — 가느다란 꼬리 */
+      return '<path d="M17.9 59.0c-5.0.4-7.8 3.0-7.6 6.8" fill="none" stroke="' + a.fur + '"' +
+        ' stroke-width="2.2" stroke-linecap="round" opacity=".9"/>';
     }
     if (kind === "squirrel") {
       return '<path d="M39.8 61.4c4.6-.2 7.6-3 7.8-7 .2-3.6-2.2-6.4-5-6.2-2.2.2-3.4 2.4-2.6 4.2.6 1.4 2.4 1.6 3.3.5" fill="none" stroke="' + a.furDark + '" stroke-width="7.4" stroke-linecap="round"/>' +
@@ -799,6 +842,8 @@
   function renderFloors() {
     var stack = $("#floorStack");
     if (!stack || !data.floors) return;
+    var countChip = $("#floorCountChip");
+    if (countChip) countChip.textContent = data.floors.length + "개 층 가동";
     stack.innerHTML = data.floors.map(function (f) {
       return '<div class="floor tone-' + esc(f.tone) + '" data-floor="' + esc(f.id) + '"' +
         ' role="button" tabindex="0" aria-label="' + esc(f.label + " " + f.name + " 보기") + '">' +
@@ -1590,7 +1635,10 @@
       "1": ['<span class="hud-tile day">📅 당일 누적 <b>' + ((s.entries && s.entries.today) || 0) + '</b>건</span>',
         '<span class="hud-tile">🎟️ 총 누적 <b>' + ((s.entries && s.entries.total) || 0) + '</b>건</span>',
         '<span class="hud-tile">🎯 1F <b>' + ((s.entries && s.entries.dailyGoal) || 240) + '</b>건/일</span>',
-        '<span class="hud-tile">🎫 0원 쿠폰 <b>' + ((s.coupons && s.coupons.zero) || 0) + '</b>종</span>']
+        '<span class="hud-tile">🎫 0원 쿠폰 <b>' + ((s.coupons && s.coupons.zero) || 0) + '</b>종</span>'],
+      "B1": ['<span class="hud-tile">🔑 키노예 <b>3</b>기 편입</span>',
+        '<span class="hud-tile">🎟️ 분산 응모 <b>대기</b></span>',
+        '<span class="hud-tile">💳 결제·발송 <b>없음</b></span>']
     }[f.id] || [];
     return '<div class="floor-hud">' + tiles.join("") + '</div>';
   }
@@ -1812,7 +1860,8 @@
     "4": [[46, 74], [57, 78], [66, 72], [52, 82]],
     "3": [[24, 76], [36, 80], [64, 74], [75, 78]],
     "2": [[38, 78], [50, 74], [60, 80], [45, 84]],
-    "1": [[44, 78], [56, 74], [66, 80], [50, 84]]
+    "1": [[44, 78], [56, 74], [66, 80], [50, 84]],
+    "B1": [[34, 76], [50, 80], [66, 75], [42, 84]]
   };
   /* 좌표는 바닥 배경 이미지에 그려진 3D 책상·의자 위치에 맞춰 둡니다 (책상 앞·옆에 서는 구도)
      · 4F 회장님은 대형 책상 앞 러그 위, 피비서는 구석 자기 책상 자리
@@ -1821,7 +1870,8 @@
     captain: [68.3, 78.4], p1: [39.0, 76.9],
     p0: [33.0, 60.0], p5: [63.4, 67.0],
     p4: [34.0, 60.0], p3: [67.0, 72.2],
-    p6: [28.0, 68.0], p2: [50.0, 69.0], p7: [73.3, 76.5]
+    p6: [28.0, 68.0], p2: [50.0, 69.0], p7: [73.3, 76.5],
+    k1: [31.0, 74.0], k2: [50.0, 79.0], k3: [69.0, 74.5]
   };
   /* 각자 자기 자리 곁 바닥 여백을 오가며 걷습니다 — 2F·3F 중앙 라운지 테이블·스툴과
      4F 회장님 책상, 1F 3인 데스크를 지나지 않도록 캐릭터마다 손으로 잡은 좌표입니다. */
@@ -1834,7 +1884,10 @@
     p3: [[67.0, 72.2], [63.8, 74.6], [68.4, 74.0], [64.6, 69.9]],
     p6: [[28.0, 68.0], [24.6, 70.4], [31.4, 69.6], [26.4, 67.6]],
     p2: [[50.0, 69.0], [46.4, 71.2], [53.6, 70.2], [48.6, 68.0]],
-    p7: [[73.3, 76.5], [72.2, 75.2], [77.0, 76.2], [74.0, 78.4]]
+    p7: [[73.3, 76.5], [72.2, 75.2], [77.0, 76.2], [74.0, 78.4]],
+    k1: [[31.0, 74.0], [27.8, 77.4], [35.4, 76.4], [29.6, 71.8]],
+    k2: [[50.0, 79.0], [46.2, 81.4], [54.0, 80.4], [48.8, 77.5]],
+    k3: [[69.0, 74.5], [66.0, 77.4], [72.6, 76.6], [67.4, 72.2]]
   };
   var LINES = {
     captain: ["👑 최종 의사결정 대기", "📣 08:00 브리핑 확인", "🏛️ 4F 기획실 상주", "⚡ 릴레이 보고 수신"],
@@ -1845,7 +1898,10 @@
     p3: ["🔎 리서치 정리 중", "🗓️ 일정표 업데이트", "🎟️ 체험단 조사", "🩺 의료기기 브리핑"],
     p6: ["🏃 하루 80건 응모 지원", "🗣️ 수시 보고 체계", "⚙️ 매일 08:00 자동 응모 루틴", "✅ 검증 통과 건 실행"],
     p2: ["🎯 하루 80건 응모 중", "☕ 0원 쿠폰 줍줍", "✅ 사전 검증 게이트", "📊 시장 조사 중"],
-    p7: ["🌱 80건 응모 루틴 배우는 중", "📋 후보 목록 정리 중", "🌙 오늘 46건 · 총 55건", "☕ 1F 자리 익히는 중"]
+    p7: ["🌱 80건 응모 루틴 배우는 중", "📋 후보 목록 정리 중", "🌙 오늘 46건 · 총 55건", "☕ 1F 자리 익히는 중"],
+    k1: ["🔑 경품·설문 분산 응모", "🎟️ 0원·무인증 후보만", "📨 결과 1F에 넘김", "🚫 결제·인증 건 제외"],
+    k2: ["🔍 쇼핑 가격 감시 중", "🧾 구독 정리 목록", "🎫 0원 쿠폰 알림", "💳 결제는 승인 후"],
+    k3: ["🗂️ 잔무·자료 정리", "🔁 막힌 경로 대체 시도", "🧰 1F 백업 대기", "📝 결과 회신 준비"]
   };
   var FLOOR_LINES = {
     "4": {
@@ -1864,6 +1920,11 @@
       p2: ["🎯 하루 80건 응모 중", "☕ 0원 쿠폰 줍줍", "✅ 사전 검증 게이트", "📊 시장 조사 중"],
       p6: ["🏃 하루 80건 응모 지원", "🗣️ 수시 보고 체계", "⚙️ 매일 08:00 자동 응모 루틴", "✅ 검증 통과 건 실행"],
       p7: ["🌱 80건 응모 루틴 배우는 중", "📋 후보 목록 정리 중", "🌙 오늘 46건 · 총 55건", "☕ 1F 자리 익히는 중"]
+    },
+    "B1": {
+      k1: ["🔑 경품·설문 분산 응모", "🎟️ 0원·무인증 후보만", "📨 결과 1F에 넘김", "🚫 결제·인증 건 제외"],
+      k2: ["🔍 쇼핑 가격 감시 중", "🧾 구독 정리 목록", "🎫 0원 쿠폰 알림", "💳 결제는 승인 후"],
+      k3: ["🗂️ 잔무·자료 정리", "🔁 막힌 경로 대체 시도", "🧰 1F 백업 대기", "📝 결과 회신 준비"]
     }
   };
 
@@ -2084,13 +2145,17 @@
     }, delay || 0);
   }
 
-  /* 층 높이(flex-grow)와 같은 비율로 엘리베이터 카 위치 계산 */
-  var FLOOR_IDS = ["4", "3", "2", "1"];
+  /* 층 높이(flex-grow)와 같은 비율로 엘리베이터 카 위치 계산 — 층 목록은 data.floors 순서를 따릅니다 */
+  function floorIds() {
+    return ((data && data.floors) || []).map(function (f) { return f.id; });
+  }
   function carTop(id) {
     if (id === "all") return "calc(50% - 15px)";
-    var grows = FLOOR_IDS.map(function (x) { return x === id ? 3.2 : 0.62; });
+    var ids = floorIds();
+    var i = ids.indexOf(id);
+    if (i < 0) return "calc(50% - 15px)";
+    var grows = ids.map(function (x) { return x === id ? 3.2 : 0.62; });
     var total = grows.reduce(function (s, g) { return s + g; }, 0);
-    var i = FLOOR_IDS.indexOf(id);
     var pre = grows.slice(0, i).reduce(function (s, g) { return s + g; }, 0);
     var frac = (pre + grows[i] / 2) / total;
     return "calc(" + (frac * 100).toFixed(2) + "% - 15px)";
@@ -2125,7 +2190,7 @@
     var chip = $("#floorChip");
     if (chip) {
       var f = state.floor === "all" ? null : floorById(state.floor);
-      chip.textContent = f ? "🏢 " + f.label + " " + (f.short || f.name) : "🏢 전체 4개 층";
+      chip.textContent = f ? "🏢 " + f.label + " " + (f.short || f.name) : "🏢 전체 " + ((data.floors && data.floors.length) || 4) + "개 층";
     }
   }
 
@@ -2136,8 +2201,11 @@
     var arrow = $("#epArrow");
     var car = $("#shaftCar");
     if (!panel || !floorEl) return;
-    var rank = { "1": 1, "2": 2, "3": 3, "4": 4, all: 2.5 };
-    var up = rank[to] > rank[from];
+    var rank = { all: 2.5 };
+    var ids = floorIds();
+    rank.all = (ids.length + 1) / 2;
+    ids.forEach(function (x, i) { rank[x] = ids.length - i; });
+    var up = (rank[to] || 0) > (rank[from] || 0);
     window.clearTimeout(rideTimer);
     panel.classList.remove("is-arrived");
     panel.classList.add("is-riding");
@@ -2145,8 +2213,10 @@
     if (arrow) arrow.textContent = up ? "▲" : "▼";
     var steps = [];
     if (from !== "all" && to !== "all") {
-      var a = parseInt(from, 10), b = parseInt(to, 10);
-      for (var n = a; n !== b; n += (b > a ? 1 : -1)) steps.push(String(n));
+      var ia = ids.indexOf(from), ib = ids.indexOf(to);
+      if (ia >= 0 && ib >= 0) {
+        for (var n = ia; n !== ib; n += (ib > ia ? 1 : -1)) steps.push(ids[n]);
+      }
     }
     steps.push(to);
     var i = 0;
@@ -2201,7 +2271,7 @@
     if (!silent) {
       haptic(10);
       var f = state.floor === "all" ? null : floorById(state.floor);
-      toast(f ? "🛗 " + f.label + " " + f.name + " 도착" : "🏢 4개 층 전체 보기");
+      toast(f ? "🛗 " + f.label + " " + f.name + " 도착" : "🏢 " + ((data.floors && data.floors.length) || 4) + "개 층 전체 보기");
     }
   }
 

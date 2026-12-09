@@ -84,15 +84,15 @@
         <div class="mh-row">
           <div class="mh-title">
             <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span>LIVE · 바이코 본부</span>
-            <h2>4층 오피스</h2>
+            <h2>4층 + 지하 1층 오피스</h2>
           </div>
           <span class="chip chip-clock" id="clockChip">🕘 --:--</span>
         </div>
         <p class="mh-desc">층을 누르면 엘리베이터로 이동 · 캐릭터를 누르면 지금 하는 일을 알려 줘요.</p>
         <div class="status-chips">
-          <span class="chip chip-green"><span class="live-dot" aria-hidden="true"></span>4개 층 가동</span>
+          <span class="chip chip-green"><span class="live-dot" aria-hidden="true"></span><span id="floorCountChip">5개 층 가동</span></span>
           <span class="chip" id="onCount">👥 9명 ON</span>
-          <span class="chip chip-floor" id="floorChip">🏢 전체 4개 층</span>
+          <span class="chip chip-floor" id="floorChip">🏢 전체 5개 층</span>
         </div>
         <p class="map-roster" id="mapRoster">회장님 · 피비서 · 클부장 · 그록 차장 · 지과장 · 제미대리 · 피주임 · 피사원 · 피인턴</p>
       </div>
@@ -118,11 +118,12 @@
           <button class="seg-btn floor-btn" type="button" data-floor="3" aria-pressed="false">3F</button>
           <button class="seg-btn floor-btn" type="button" data-floor="2" aria-pressed="false">2F</button>
           <button class="seg-btn floor-btn" type="button" data-floor="1" aria-pressed="false">1F</button>
+          <button class="seg-btn floor-btn" type="button" data-floor="B1" aria-pressed="false">B1</button>
         </div>
       </div>
 
       <div class="stage-wrap">
-        <div class="office-stage style-basic" id="officeStage" aria-label="4층 AI 오피스 건물">
+        <div class="office-stage style-basic" id="officeStage" aria-label="지상 4층 · 지하 1층 AI 오피스 건물">
           <div class="bld-roof" aria-hidden="true">
             <span class="bld-sign">🏢 바이코 AI 오피스</span>
             <span class="roof-lights"><i></i><i></i><i></i></span>
@@ -130,7 +131,7 @@
           <div class="bld-body">
             <div class="bld-shaft" aria-hidden="true">
               <span class="shaft-rail"></span>
-              <span class="shaft-stops"><i data-stop="4"></i><i data-stop="3"></i><i data-stop="2"></i><i data-stop="1"></i></span>
+              <span class="shaft-stops"><i data-stop="4"></i><i data-stop="3"></i><i data-stop="2"></i><i data-stop="1"></i><i data-stop="B1"></i></span>
               <span class="shaft-car" id="shaftCar">ALL</span>
             </div>
             <div class="bld-floors" id="floorStack"></div>
@@ -143,7 +144,7 @@
       <div class="sec-title-row"><h3 class="sec-title">지금 이 층에서는</h3><span class="muted-sm" id="floorCardsHint">층을 눌러 자세히</span></div>
       <div class="floor-cards" id="floorCards"></div>
 
-      <p class="foot-note">4개 층 · 멤버 <span id="botCount">9</span>명 · 오늘 처리 <strong id="todayCount">–</strong>건 · 데이터는 이 기기에 저장됩니다</p>
+      <p class="foot-note">5개 층 · 멤버 <span id="botCount">12</span>명 · 오늘 처리 <strong id="todayCount">–</strong>건 · 데이터는 이 기기에 저장됩니다</p>
     </section>
 
     <!-- ================= 회의실 ================= -->
