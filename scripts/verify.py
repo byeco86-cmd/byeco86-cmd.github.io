@@ -263,6 +263,14 @@ def main():
           (relay_roles["p3"], data["credits"]["rules"][1]))
     check("bld_sign_v5", "바이코 AI 오피스" in indexhtml, "건물 간판·타이틀")
     check("foot_v36", "바이코 AI 오피스 v36" in indexhtml and "키노예1" in indexhtml, "푸터 v36·멤버 12명")
+    check("v36_icons", all(f"icon-{n}.png?v=36b" in indexhtml for n in (192, 512))
+          and "icon-192.png?v=36b" in (ROOT / "manifest.json").read_text(encoding="utf-8"), "아이콘·파비콘 경로")
+    try:
+        from PIL import Image as _Im2
+        _sizes = [(_Im2.open(ROOT / f"icon-{n}.png").size == (n, n)) for n in (192, 512)]
+    except Exception:
+        _sizes = [False]
+    check("v36_icon_sizes", all(_sizes), _sizes)
     check("title_v5", "<title>바이코 AI 오피스</title>" in indexhtml, "")
     dow_ko = ["월", "화", "수", "목", "금", "토", "일"]
     for a in data.get("awards", []):
