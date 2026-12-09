@@ -197,6 +197,8 @@ html[data-theme="dark"] .logo {
   box-shadow: 0 6px 14px -9px #000;
 }
 .logo svg { width: 34px; height: 34px; display: block; }
+.logo { overflow: hidden; }
+.logo .logo-img { width: 100%; height: 100%; display: block; object-fit: cover; }
 
 .brand-text { min-width: 0; }
 .brand-text h1 {
