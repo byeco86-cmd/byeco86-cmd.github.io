@@ -86,12 +86,13 @@
      ------------------------------------------------------------ */
   /* ------------------------------------------------------------
      캐릭터 — 정장 입은 귀여운 동물 8명 (고퀄 SVG)
-     회장님 호랑이·블랙 3피스+골드타이·금메달 / 피비서 시바견·네이비 / 피사원 토끼·블루 / 클부장 곰·에스프레소+골드타이
+     회장님 백호·블랙 3피스+골드타이·금메달 / 피비서 시바견·네이비 / 피사원 토끼·블루 / 클부장 곰·에스프레소+골드타이
      지과장 여우·딥 버건디(와인)+모노클 / 제미대리 다람쥐·슬레이트 틸 / 그록 차장 검은 늑대·딥슬레이트+아이스블루 / 피주임 펭귄·턱시도
      ------------------------------------------------------------ */
   var PALETTE = {
     captain: {
-      fur: "#E8933F", furDark: "#B5652A", furLight: "#FFF6EA", stripe: "#2E2620",
+      fur: "#F2EFE8", furDark: "#C9C3B8", furLight: "#FFFFFF", stripe: "#6B6B74",
+      earInner: "#EBC0BD", nose: "#E2A3A1", brow: "#3F3F48", outline: "rgba(70,70,80,.30)",
       suit: "#1C1B20", suitLight: "#2B2A31", trouser: "#14131A",
       shirt: "#FBFCFE", tie: "#D4A94A", tieStyle: "necktie"
     },
@@ -261,10 +262,10 @@
     if (kind === "tiger") {
       /* 둥근 귀 + 귀 안쪽 줄무늬 */
       return '<circle cx="19.6" cy="19.2" r="4.6" fill="' + a.fur + '"/>' +
-        '<circle cx="19.6" cy="19.4" r="2.3" fill="' + a.furLight + '"/>' +
+        '<circle cx="19.6" cy="19.4" r="2.3" fill="' + (a.earInner || a.furLight) + '"/>' +
         '<path d="M19.6 15.2v2.2" stroke="' + a.stripe + '" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>' +
         '<circle cx="36.4" cy="19.2" r="4.6" fill="' + a.fur + '"/>' +
-        '<circle cx="36.4" cy="19.4" r="2.3" fill="' + a.furLight + '"/>' +
+        '<circle cx="36.4" cy="19.4" r="2.3" fill="' + (a.earInner || a.furLight) + '"/>' +
         '<path d="M36.4 15.2v2.2" stroke="' + a.stripe + '" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>';
     }
     if (kind === "shiba") {
@@ -446,7 +447,7 @@
 
     /* 귀 · 머리 */
     s.push(earsSvg(kind, a) +
-      '<ellipse cx="28" cy="28.2" rx="14.2" ry="13.4" fill="' + a.fur + '" stroke="rgba(38,44,54,.10)" stroke-width=".8"/>' +
+      '<ellipse cx="28" cy="28.2" rx="14.2" ry="13.4" fill="' + a.fur + '" stroke="' + (a.outline || "rgba(38,44,54,.10)") + '" stroke-width=".8"/>' +
       '<ellipse cx="22.4" cy="21.4" rx="5.6" ry="3.8" fill="#fff" opacity=".16"/>');
     if (kind === "tiger") {
       /* 이마·관자놀이 굵은 줄무늬 (카리스마) */
@@ -500,8 +501,8 @@
 
     /* 눈 (깜빡임) — 호랑이는 치켜뜬 눈매 · 짙은 눈썹 · 늑대는 차가운 푸른 눈 */
     if (kind === "tiger") {
-      s.push('<path d="M18.4 19.3 25 22.3 24.6 23.1 18.2 21.6z" fill="#231A12"/>' +
-        '<path d="M37.6 19.3 31 22.3 31.4 23.1 37.8 21.6z" fill="#231A12"/>' +
+      s.push('<path d="M18.4 19.3 25 22.3 24.6 23.1 18.2 21.6z" fill="' + (a.brow || "#231A12") + '"/>' +
+        '<path d="M37.6 19.3 31 22.3 31.4 23.1 37.8 21.6z" fill="' + (a.brow || "#231A12") + '"/>' +
         '<g class="eye">' +
         '<ellipse cx="22.4" cy="26.6" rx="2.9" ry="2.05" transform="rotate(14 22.4 26.6)" fill="#2B2118"/>' +
         '<circle cx="21.2" cy="25.9" r=".55" fill="#fff"/>' +
@@ -533,7 +534,7 @@
         '<ellipse cx="17.8" cy="32.2" rx="2.4" ry="1.5" fill="#E9817A" opacity=".22"/>' +
         '<ellipse cx="38.2" cy="32.2" rx="2.4" ry="1.5" fill="#E9817A" opacity=".22"/>');
     } else {
-      s.push('<path d="M26.7 30c.4-1.2 2.2-1.2 2.6 0 .4 1-.6 1.9-1.3 1.9s-1.7-.9-1.3-1.9z" fill="#3A2A22"/>' +
+      s.push('<path d="M26.7 30c.4-1.2 2.2-1.2 2.6 0 .4 1-.6 1.9-1.3 1.9s-1.7-.9-1.3-1.9z" fill="' + (a.nose || "#3A2A22") + '"/>' +
         '<path d="M28 31.9v1.4" stroke="#3A2A22" stroke-width=".85" stroke-linecap="round"/>' +
         (kind === "tiger"
           ? '<path d="M26.2 33.7h3.6" stroke="#3A2A22" stroke-width="1.15" stroke-linecap="round"/>' +
