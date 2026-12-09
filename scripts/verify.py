@@ -223,7 +223,7 @@ def main():
           "같은 층 인사는 1.9초 간격으로 차례로")
     check("entry_badge_css", ".entry-count" in stylescss and "has-count .bubble" in stylescss,
           "styles.css 숫자 배지·말풍선 높이 조정")
-    check("version_v18", data["version"] == "v18", data["version"])
+    check("version_v35", data["version"] == "v35", data["version"])
     # 2026-11-28 21:20 피주임·피인턴 가동 전환 — 대기 표현이 데이터에 남으면 실패
     waiting_left = [name for name, obj in (("피주임", juim), ("피인턴", intern)) if "연동 대기" in json.dumps(obj, ensure_ascii=False)]
     waiting_left += [name for name, obj in (("p6 상세", [m for m in data["roleDetails"]["members"] if m["id"] == "p6"][0]),
@@ -242,7 +242,7 @@ def main():
           and '["p1", "p3", "p2", "p6"]' not in appjs,
           (relay_roles["p3"], data["credits"]["rules"][1]))
     check("bld_sign_v5", "바이코 AI 오피스" in indexhtml, "건물 간판·타이틀")
-    check("foot_v18", "바이코 AI 오피스 v18" in indexhtml and "피인턴" in indexhtml, "푸터 9명")
+    check("foot_v35", "바이코 AI 오피스 v35" in indexhtml and "키노예1" in indexhtml, "푸터 v35·멤버 12명")
     check("title_v5", "<title>바이코 AI 오피스</title>" in indexhtml, "")
     dow_ko = ["월", "화", "수", "목", "금", "토", "일"]
     for a in data.get("awards", []):
