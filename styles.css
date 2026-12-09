@@ -747,11 +747,15 @@ html[data-theme="dark"] .office-stage.style-clay { background: linear-gradient(1
 .floor.tone-green .floor-scene { background-image: url("floor-1f.webp"); }
 /* B1F 지하 키노예실 — 1F 장면을 보랏빛으로 어둡게 깔아 지하 느낌만 냅니다 (이미지 추가 없음) */
 .floor.tone-violet .floor-scene {
-  background-image: linear-gradient(180deg, rgba(40, 30, 68, .50), rgba(22, 16, 40, .64)), url("floor-1f.webp");
+  background-image: linear-gradient(180deg, #7d6cad, #4d3f78), url("floor-1f.webp");
+  background-blend-mode: multiply, normal;
 }
 .office-stage.style-clay .floor.tone-violet .floor-scene {
-  background-image: linear-gradient(180deg, rgba(40, 30, 68, .38), rgba(22, 16, 40, .54)), url("clay-1f.webp");
+  background-image: linear-gradient(180deg, #8d7cbb, #5b4c88), url("clay-1f.webp");
+  background-blend-mode: multiply, normal;
 }
+/* 지하층은 바닥 비네팅을 연보라로 낮춰 장면이 뜨지 않게 */
+.floor.tone-violet::after { background: linear-gradient(0deg, rgba(240, 236, 255, .20), transparent); }
 html[data-theme="dark"] .floor.tone-violet:not(.is-dim) .floor-scene {
   filter: brightness(.92) saturate(.9);
 }
