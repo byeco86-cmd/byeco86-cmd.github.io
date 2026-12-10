@@ -223,29 +223,29 @@ def main():
           "같은 층 인사는 1.9초 간격으로 차례로")
     check("entry_badge_css", ".entry-count" in stylescss and "has-count .bubble" in stylescss,
           "styles.css 숫자 배지·말풍선 높이 조정")
-    check("version_v37", data["version"] == "v37", data["version"])
-    # 2026-12-10 v37 — 08:00 하루 1회 정기 최신화 · 키노예2 첫 24건 · 총 1,433건
+    check("version_v38", data["version"] == "v38", data["version"])
+    # 2026-12-10 v38 — 20:38 노션 키노예 작업실 재집계 · 키노예1 18 · 키노예2 22 · 총 1,445건
     k_team = {t["id"]: t for t in data["team"]}
-    check("v37_keynoye_active", k_team["k1"]["status"] == "가동 중" and k_team["k2"]["status"] == "가동 중",
+    check("v38_keynoye_active", k_team["k1"]["status"] == "가동 중" and k_team["k2"]["status"] == "가동 중",
           (k_team["k1"]["status"], k_team["k2"]["status"]))
-    check("v37_keynoye_numbers", "010-3711-8587" in json.dumps(k_team["k1"], ensure_ascii=False)
+    check("v38_keynoye_numbers", "010-3711-8587" in json.dumps(k_team["k1"], ensure_ascii=False)
           and "010-8031-8576" in json.dumps(k_team["k2"], ensure_ascii=False),
           (k_team["k1"].get("note", "")[:60], k_team["k2"].get("note", "")[:60]))
-    check("v37_keynoye_quota", all("80건" in json.dumps(k_team[i], ensure_ascii=False) for i in ("k1", "k2"))
+    check("v38_keynoye_quota", all("80건" in json.dumps(k_team[i], ensure_ascii=False) for i in ("k1", "k2"))
           and (ent.get("b1Quota") or {}) == {"k1": 80, "k2": 80}, ent.get("b1Quota"))
-    check("v37_entries_total", ent.get("total") == 1433
+    check("v38_entries_total", ent.get("total") == 1445
           and (ent.get("byAgent") or {}).get("p6", {}).get("total") == 382
           and (ent.get("byAgent") or {}).get("p2", {}).get("total") == 530
           and (ent.get("byAgent") or {}).get("p7", {}).get("total") == 474
-          and (ent.get("byAgent") or {}).get("k1", {}).get("total") == 4
-          and (ent.get("byAgent") or {}).get("k2", {}).get("total") == 24, ent.get("byAgent"))
-    check("v37_today_total", ent.get("today") == 34 and (ent.get("todayBy") or {}).get("p2") == 8
-          and (ent.get("todayBy") or {}).get("k1") == 2 and (ent.get("todayBy") or {}).get("k2") == 24,
+          and (ent.get("byAgent") or {}).get("k1", {}).get("total") == 18
+          and (ent.get("byAgent") or {}).get("k2", {}).get("total") == 22, ent.get("byAgent"))
+    check("v38_today_total", ent.get("today") == 44 and (ent.get("todayBy") or {}).get("p2") == 8
+          and (ent.get("todayBy") or {}).get("k1") == 16 and (ent.get("todayBy") or {}).get("k2") == 20,
           (ent.get("today"), ent.get("todayBy")))
-    check("v37_b1_floor", "가동 중" in json.dumps(fl["B1"], ensure_ascii=False)
+    check("v38_b1_floor", "가동 중" in json.dumps(fl["B1"], ensure_ascii=False)
           and "010-8031-8576" in json.dumps(fl["B1"], ensure_ascii=False)
-          and "24건" in json.dumps(fl["B1"], ensure_ascii=False), fl["B1"].get("line"))
-    check("v37_keynoye_credit", all(a["state"] == "정상 가동" for a in data["credits"]["agents"] if a["id"] in ("k1", "k2")), "키노예 AI한도")
+          and "40건" in json.dumps(fl["B1"], ensure_ascii=False), fl["B1"].get("line"))
+    check("v38_keynoye_credit", all(a["state"] == "정상 가동" for a in data["credits"]["agents"] if a["id"] in ("k1", "k2")), "키노예 AI한도")
     # 2026-11-28 21:20 피주임·피인턴 가동 전환 — 대기 표현이 데이터에 남으면 실패
     waiting_left = [name for name, obj in (("피주임", juim), ("피인턴", intern)) if "연동 대기" in json.dumps(obj, ensure_ascii=False)]
     waiting_left += [name for name, obj in (("p6 상세", [m for m in data["roleDetails"]["members"] if m["id"] == "p6"][0]),
@@ -264,9 +264,10 @@ def main():
           and '["p1", "p3", "p2", "p6"]' not in appjs,
           (relay_roles["p3"], data["credits"]["rules"][1]))
     check("bld_sign_v5", "바이코 AI 오피스" in indexhtml, "건물 간판·타이틀")
-    check("foot_v37", "바이코 AI 오피스 v37" in indexhtml and "키노예1" in indexhtml, "푸터 v37·멤버 12명")
-    check("v37_icons", all(f"icon-{n}.png?v=37a" in indexhtml for n in (192, 512))
-          and "icon-192.png?v=37a" in (ROOT / "manifest.json").read_text(encoding="utf-8"), "아이콘·파비콘 경로")
+    check("foot_v38", "바이코 AI 오피스 v38" in indexhtml and "키노예1" in indexhtml, "푸터 v38·멤버 12명")
+    _man = (ROOT / "manifest.json").read_text(encoding="utf-8")
+    check("v38_icons", "icon-192.png?v=38a" in indexhtml
+          and all(f"icon-{n}.png?v=38a" in _man for n in (192, 512)), "아이콘·파비콘 경로")
     try:
         from PIL import Image as _Im2
         _sizes = [(_Im2.open(ROOT / f"icon-{n}.png").size == (n, n)) for n in (192, 512)]

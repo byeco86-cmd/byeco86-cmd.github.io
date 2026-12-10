@@ -1644,7 +1644,7 @@
         '<span class="hud-tile">🎫 0원 쿠폰 <b>' + ((s.coupons && s.coupons.zero) || 0) + '</b>종</span>'],
       "B1": ['<span class="hud-tile">🔑 <b>2</b>기 가동 · 1기 예정</span>',
         '<span class="hud-tile">🎯 하루 <b>80</b>건씩</span>',
-        '<span class="hud-tile">🎟️ 키노예1 <b>4</b>건 완료</span>',
+        '<span class="hud-tile">🎟️ 키노예1 <b>18</b> · 키노예2 <b>22</b>건 완료</span>',
         '<span class="hud-tile">💳 결제·발송 <b>없음</b></span>']
     }[f.id] || [];
     return '<div class="floor-hud">' + tiles.join("") + '</div>';
