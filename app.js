@@ -831,9 +831,11 @@
     renderRoles();
     renderGates();
     renderMoney();
-    var count = data.stats && data.stats.entries ? data.stats.entries.total : "–";
+    // 맵 하단 푸터는 '오늘 처리' 건수를 보여 줍니다(누적 아님).
+    var todayCount = data.stats && data.stats.entries && data.stats.entries.today !== undefined
+      ? data.stats.entries.today : "–";
     var todayEl = $("#todayCount");
-    if (todayEl) todayEl.textContent = count;
+    if (todayEl) todayEl.textContent = todayCount;
   }
 
   function floorById(id) {
@@ -1642,9 +1644,9 @@
         '<span class="hud-tile">🎟️ 총 누적 <b>' + ((s.entries && s.entries.total) || 0) + '</b>건</span>',
         '<span class="hud-tile">🎯 신규 B1 <b>' + ((s.entries && s.entries.b1Quota) ? ((s.entries.b1Quota.k1 || 0) + (s.entries.b1Quota.k2 || 0)) : 0) + '</b>건/일</span>',
         '<span class="hud-tile">🎫 0원 쿠폰 <b>' + ((s.coupons && s.coupons.zero) || 0) + '</b>종</span>'],
-      "B1": ['<span class="hud-tile">🔑 <b>2</b>기 가동 · 1기 예정</span>',
+      "B1": ['<span class="hud-tile">🔑 <b>3</b>기 가동 · 노션 연결</span>',
         '<span class="hud-tile">🎯 하루 <b>80</b>건씩</span>',
-        '<span class="hud-tile">🎟️ 키노예1 <b>18</b> · 키노예2 <b>22</b>건 완료</span>',
+        '<span class="hud-tile">🎟️ 키노예1 <b>42</b> · 키노예2 <b>22</b> · 키노예3 <b>8</b>건</span>',
         '<span class="hud-tile">💳 결제·발송 <b>없음</b></span>']
     }[f.id] || [];
     return '<div class="floor-hud">' + tiles.join("") + '</div>';
