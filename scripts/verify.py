@@ -223,8 +223,8 @@ def main():
           "같은 층 인사는 1.9초 간격으로 차례로")
     check("entry_badge_css", ".entry-count" in stylescss and "has-count .bubble" in stylescss,
           "styles.css 숫자 배지·말풍선 높이 조정")
-    check("version_v40", data["version"] == "v40", data["version"])
-    # 2026-12-12 v40 — 08:00 아침 정기 최신화 · 피주임 412 · 피사원 592 · 피인턴 601 · B1 72 · 총 1,696건 · 당첨 8건
+    check("version_v41", data["version"] == "v41", data["version"])
+    # 2026-12-13 v41 — 08:00 아침 정기 최신화 · 피주임 425 · 피사원 633 · 피인턴 645 · B1 77 · 총 1,799건 · 당첨 8건
     k_team = {t["id"]: t for t in data["team"]}
     check("v39_keynoye_active", k_team["k1"]["status"] == "가동 중" and k_team["k2"]["status"] == "가동 중",
           (k_team["k1"]["status"], k_team["k2"]["status"]))
@@ -235,24 +235,24 @@ def main():
           and (ent.get("b1Quota") or {}) == {"k1": 80, "k2": 80}, ent.get("b1Quota"))
     _by = ent.get("byAgent") or {}
     _sum = sum((_by.get(i) or {}).get("total", 0) for i in ("p6", "p2", "p7", "k1", "k2", "k3")) + 19
-    check("v40_entries_total", ent.get("total") == 1696
-          and _by.get("p6", {}).get("total") == 412
-          and _by.get("p2", {}).get("total") == 592
-          and _by.get("p7", {}).get("total") == 601
-          and _by.get("k1", {}).get("total") == 42
+    check("v41_entries_total", ent.get("total") == 1799
+          and _by.get("p6", {}).get("total") == 425
+          and _by.get("p2", {}).get("total") == 633
+          and _by.get("p7", {}).get("total") == 645
+          and _by.get("k1", {}).get("total") == 47
           and _by.get("k2", {}).get("total") == 22
           and _by.get("k3", {}).get("total") == 8, _by)
-    check("v40_entries_sum", _sum == ent.get("total"), _sum)
-    check("v40_prev_plus_today", (ent.get("prev") or 0) + (ent.get("today") or 0) == ent.get("total"),
+    check("v41_entries_sum", _sum == ent.get("total"), _sum)
+    check("v41_prev_plus_today", (ent.get("prev") or 0) + (ent.get("today") or 0) == ent.get("total"),
           (ent.get("prev"), ent.get("today"), ent.get("total")))
-    check("v40_today_total", ent.get("today") == 28 and (ent.get("todayBy") or {}).get("p2") == 11
-          and (ent.get("todayBy") or {}).get("k1") == 17 and (ent.get("todayBy") or {}).get("k2") == 0
+    check("v41_today_total", ent.get("today") == 2 and (ent.get("todayBy") or {}).get("p2") == 2
+          and (ent.get("todayBy") or {}).get("k1") == 0 and (ent.get("todayBy") or {}).get("k2") == 0
           and (ent.get("todayBy") or {}).get("k3") == 0,
           (ent.get("today"), ent.get("todayBy")))
-    check("v40_b1_floor", "가동 중" in json.dumps(fl["B1"], ensure_ascii=False)
+    check("v41_b1_floor", "가동 중" in json.dumps(fl["B1"], ensure_ascii=False)
           and "010-8031-8576" in json.dumps(fl["B1"], ensure_ascii=False)
-          and "72건" in json.dumps(fl["B1"], ensure_ascii=False), fl["B1"].get("line"))
-    check("v40_keynoye_credit", all(a["state"] == "정상 가동" for a in data["credits"]["agents"] if a["id"] in ("k1", "k2", "k3")), "키노예 AI한도")
+          and "77건" in json.dumps(fl["B1"], ensure_ascii=False), fl["B1"].get("line"))
+    check("v41_keynoye_credit", all(a["state"] == "정상 가동" for a in data["credits"]["agents"] if a["id"] in ("k1", "k2", "k3")), "키노예 AI한도")
     # 2026-11-28 21:20 피주임·피인턴 가동 전환 — 대기 표현이 데이터에 남으면 실패
     waiting_left = [name for name, obj in (("피주임", juim), ("피인턴", intern)) if "연동 대기" in json.dumps(obj, ensure_ascii=False)]
     waiting_left += [name for name, obj in (("p6 상세", [m for m in data["roleDetails"]["members"] if m["id"] == "p6"][0]),
@@ -271,14 +271,14 @@ def main():
           and '["p1", "p3", "p2", "p6"]' not in appjs,
           (relay_roles["p3"], data["credits"]["rules"][1]))
     check("bld_sign_v5", "바이코 AI 오피스" in indexhtml, "건물 간판·타이틀")
-    check("foot_v40", "바이코 AI 오피스 v40" in indexhtml and "키노예1" in indexhtml, "푸터 v40·멤버 12명")
+    check("foot_v41", "바이코 AI 오피스 v41" in indexhtml and "키노예1" in indexhtml, "푸터 v41·멤버 12명")
     # 2026-12-12 v40 — 맵 하단 푸터가 누적이 아니라 오늘 건수를 쓰는지(회귀 방지)
     check("footer_today_count", "entries.today !== undefined" in appjs and "data.stats.entries.total : \"–\"" not in appjs,
           "맵 하단 '오늘 처리' = today")
-    check("v40_b1_hud", "키노예1 <b>42</b>" in appjs and "키노예3 <b>8</b>" in appjs, "B1 HUD 숫자")
+    check("v41_b1_hud", "키노예1 <b>47</b>" in appjs and "키노예3 <b>8</b>" in appjs, "B1 HUD 숫자")
     _man = (ROOT / "manifest.json").read_text(encoding="utf-8")
-    check("v40_icons", "icon-192.png?v=40a" in indexhtml
-          and all(f"icon-{n}.png?v=40a" in _man for n in (192, 512)), "아이콘·파비콘 경로")
+    check("v41_icons", "icon-192.png?v=41a" in indexhtml
+          and all(f"icon-{n}.png?v=41a" in _man for n in (192, 512)), "아이콘·파비콘 경로")
     try:
         from PIL import Image as _Im2
         _sizes = [(_Im2.open(ROOT / f"icon-{n}.png").size == (n, n)) for n in (192, 512)]
