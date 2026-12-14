@@ -1631,6 +1631,8 @@
   /* 층별 모니터 HUD */
   function floorHud(f) {
     var s = data.stats || {};
+    var by = (s.entries && s.entries.byAgent) || {};
+    var kt = function (id) { return (by[id] && by[id].total) || 0; };
     var pend = pendingDecisions().length;
     var tiles = {
       "4": ['<span class="hud-tile">📣 08:00 브리핑 <b>✓</b></span>',
@@ -1646,7 +1648,7 @@
         '<span class="hud-tile">🎫 0원 쿠폰 <b>' + ((s.coupons && s.coupons.zero) || 0) + '</b>종</span>'],
       "B1": ['<span class="hud-tile">🔑 <b>3</b>기 가동 · 노션 연결</span>',
         '<span class="hud-tile">🎯 하루 <b>80</b>건씩</span>',
-        '<span class="hud-tile">🎟️ 키노예1 <b>70</b> · 키노예2 <b>22</b> · 키노예3 <b>8</b>건</span>',
+        '<span class="hud-tile">🎟️ 키노예1 <b>' + kt("k1") + '</b> · 키노예2 <b>' + kt("k2") + '</b> · 키노예3 <b>' + kt("k3") + '</b>건</span>',
         '<span class="hud-tile">💳 결제·발송 <b>없음</b></span>']
     }[f.id] || [];
     return '<div class="floor-hud">' + tiles.join("") + '</div>';
