@@ -2885,3 +2885,18 @@ html[data-theme="dark"] body {
 }
 html[data-theme="dark"] .foot-note strong,
 html[data-theme="dark"] .mh-desc { color: #cdbea9; }
+
+/* v44 — 새로 만든 앱 링크 · 구글 캘린더 일정 */
+a.mini-row { color: inherit; text-decoration: none; }
+a.mini-row:active { transform: scale(.995); }
+.sched-list { display: grid; gap: 9px; }
+.sched-day { padding: 10px 12px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line-soft); }
+.sd-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.sd-date { font-size: 12.5px; font-weight: 850; color: var(--ink); }
+.sd-count { font-size: 11px; font-weight: 750; color: var(--muted); }
+.sd-items { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.sd-items li { display: flex; align-items: baseline; gap: 8px; font-size: 12px; color: var(--ink); }
+.sd-time { flex: 0 0 86px; font-size: 11.5px; font-weight: 800; color: var(--accent-deep); }
+.sd-title { flex: 1; min-width: 0; }
+.sd-src { flex: 0 0 auto; font-size: 10.5px; color: var(--muted); }
+html[data-theme="dark"] .sd-time { color: #9fb6d8; }

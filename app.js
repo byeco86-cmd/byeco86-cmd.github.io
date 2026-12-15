@@ -815,6 +815,8 @@
     renderChain();
     renderRoster();
     renderFloorCards();
+    renderApps();
+    renderSchedule();
     renderPipeline();
     renderLogs();
     renderMemos();
@@ -1074,7 +1076,8 @@
         label: "🏆 오늘 당첨 확인",
         value: s.awards.today,
         unit: "건",
-        sub: "다음 발표 " + s.awards.nextDate + " · " + s.awards.nextCount + "건"
+        sub: "다음 발표 " + s.awards.nextDate +
+          (s.awards.nextCount ? " · " + s.awards.nextCount + "건" : " · 확인 예정")
       },
       {
         label: "🎫 0원 쿠폰",
@@ -1167,6 +1170,41 @@
       '<div class="mr-sub">' + (total - done) + '개 · 청소기 · 세탁 · 아이 책 정리</div></div>' +
       '<span class="mr-val">' + (total - done) + '개</span></div>');
     mini.innerHTML = rows.join("");
+  }
+
+  /* 새로 만든 앱 — 레알 마드리드 매치보드(PWA) · 바이코 알람 미니앱 */
+  function renderApps() {
+    var box = $("#appMini");
+    if (!box || !data.apps) return;
+    box.innerHTML = data.apps.map(function (a) {
+      var own = String(a.url || "").indexOf("pickle://") === 0;
+      return '<a class="mini-row" href="' + esc(a.url) + '"' +
+        (own ? "" : ' target="_blank" rel="noopener"') + '>' +
+        '<span class="mr-dot blue"></span>' +
+        '<div class="mr-main"><div class="mr-title">' + esc((a.icon || "") + " " + a.name) + '</div>' +
+        '<div class="mr-sub">' + esc(a.desc) + '</div></div>' +
+        '<span class="mr-val">' + esc(a.badge || "앱") + ' ›</span></a>';
+    }).join("");
+  }
+
+  /* 오늘·이번 주 일정 — 구글 캘린더 2계정(byeco86 · jykim) 조회값 */
+  function renderSchedule() {
+    var box = $("#scheduleList");
+    if (!box || !data.schedule || !data.schedule.days) return;
+    var stamp = $("#scheduleStamp");
+    if (stamp) stamp.textContent = data.schedule.updatedAt + " · " + data.schedule.sources;
+    var note = $("#scheduleNote");
+    if (note) note.textContent = data.schedule.note || "";
+    box.innerHTML = data.schedule.days.map(function (day) {
+      return '<div class="sched-day">' +
+        '<div class="sd-head"><span class="sd-date">' + esc(day.label || day.date) + '</span>' +
+        '<span class="sd-count">' + (day.items || []).length + '건</span></div>' +
+        '<ul class="sd-items">' + (day.items || []).map(function (it) {
+          return '<li><span class="sd-time">' + esc(it.time) + '</span>' +
+            '<span class="sd-title">' + esc(it.title) + '</span>' +
+            '<span class="sd-src">' + esc(it.src || "") + '</span></li>';
+        }).join("") + '</ul></div>';
+    }).join("");
   }
 
   function renderCalendar() {
