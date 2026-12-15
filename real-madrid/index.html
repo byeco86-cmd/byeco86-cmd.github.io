@@ -1536,7 +1536,7 @@
         (isRes ? '<span class="score-box ' + esc(m.outcome || '') + '">' + esc(m.score) + '</span>' : '') +
       '</div>' +
       '<div class="mc-bot">' +
-        '<span class="mc-venue">' + (m.venue ? '📍 ' + esc(m.venue) : (isRes ? '경기 종료' : '구장 미정')) + '</span>' +
+        '<span class="mc-venue">' + (m.venue ? '📍 ' + esc(m.venue) : (isRes ? '' : '구장 미정')) + '</span>' +
         '<span class="mc-tail">' + tail + '<span class="chev" aria-hidden="true">›</span></span>' +
       '</div>' +
       (isRes && m.scorers ? '<div class="mc-scorers">⚽ ' + esc(m.scorers) + '</div>' : '') +
