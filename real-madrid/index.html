@@ -1375,7 +1375,10 @@
     'Raúl Asencio': '아센시오', 'Raul Asencio': '아센시오',
     'Gonzalo García': '곤살로 가르시아', 'Gonzalo Garcia': '곤살로 가르시아',
     'Thibaut Courtois': '쿠르투아',
-    'Espi': '에스피'
+    'Espi': '에스피',
+    'Carlos Espí': '에스피',
+    'Yan Diomande': '디오망데',
+    'Diomande': '디오망데'
   };
 
   /* ── 상태 ───────────────────────────────────────────────────────────── */
@@ -1747,9 +1750,16 @@
     if (p === 'G' || p === 'GK') return 0;
     if (p.slice(-2) === '-L') return -1;
     if (p.slice(-2) === '-R') return 1;
-    if (p.charAt(0) === 'L') return -1;
-    if (p.charAt(0) === 'R') return 1;
+    if (p.charAt(0) === 'L') return -2;
+    if (p.charAt(0) === 'R') return 2;
     return 0;
+  }
+
+  /* '23'' · '45+3'' → 정렬용 숫자 */
+  function minValue(s) {
+    var m = /(\d+)(?:\+(\d+))?/.exec(String(s || ''));
+    if (!m) return 9999;
+    return Number(m[1]) + (m[2] ? Number(m[2]) / 100 : 0);
   }
 
   function buildRows(team) {
@@ -1814,7 +1824,8 @@
   function benchHtml(team) {
     var bench = (team.players || []).filter(function (p) { return !p.st; });
     if (!bench.length) return '';
-    var ins = bench.filter(function (p) { return p.in; });
+    var ins = bench.filter(function (p) { return p.in; })
+      .sort(function (a, b) { return minValue(a.in) - minValue(b.in); });
     var rest = bench.filter(function (p) { return !p.in; });
     var html = '<div class="lu-sec-head"><h4>후보선수</h4><span class="muted-sm">교체 투입 ' + ins.length + '명 · 대기 ' + rest.length + '명</span></div>' +
       '<div class="lu-bench">';
@@ -1884,11 +1895,14 @@
     var lines = [];
     if (lu) {
       lu.teams.forEach(function (t) {
-        var list = [];
+        var goals = [];
         (t.players || []).forEach(function (p) {
-          if (p.g && p.g.length) list.push(playerName(p) + ' ' + p.g.join('·'));
+          (p.g || []).forEach(function (mn) { goals.push({ name: playerName(p), min: mn }); });
         });
-        if (list.length) lines.push({ team: teamKoName(t.name), txt: list.join(', ') });
+        goals.sort(function (a, b) { return minValue(a.min) - minValue(b.min); });
+        if (goals.length) {
+          lines.push({ team: teamKoName(t.name), txt: goals.map(function (g) { return g.name + ' ' + g.min; }).join(', ') });
+        }
       });
     }
     if (!lines.length && fallback) lines.push({ team: '', txt: fallback });
