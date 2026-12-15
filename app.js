@@ -1054,6 +1054,10 @@
     var box = $("#statGrid");
     if (!box) return;
     var s = data.stats;
+    /* 12/15 14:25 지시(4시간마다 각 50건)처럼 일일 목표 기준이 바뀌면 이 라벨을 씁니다. */
+    var b1Goal = (s.entries && s.entries.b1QuotaLabel)
+      ? s.entries.b1QuotaLabel
+      : "B1 하루 " + (((s.entries && s.entries.b1Quota) ? (s.entries.b1Quota.k1 || 0) + (s.entries.b1Quota.k2 || 0) : 0)) + "건 목표";
     var cards = [
       {
         cls: "accent",
@@ -1061,8 +1065,7 @@
         value: s.entries.total,
         unit: "건",
         sub: "이전 누적 " + s.entries.prev + " + 오늘 " + s.entries.today + " · 1F 하루 " +
-          ((s.entries && s.entries.dailyGoal) || 240) + "건(중복 대조용) + B1 하루 " +
-          (((s.entries && s.entries.b1Quota) ? (s.entries.b1Quota.k1 || 0) + (s.entries.b1Quota.k2 || 0) : 0)) + "건 목표" +
+          ((s.entries && s.entries.dailyGoal) || 240) + "건(중복 대조용) + " + b1Goal +
           quotaBrief(s.entries)
       },
       {
