@@ -1,450 +1,1258 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>레알 마드리드 매치보드</title>
 <meta name="description" content="레알 마드리드 경기 일정·결과·시즌 순위·주요 뉴스를 한국시간(KST) 기준으로 한 화면에서 보는 매치보드" />
-<meta name="theme-color" content="#0c1324" />
-<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#eef1f5" />
+<link rel="manifest" href="manifest.json?v=2" />
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="apple-touch-icon" href="icon-192.png" sizes="192x192" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="레알 마드리드" />
-<style>
-  :root {
-    --bg: #f6f4ee;
-    --surface: #ffffff;
-    --surface-2: #efece3;
-    --navy: #0c1324;
-    --navy-2: #182b5c;
-    --gold: #b98f1f;
-    --gold-soft: rgba(198, 156, 44, 0.14);
-    --text: #141824;
-    --muted: #666d7e;
-    --line: rgba(14, 29, 64, 0.1);
-    --win: #15803d;
-    --draw: #b45309;
-    --loss: #b91c1c;
-    --ucl: #1d4ed8;
-    --liga: #b91c1c;
-    --copa: #7e22ce;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #080f21;
-      --surface: #101b36;
-      --surface-2: #172547;
-      --navy: #0a1329;
-      --navy-2: #15254d;
-      --gold: #e4bd54;
-      --gold-soft: rgba(228, 189, 84, 0.16);
-      --text: #f3f5fa;
-      --muted: #98a3bc;
-      --line: rgba(255, 255, 255, 0.1);
-      --win: #4ade80;
-      --draw: #fbbf24;
-      --loss: #f87171;
-      --ucl: #60a5fa;
-      --liga: #f87171;
-      --copa: #c084fc;
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script>
+  /* 첫 페인트 전에 테마를 정해 깜빡임을 막는다 */
+  try {
+    var savedTheme = localStorage.getItem('rm_board_theme_v1');
+    if (savedTheme !== 'dark' && savedTheme !== 'light') {
+      savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
     }
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  } catch (e) { /* 저장소를 못 쓰면 라이트로 */ }
+</script>
+<style>
+  /* ============================================================
+     레알 마드리드 매치보드 · 모바일 앱 셸
+     바이코 AI 오피스와 같은 토큰·라운드·그림자·탭바 감각
+     ============================================================ */
+  :root {
+    --bg: #eef1f5;
+    --bg-2: #f6f8fb;
+    --bg-3: #e3e8ef;
+    --card: #ffffff;
+    --card-2: #f7f9fc;
+    --line: #e2e7ef;
+    --line-soft: #eef1f6;
+    --ink: #18202b;
+    --ink-2: #4b5768;
+    --muted: #818d9d;
+    --accent: #41618f;
+    --accent-deep: #2f4a72;
+    --accent-soft: #edf2f9;
+    --accent-line: #d6e1f0;
+    --navy: #12203f;
+    --navy-2: #1e3563;
+    --gold: #b8862f;
+    --gold-soft: #fbf2df;
+    --gold-line: #eed7a8;
+    --green: #2c8460;
+    --green-soft: #e8f4ed;
+    --green-line: #cbe5d6;
+    --blue: #386a99;
+    --blue-soft: #e9f0f8;
+    --blue-line: #d2e1ef;
+    --red: #bf4f3a;
+    --red-soft: #fbede8;
+    --red-line: #f1d2c7;
+    --copa: #7c4a99;
+    --copa-soft: #f2ecf8;
+    --copa-line: #e0d2ee;
+    --amber: #a5661c;
+    --amber-soft: #fcf0dc;
+    --amber-line: #eed7b1;
+    --glass: rgba(255, 255, 255, .84);
+    --glass-line: rgba(120, 140, 170, .18);
+
+    --radius-xl: 24px;
+    --radius-lg: 20px;
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow-sm: 0 1px 2px rgba(38, 52, 72, .05), 0 2px 8px -6px rgba(38, 52, 72, .22);
+    --shadow: 0 1px 2px rgba(38, 52, 72, .05), 0 14px 30px -22px rgba(38, 52, 72, .42);
+    --shadow-lg: 0 24px 50px -26px rgba(28, 40, 58, .42);
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+    --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+    --nav-h: 64px;
+    --hero-gold: #f3d57a;
+    --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+    color-scheme: light;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html { background: var(--bg); }
+
+  html[data-theme="dark"] {
+    --bg: #0f131c;
+    --bg-2: #161c28;
+    --bg-3: #1d2534;
+    --card: #1a2130;
+    --card-2: #202839;
+    --line: #2c3648;
+    --line-soft: #242d3d;
+    --ink: #f2f5fa;
+    --ink-2: #c3cddd;
+    --muted: #8b98ad;
+    --accent: #e3b463;
+    --accent-deep: #f2ca8b;
+    --accent-soft: #2a2418;
+    --accent-line: #46371f;
+    --navy: #0c1526;
+    --navy-2: #1a2740;
+    --gold: #d6a44e;
+    --gold-soft: #2b2315;
+    --gold-line: #4a381d;
+    --green: #72c59a;
+    --green-soft: #1b2c23;
+    --green-line: #2d4a3a;
+    --blue: #84b4dc;
+    --blue-soft: #1b2733;
+    --blue-line: #2c4256;
+    --red: #e88e79;
+    --red-soft: #35201a;
+    --red-line: #553128;
+    --copa: #c0a0dd;
+    --copa-soft: #292032;
+    --copa-line: #453253;
+    --amber: #e6b16b;
+    --amber-soft: #332617;
+    --amber-line: #523d22;
+    --glass: rgba(15, 19, 28, .82);
+    --glass-line: rgba(255, 220, 170, .09);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 8px -6px rgba(0, 0, 0, .7);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 14px 30px -22px rgba(0, 0, 0, .9);
+    --shadow-lg: 0 24px 60px -24px rgba(0, 0, 0, .95);
+    --hero-gold: #f0ca79;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 74px; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-    padding-top: env(safe-area-inset-top);
-    padding-bottom: calc(26px + env(safe-area-inset-bottom));
-    -webkit-text-size-adjust: 100%;
+    min-height: 100vh;
+    background:
+      radial-gradient(120% 46% at 50% -10%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 62%),
+      linear-gradient(180deg, #f3f6fa, #e8edf3 82%), var(--bg);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: -0.15px;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+    transition: background-color .3s ease, color .3s ease;
   }
-  .wrap {
-    max-width: 820px;
+  html[data-theme="dark"] body {
+    background:
+      radial-gradient(120% 46% at 50% -10%, rgba(72, 92, 130, .28), rgba(72, 92, 130, 0) 62%),
+      linear-gradient(180deg, #131926, #0d1119 82%), var(--bg);
+    background-attachment: fixed;
+  }
+  button, textarea, input { font-family: inherit; }
+  button { cursor: pointer; color: inherit; touch-action: manipulation; border: 0; background: none; }
+  a { color: inherit; }
+  h1, h2, h3, h4, p, ul, ol { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .hidden { display: none !important; }
+
+  /* ---------------- app shell ---------------- */
+  .app {
+    width: 100%;
+    max-width: 460px;
     margin: 0 auto;
-    padding: 14px 14px 0;
+    padding: 0 14px calc(var(--nav-h) + 30px + env(safe-area-inset-bottom));
+    min-height: 100vh;
   }
-  /* Hero */
-  .hero {
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
-    color: #fff;
-    border-radius: 18px;
-    padding: 18px 18px 16px;
+
+  .live-dot {
     position: relative;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green);
+    display: inline-block;
+    flex: 0 0 7px;
+  }
+  .live-dot::after {
+    content: "";
+    position: absolute; inset: -3px;
+    border-radius: 50%;
+    border: 2px solid var(--green);
+    opacity: 0;
+    animation: livePing 2.4s ease-out infinite;
+  }
+  .live-dot.gold { background: var(--hero-gold); }
+  .live-dot.gold::after { border-color: var(--hero-gold); }
+  @keyframes livePing {
+    0% { transform: scale(.6); opacity: .55; }
+    80%, 100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  /* ---------------- topbar ---------------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 -14px;
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    background: var(--glass);
+    -webkit-backdrop-filter: saturate(1.6) blur(16px);
+    backdrop-filter: saturate(1.6) blur(16px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  .topbar.is-scrolled {
+    border-bottom-color: var(--glass-line);
+    box-shadow: 0 10px 24px -22px rgba(30, 44, 64, .5);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .logo {
+    width: 42px; height: 42px;
+    flex: 0 0 42px;
+    border-radius: 14px;
+    display: grid; place-items: center;
+    background: linear-gradient(155deg, #1c3157, #0e1a31);
+    border: 1px solid rgba(228, 189, 84, .34);
+    box-shadow: 0 6px 14px -9px rgba(20, 34, 62, .75), inset 0 1px 0 rgba(255, 255, 255, .12);
     overflow: hidden;
-    border: 1px solid rgba(228, 189, 84, 0.35);
-    box-shadow: 0 10px 26px rgba(8, 15, 33, 0.22);
+  }
+  .logo-img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .brand-text { min-width: 0; }
+  .brand-text h1 {
+    font-size: 17px;
+    font-weight: 850;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    display: flex; align-items: center; gap: 6px;
+    margin-top: 1px;
+    font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+
+  .icon-btn {
+    position: relative;
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    font-size: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: transform .15s var(--ease-out), background .2s ease;
+  }
+  .icon-btn:active { transform: scale(.92); }
+  .icon-btn.sm { width: 34px; height: 34px; border-radius: 11px; font-size: 13px; box-shadow: none; }
+  .icon-btn.accent {
+    color: #fff7ea;
+    background: linear-gradient(160deg, #5b7fae, #35547e);
+    border-color: #46648c;
+    box-shadow: 0 8px 16px -9px rgba(45, 70, 105, .85);
+  }
+  .icon-btn.is-loading span { display: inline-block; animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .icon-btn[disabled] { opacity: .65; }
+
+  /* ---------------- views ---------------- */
+  main { padding-top: 4px; }
+  .view { animation: viewIn .32s var(--ease-out) both; }
+  .view[hidden] { display: none; }
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .sec-head { margin: 8px 2px 14px; }
+  .sec-head h2 { font-size: 23px; font-weight: 850; letter-spacing: -0.7px; line-height: 1.25; }
+  .sec-head p { margin-top: 4px; font-size: 12.5px; color: var(--muted); font-weight: 500; line-height: 1.5; }
+  .sec-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 20px 2px 10px; }
+  .sec-title { font-size: 16.5px; font-weight: 850; letter-spacing: -0.4px; }
+  .sec-title-row .sec-title { margin: 0; }
+  .muted-sm { font-size: 11.5px; color: var(--muted); font-weight: 600; text-align: right; }
+
+  /* ---------------- hero ---------------- */
+  .hero {
+    position: relative;
+    margin: 6px 0 14px;
+    padding: 15px 16px 16px;
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(228, 189, 84, .26), transparent 55%),
+      linear-gradient(150deg, #1e3563, #0d1830);
+    color: #fff;
+    border: 1px solid rgba(228, 189, 84, .34);
+    box-shadow: 0 18px 34px -24px rgba(12, 22, 45, .95), inset 0 1px 0 rgba(255, 255, 255, .1);
+    overflow: hidden;
+  }
+  html[data-theme="dark"] .hero {
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(240, 202, 121, .2), transparent 55%),
+      linear-gradient(150deg, #24334f, #101725);
+    border-color: rgba(214, 164, 78, .34);
+    box-shadow: 0 18px 40px -26px #000, inset 0 1px 0 rgba(255, 255, 255, .08);
   }
   .hero::after {
     content: "";
     position: absolute;
-    right: -28px;
-    top: -28px;
-    width: 130px;
-    height: 130px;
+    right: -34px; top: -34px;
+    width: 140px; height: 140px;
     border-radius: 50%;
-    border: 14px solid rgba(228, 189, 84, 0.14);
+    border: 14px solid rgba(228, 189, 84, .13);
     pointer-events: none;
   }
-  .hero-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: .6px;
+    color: var(--hero-gold);
   }
-  .club-badge {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: #f3d57a;
-  }
-  .btn-refresh {
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 999px;
-    padding: 7px 13px;
-    font-size: 12px;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-  }
-  .btn-refresh:active { transform: scale(0.96); }
-  .btn-refresh[disabled] { opacity: 0.6; }
-  .next-label {
-    margin-top: 12px;
-    font-size: 11px;
-    font-weight: 700;
-    color: #cbd5e1;
-    letter-spacing: 0.06em;
-  }
-  .next-match {
-    margin-top: 4px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .next-teams { font-size: 21px; font-weight: 800; line-height: 1.25; }
-  .next-meta { margin-top: 6px; font-size: 13px; color: #dbe4f3; line-height: 1.45; }
   .dday-pill {
-    font-family: 'Barlow Condensed', 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 26px;
-    font-weight: 800;
-    color: #0e1d40;
-    background: #f3d57a;
-    padding: 4px 12px;
-    border-radius: 10px;
-    line-height: 1.1;
-    white-space: nowrap;
+    flex: 0 0 auto;
+    font-size: 21px;
+    font-weight: 850;
+    letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
+    color: #101c36;
+    background: linear-gradient(160deg, #ffe49b, #f0c860);
+    padding: 3px 11px;
+    border-radius: 11px;
+    line-height: 1.15;
+    box-shadow: 0 8px 16px -10px rgba(0, 0, 0, .8);
   }
-  .hero-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero-teams {
+    margin-top: 9px;
+    font-size: 21px;
+    font-weight: 850;
+    letter-spacing: -0.6px;
+    line-height: 1.28;
+  }
+  .hero-meta {
+    margin-top: 5px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: rgba(233, 240, 250, .86);
+    line-height: 1.5;
+  }
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin-top: 13px;
+    position: relative; z-index: 1;
+  }
   .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12px;
-    font-weight: 600;
-    font-family: inherit;
-    color: #f3d57a;
-    background: rgba(243, 213, 122, 0.12);
-    border: 1px solid rgba(243, 213, 122, 0.35);
+    display: inline-flex; align-items: center; gap: 5px;
+    min-height: 32px;
+    padding: 0 12px;
     border-radius: 999px;
-    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
     text-decoration: none;
-    cursor: pointer;
+    color: rgba(255, 255, 255, .92);
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .22);
+    transition: transform .15s var(--ease-out), background .2s ease;
   }
-  .chip:active { transform: scale(0.97); }
-  .status-toast {
-    margin-top: 10px;
-    font-size: 12px;
-    color: #f3d57a;
-    line-height: 1.5;
+  .chip:active { transform: scale(.96); }
+  .chip.chip-gold {
+    color: var(--hero-gold);
+    background: rgba(243, 213, 122, .13);
+    border-color: rgba(243, 213, 122, .38);
   }
 
-  /* Install bar */
-  .install-bar {
-    margin-top: 10px;
-    background: var(--surface);
-    border: 1px dashed var(--line);
-    border-radius: 14px;
-    padding: 11px 13px;
+  /* ---------------- segmented control ---------------- */
+  .seg-scroll {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-  .install-bar b { color: var(--text); }
-  .install-bar .ib-text { flex: 1; }
-  .ib-btn {
-    border: 1px solid var(--gold);
-    background: var(--gold-soft);
-    color: var(--gold);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    border-radius: 999px;
-    padding: 6px 12px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .ib-close {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1;
-    padding: 2px 4px;
-    cursor: pointer;
-  }
-
-  /* Tabs */
-  .tabs {
-    margin-top: 14px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    background: var(--surface-2);
-    padding: 4px;
-    border-radius: 12px;
-  }
-  .tab {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    padding: 9px 4px;
-    border-radius: 9px;
-    cursor: pointer;
-  }
-  .tab.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
-
-  /* Filter pills */
-  .filters {
-    margin-top: 12px;
-    display: flex;
-    gap: 6px;
+    margin: 0 -2px 2px;
+    padding: 2px;
     overflow-x: auto;
-    padding-bottom: 2px;
     scrollbar-width: none;
   }
-  .filters::-webkit-scrollbar { display: none; }
-  .pill {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--muted);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .pill.active { background: var(--navy); color: #f3d57a; border-color: #b98f1f; }
-
-  .section-title {
-    margin: 16px 2px 8px;
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--muted);
-    letter-spacing: 0.04em;
+  .seg-scroll::-webkit-scrollbar { display: none; }
+  .seg {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
+    gap: 2px;
+    padding: 3px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    margin-bottom: 2px;
+  }
+  html[data-theme="dark"] .seg { background: var(--bg-3); }
+  .seg-btn {
+    min-height: 34px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background .2s ease, color .2s ease, box-shadow .2s ease, transform .15s var(--ease-out);
+  }
+  .seg-btn:active { transform: scale(.95); }
+  .seg-btn.is-on {
+    background: var(--card);
+    color: var(--accent-deep);
+    box-shadow: 0 2px 8px -2px rgba(60, 80, 110, .22);
   }
 
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
+  /* ---------------- match card ---------------- */
+  .match-card {
+    display: block;
+    width: 100%;
+    text-align: left;
     padding: 13px 14px;
     margin-bottom: 9px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform .15s var(--ease-out), border-color .2s ease, box-shadow .2s ease;
+    animation: cardsIn .32s var(--ease-out) both;
   }
-  .match-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .match-card:nth-child(2) { animation-delay: .03s; }
+  .match-card:nth-child(3) { animation-delay: .06s; }
+  .match-card:nth-child(4) { animation-delay: .09s; }
+  .match-card:nth-child(5) { animation-delay: .12s; }
+  @keyframes cardsIn { from { opacity: 0; transform: translateY(6px); } }
+  .match-card:active { transform: scale(.985); background: var(--card-2); }
+  .match-card.is-next { border-color: var(--gold-line); }
+
+  .mc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .badge {
-    display: inline-block;
+    display: inline-flex; align-items: center; gap: 3px;
+    flex: 0 0 auto;
     font-size: 11px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 6px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 8px;
     background: var(--gold-soft);
     color: var(--gold);
-  }
-  .badge.liga { color: var(--liga); background: rgba(185, 28, 28, 0.1); }
-  .badge.ucl { color: var(--ucl); background: rgba(29, 78, 216, 0.1); }
-  .badge.copa { color: var(--copa); background: rgba(126, 34, 206, 0.1); }
-  .badge.live { color: #fff; background: #15803d; }
-
-  .match-date {
-    font-family: 'Barlow Condensed', ui-monospace, monospace;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--muted);
-    letter-spacing: 0.02em;
+    border: 1px solid var(--gold-line);
     white-space: nowrap;
   }
-  .match-teams { margin-top: 6px; font-size: 16px; font-weight: 700; line-height: 1.35; }
-  .match-sub {
-    margin-top: 4px;
+  .badge.liga { color: var(--red); background: var(--red-soft); border-color: var(--red-line); }
+  .badge.ucl { color: var(--blue); background: var(--blue-soft); border-color: var(--blue-line); }
+  .badge.copa { color: var(--copa); background: var(--copa-soft); border-color: var(--copa-line); }
+  .mc-date {
     font-size: 12px;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    line-height: 1.5;
-  }
-  .home-tag {
-    font-size: 11px;
     font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 5px;
-    background: var(--surface-2);
-    color: var(--text);
-    white-space: nowrap;
-  }
-  .score-box {
-    font-family: 'Barlow Condensed', ui-monospace, monospace;
-    font-size: 22px;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 9px;
-    background: var(--surface-2);
-    white-space: nowrap;
-  }
-  .score-box.W { color: var(--win); }
-  .score-box.D { color: var(--draw); }
-  .score-box.L { color: var(--loss); }
-
-  /* News */
-  .news-card { cursor: pointer; transition: opacity 0.15s; }
-  .news-card.read { opacity: 0.68; }
-  .news-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    font-size: 11px;
     color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
-  .news-title { margin-top: 6px; font-size: 15px; font-weight: 700; line-height: 1.4; }
-  .news-summary { margin-top: 5px; font-size: 13px; color: var(--muted); line-height: 1.55; }
-  .news-foot {
+  .mc-mid {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
     margin-top: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
   }
-  .news-link { color: var(--gold); font-weight: 700; text-decoration: none; }
+  .mc-teams {
+    font-size: 15.5px;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+    line-height: 1.35;
+    min-width: 0;
+  }
+  .mc-teams .vs { color: var(--muted); font-size: 11.5px; font-weight: 700; margin: 0 1px; }
+  .score-box {
+    flex: 0 0 auto;
+    font-size: 17px;
+    font-weight: 850;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .2px;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: var(--bg-2);
+    border: 1px solid var(--line-soft);
+    white-space: nowrap;
+  }
+  .score-box.W { color: var(--green); background: var(--green-soft); border-color: var(--green-line); }
+  .score-box.D { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-line); }
+  .score-box.L { color: var(--red); background: var(--red-soft); border-color: var(--red-line); }
+  .mc-bot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .mc-bot .mc-venue { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mc-tail { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .home-tag {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--bg-2);
+    border: 1px solid var(--line-soft);
+    color: var(--ink-2);
+    letter-spacing: .3px;
+  }
+  .home-tag.away { color: var(--muted); }
+  .chev { color: var(--accent); font-size: 15px; font-weight: 800; line-height: 1; }
+  .mc-scorers {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--line);
+    font-size: 11.5px;
+    color: var(--ink-2);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .empty {
+    padding: 24px 16px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    margin-bottom: 9px;
+  }
+
+  /* ---------------- cards / buttons ---------------- */
+  .card {
+    padding: 15px 16px;
+    margin-bottom: 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+  .card-head h3 { min-width: 0; font-size: 15px; font-weight: 850; letter-spacing: -0.4px; line-height: 1.3; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 3px;
+    flex: 0 0 auto;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    background: var(--bg-2);
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+  }
+  .pill-gold { background: var(--gold-soft); color: var(--gold); border-color: var(--gold-line); }
+  .pill-green { background: var(--green-soft); color: var(--green); border-color: var(--green-line); }
+  .pill-blue { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-line); }
+  .pill-red { background: var(--red-soft); color: var(--red); border-color: var(--red-line); }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: 14px;
+    background: linear-gradient(150deg, #52749f, #31517a);
+    color: #f7fbff;
+    font-size: 13.5px;
+    font-weight: 800;
+    box-shadow: 0 10px 20px -12px rgba(42, 66, 99, .9);
+    transition: transform .15s var(--ease-out);
+  }
+  html[data-theme="dark"] .btn-primary { background: linear-gradient(150deg, #b8823f, #8a5a22); color: #fff6e6; }
+  .btn-primary:active { transform: scale(.97); }
+  .btn-ghost {
+    min-height: 32px;
+    padding: 0 11px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--card-2);
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 750;
+    white-space: nowrap;
+    transition: transform .15s var(--ease-out), background .2s ease;
+  }
+  .btn-ghost:active { transform: scale(.96); background: var(--bg-2); }
+
+  .foot-note {
+    margin: 16px 4px 0;
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--muted);
+    text-align: center;
+    font-weight: 600;
+  }
+  .foot-note strong { color: var(--ink-2); }
+
+  /* ---------------- news ---------------- */
+  .news-card { cursor: pointer; transition: opacity .18s ease, transform .15s var(--ease-out); }
+  .news-card:active { transform: scale(.99); }
+  .news-card.read { opacity: .66; }
+  .news-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .news-title { margin-top: 7px; font-size: 14.5px; font-weight: 800; letter-spacing: -0.35px; line-height: 1.4; }
+  .news-summary { margin-top: 5px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+  .news-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px;
+    margin-top: 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .news-link { color: var(--accent-deep); font-weight: 800; text-decoration: none; }
   .headline-row {
     display: block;
     padding: 11px 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--line-soft);
     text-decoration: none;
-    color: var(--text);
+    color: var(--ink);
   }
-  .headline-row:last-child { border-bottom: none; }
-  .headline-title { font-size: 14px; font-weight: 700; line-height: 1.4; }
-  .headline-meta { margin-top: 4px; font-size: 11px; color: var(--muted); }
+  .headline-row:first-child { padding-top: 0; }
+  .headline-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .headline-title { font-size: 13.5px; font-weight: 750; line-height: 1.42; letter-spacing: -0.3px; }
+  .headline-meta { margin-top: 4px; font-size: 11px; color: var(--muted); font-weight: 600; }
 
-  /* Standings */
-  .stat-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
-  @media (min-width: 600px) { .stat-grid { grid-template-columns: 1fr 1fr; } }
-  .stat-rank { font-size: 22px; font-weight: 800; margin: 6px 0 4px; color: var(--gold); }
+  /* ---------------- standings ---------------- */
+  .stat-list { display: grid; gap: 10px; }
+  .stat-card {
+    position: relative;
+    padding: 15px 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .stat-card.accent {
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(228, 189, 84, .22), transparent 58%),
+      linear-gradient(150deg, #1e3563, #0f1a33);
+    border-color: rgba(228, 189, 84, .3);
+    color: #f4f8ff;
+  }
+  html[data-theme="dark"] .stat-card.accent {
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(240, 202, 121, .18), transparent 58%),
+      linear-gradient(150deg, #24334f, #101725);
+  }
+  html[data-theme="dark"] .stat-card.accent .badge { background: rgba(255,255,255,.12); color: #ffe8b0; border-color: rgba(255,232,176,.3); }
+  .sc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sc-rank {
+    margin-top: 9px;
+    font-size: 27px;
+    font-weight: 850;
+    letter-spacing: -1px;
+    line-height: 1.05;
+  }
+  .stat-card.accent .sc-rank { color: #ffe19a; }
+  .sc-record { margin-top: 7px; font-size: 13px; font-weight: 750; letter-spacing: -0.3px; }
+  .sc-detail { margin-top: 4px; font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.5; }
+  .stat-card.accent .sc-detail { color: rgba(226, 236, 250, .78); }
+  .sc-note { margin-top: 11px; font-size: 11.5px; color: var(--ink-2); line-height: 1.55; font-weight: 600; }
 
-  .foot {
-    margin: 16px 2px 0;
-    font-size: 11px;
+  /* ---------------- bottom tab bar ---------------- */
+  .tabbar {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    z-index: 60;
+    width: 100%;
+    max-width: 460px;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: var(--glass);
+    -webkit-backdrop-filter: saturate(1.6) blur(18px);
+    backdrop-filter: saturate(1.6) blur(18px);
+    border-top: 1px solid var(--glass-line);
+    box-shadow: 0 -12px 30px -24px rgba(30, 44, 64, .45);
+  }
+  .tab {
+    position: relative;
+    height: 52px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    padding: 0 2px;
+    border-radius: 14px;
+    background: transparent;
     color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    transition: color .2s ease, transform .15s var(--ease-out);
+  }
+  .tab::before {
+    content: "";
+    position: absolute;
+    inset: 3px 4px;
+    border-radius: 13px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    opacity: 0;
+    transform: scale(.8);
+    transition: opacity .22s ease, transform .3s var(--ease-spring);
+  }
+  .tab:active { transform: scale(.93); }
+  .tab-ico, .tab-label { position: relative; }
+  .tab-ico { font-size: 19px; line-height: 1; transition: transform .3s var(--ease-spring); filter: grayscale(.4); opacity: .85; }
+  .tab-label { line-height: 1.1; white-space: nowrap; }
+  .tab.is-active { color: var(--accent-deep); }
+  .tab.is-active::before { opacity: 1; transform: none; }
+  .tab.is-active .tab-ico { transform: translateY(-1px) scale(1.1); filter: none; opacity: 1; }
+  .tab.is-active .tab-label { font-weight: 850; }
+
+  /* ---------------- sheet ---------------- */
+  body.is-locked { overflow: hidden; }
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(14, 20, 32, .46);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    animation: fadeIn .2s ease both;
+  }
+  .sheet-backdrop[hidden] { display: none; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .sheet {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border-radius: 26px 26px 0 0;
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    box-shadow: 0 -20px 60px -20px rgba(0, 0, 0, .5);
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: sheetUp .36s var(--ease-out) both;
+  }
+  @keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+  .sheet-grip {
+    display: block;
+    width: 40px; height: 5px;
+    margin: 9px auto 0;
+    border-radius: 999px;
+    background: var(--line);
+  }
+  .sheet-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px;
+    padding: 10px 16px 12px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .sheet-head h2 { font-size: 17px; font-weight: 850; letter-spacing: -0.4px; }
+  .sheet-body {
+    padding: 15px 16px 24px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .sheet-badge-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sheet-teams { margin-top: 10px; font-size: 19px; font-weight: 850; letter-spacing: -0.5px; line-height: 1.3; }
+  .sheet-teams .vs { color: var(--muted); font-size: 13px; font-weight: 700; }
+  .sheet-score {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 10px;
+    padding: 6px 16px;
+    border-radius: 12px;
+    font-size: 24px;
+    font-weight: 850;
+    font-variant-numeric: tabular-nums;
+    background: var(--bg-2);
+    border: 1px solid var(--line-soft);
+  }
+  .sheet-score.W { color: var(--green); background: var(--green-soft); border-color: var(--green-line); }
+  .sheet-score.D { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-line); }
+  .sheet-score.L { color: var(--red); background: var(--red-soft); border-color: var(--red-line); }
+  .info-list { margin-top: 14px; border-top: 1px solid var(--line-soft); }
+  .info-row {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .ir-k { flex: 0 0 78px; color: var(--muted); font-weight: 700; }
+  .ir-v { flex: 1; text-align: right; font-weight: 700; color: var(--ink); }
+  .sheet-actions { display: grid; gap: 8px; margin-top: 16px; }
+  .sheet-note {
+    margin-top: 12px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px dashed var(--accent-line);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .copy-area {
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg-2);
+    color: var(--ink);
+    font-size: 12px;
     line-height: 1.6;
+    resize: none;
+  }
+  .install-steps { display: grid; gap: 8px; margin-top: 4px; }
+  .install-step {
+    display: flex; gap: 9px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    background: var(--card-2);
+    border: 1px solid var(--line-soft);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+  .install-step b { display: block; color: var(--ink); font-size: 12.5px; margin-bottom: 2px; }
+  .step-num {
+    flex: 0 0 20px; height: 20px;
+    display: grid; place-items: center;
+    border-radius: 7px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    color: var(--accent-deep);
+    font-size: 11px; font-weight: 850;
+  }
+
+  /* ---------------- lineup · 네이버 해축 스타일 ---------------- */
+  .lu-tabs {
+    display: flex; gap: 3px;
+    margin-top: 16px;
+    padding: 3px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+  html[data-theme="dark"] .lu-tabs { background: var(--bg-3); }
+  .lu-tab {
+    flex: 1 1 0; min-width: 0;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 36px; padding: 0 9px;
+    border-radius: 999px;
+    font-size: 12.5px; font-weight: 800; color: var(--ink-2);
+    transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+  }
+  .lu-tab img { width: 17px; height: 17px; flex: 0 0 17px; object-fit: contain; }
+  .lu-tab span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lu-tab.is-on {
+    background: var(--card); color: var(--ink);
+    box-shadow: 0 2px 8px -2px rgba(60, 80, 110, .25);
+  }
+  .lu-head { display: flex; align-items: center; gap: 7px; margin: 14px 2px 9px; }
+  .lu-head img { width: 24px; height: 24px; object-fit: contain; flex: 0 0 24px; }
+  .lu-head b { font-size: 14px; font-weight: 850; letter-spacing: -0.35px; }
+  .lu-head .lu-side { font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .lu-head .lu-form {
+    margin-left: auto;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px; font-weight: 850; letter-spacing: .2px;
+    color: var(--accent-deep);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pitch {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1.04;
+    min-height: 340px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: repeating-linear-gradient(180deg, #1f8b54 0 12.5%, #197a48 12.5% 25%);
+    border: 1px solid rgba(255, 255, 255, .18);
+    box-shadow: inset 0 0 46px rgba(0, 45, 22, .4), 0 12px 26px -20px rgba(8, 40, 24, .8);
+  }
+  .pitch::before {
+    content: "";
+    position: absolute; inset: 7px;
+    border: 1.5px solid rgba(255, 255, 255, .38);
+    border-radius: 10px;
+    pointer-events: none;
+  }
+  .pitch-mid {
+    position: absolute; left: 7px; right: 7px; top: 50%;
+    border-top: 1.5px solid rgba(255, 255, 255, .38);
+  }
+  .pitch-circle {
+    position: absolute; left: 50%; top: 50%;
+    width: 76px; height: 76px; margin: -38px 0 0 -38px;
+    border: 1.5px solid rgba(255, 255, 255, .38);
+    border-radius: 50%;
+  }
+  .pitch-spot {
+    position: absolute; left: 50%; top: 50%;
+    width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .55);
+  }
+  .pitch-box {
+    position: absolute; left: 50%;
+    width: 62%; height: 15%;
+    transform: translateX(-50%);
+    border: 1.5px solid rgba(255, 255, 255, .38);
+  }
+  .pitch-box.top { top: 7px; border-top: 0; }
+  .pitch-box.bottom { bottom: 7px; border-bottom: 0; }
+  .pitch-box.small { width: 30%; height: 7%; }
+  .pitch-row {
+    position: absolute; left: 3px; right: 3px;
+    display: flex; align-items: flex-start; justify-content: space-around;
+    transform: translateY(50%);
+  }
+  .pui {
+    width: 64px;
+    display: flex; flex-direction: column; align-items: center;
+    position: relative;
+  }
+  .pui-bub { position: relative; display: block; }
+  .pui-shirt {
+    display: grid; place-items: center;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    font-size: 12.5px; font-weight: 850;
+    color: #12203f;
+    background: linear-gradient(165deg, #ffffff, #e4ecf7);
+    border: 2px solid rgba(255, 255, 255, .94);
+    box-shadow: 0 5px 12px -5px rgba(0, 30, 15, .85);
+    font-variant-numeric: tabular-nums;
+  }
+  .pui-badges {
+    position: absolute; top: -6px; right: -10px;
+    display: flex; align-items: center; gap: 1px;
+  }
+  .bd {
+    font-style: normal;
+    font-size: 8px; font-weight: 800; line-height: 1;
+    padding: 2px 3px;
+    border-radius: 6px;
+    background: #fff; color: #12203f;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .4);
+    white-space: nowrap;
+  }
+  .bd-goal { background: #e5372f; color: #fff; }
+  .bd-assist { background: #2f6fd0; color: #fff; }
+  .bd-yellow { background: #f6c945; color: #3b2a00; }
+  .bd-red { background: #cf2b2b; color: #fff; }
+  .bd-sub { background: #12203f; color: #fff; }
+  .pui-name {
+    margin-top: 3px;
+    max-width: 66px;
+    font-size: 10px; font-weight: 800; letter-spacing: -0.2px;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 30, 15, .8);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     text-align: center;
   }
-  .hidden { display: none !important; }
+
+  .lu-sec-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 8px;
+    margin: 18px 2px 9px;
+  }
+  .lu-sec-head h4 { font-size: 13.5px; font-weight: 850; letter-spacing: -0.3px; }
+  .lu-bench { display: grid; gap: 6px; }
+  .lu-bp {
+    display: flex; align-items: center; gap: 9px;
+    padding: 9px 11px;
+    font-size: 12px;
+    background: var(--card-2);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+  }
+  .lu-bp.in { background: var(--accent-soft); border-color: var(--accent-line); }
+  .lu-j {
+    flex: 0 0 24px; height: 24px;
+    display: grid; place-items: center;
+    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 11px; font-weight: 850; color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .lu-n { min-width: 0; font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lu-meta { margin-left: auto; flex: 0 0 auto; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .lu-meta b { color: var(--accent-deep); }
+  .lu-note {
+    margin-top: 12px;
+    font-size: 10.5px; font-weight: 600; line-height: 1.5;
+    color: var(--muted);
+    text-align: center;
+  }
+  .lu-scorers { margin-top: 11px; display: grid; gap: 5px; }
+  .lu-scorer-row {
+    display: flex; gap: 7px;
+    font-size: 11.5px; font-weight: 700; line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .lu-scorer-row b { flex: 0 0 auto; color: var(--ink); }
+  .lu-empty, .lu-loading {
+    margin-top: 12px;
+    padding: 22px 14px;
+    text-align: center;
+    font-size: 12px; font-weight: 700;
+    color: var(--muted);
+    background: var(--card-2);
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    line-height: 1.6;
+  }
+  .lu-loading { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .lu-loading i {
+    width: 14px; height: 14px; flex: 0 0 14px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    border-top-color: var(--accent);
+    animation: spin .8s linear infinite;
+  }
+
+  /* ---------------- toast ---------------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(12px) scale(.96);
+    z-index: 90;
+    max-width: min(420px, calc(100vw - 36px));
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .96);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #22314a;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+    border: 1px solid #d9e2ee;
+    box-shadow: 0 12px 28px -12px rgba(40, 60, 90, .5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s ease, transform .3s var(--ease-spring);
+  }
+  html[data-theme="dark"] .toast { background: rgba(28, 35, 49, .97); color: #f0f4fb; border-color: #384356; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+
+  .app-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 2px 5px;
+    padding: 18px 0 2px;
+    font-size: 10.5px;
+    color: var(--muted);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* ---------------- desktop frame ---------------- */
+  @media (min-width: 540px) {
+    body { background: #dfe4ec; }
+    html[data-theme="dark"] body { background: #080b11; }
+    .app {
+      background: var(--bg);
+      box-shadow: 0 0 0 1px var(--line), 0 40px 90px -50px rgba(18, 32, 63, .7);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hero">
-    <div class="hero-top">
-      <div class="club-badge">👑 REAL MADRID CF · KST</div>
-      <button class="btn-refresh" id="refreshBtn" type="button">↻ 새로고침</button>
-    </div>
-    <div class="next-label">NEXT MATCH</div>
-    <div class="next-match">
-      <div>
-        <div class="next-teams" id="nextTeams">-</div>
-        <div class="next-meta" id="nextMeta">-</div>
+
+<div class="app">
+
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <div class="logo"><img class="logo-img" src="icon-192.png" alt="레알 마드리드" /></div>
+      <div class="brand-text">
+        <h1>레알 마드리드</h1>
+        <p class="brand-sub"><span class="live-dot" aria-hidden="true"></span><span id="seasonLabel">2026-27 시즌 · KST</span></p>
       </div>
-      <div class="dday-pill" id="nextDday">-</div>
     </div>
-    <div class="hero-actions">
-      <a class="chip" id="calLink" href="#" target="_blank" rel="noopener">📅 다음 경기 캘린더 추가</a>
-      <button class="chip" id="copyBtn" type="button">📋 최근 결과 복사</button>
+    <div class="top-actions">
+      <button class="icon-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
+        <span aria-hidden="true">↻</span>
+      </button>
+      <button class="icon-btn accent hidden" id="installBtn" type="button" aria-label="앱 설치" title="홈 화면에 추가">
+        <span aria-hidden="true">📲</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드 전환" title="테마">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
     </div>
-    <div class="status-toast hidden" id="toast"></div>
-  </div>
+  </header>
 
-  <div class="install-bar hidden" id="installBar">
-    <div class="ib-text"><b>홈 화면에 추가</b>하면 앱처럼 전체 화면으로 열려요.</div>
-    <button class="ib-btn hidden" id="installBtn" type="button">설치</button>
-    <button class="ib-close" id="installClose" type="button" aria-label="닫기">✕</button>
-  </div>
+  <main id="views">
 
-  <div class="tabs">
-    <button class="tab active" data-tab="schedule" type="button">📅 일정</button>
-    <button class="tab" data-tab="news" type="button">📰 뉴스</button>
-    <button class="tab" data-tab="standings" type="button">🏆 순위</button>
-  </div>
+    <!-- ================= 일정 ================= -->
+    <section class="view is-active" id="view-schedule" data-view="schedule" role="tabpanel" aria-labelledby="tab-schedule">
+      <div class="hero" id="heroCard">
+        <div class="hero-top">
+          <span class="eyebrow"><span class="live-dot gold" aria-hidden="true"></span>NEXT MATCH · 다음 경기</span>
+          <span class="dday-pill" id="nextDday">-</span>
+        </div>
+        <h2 class="hero-teams" id="nextTeams">-</h2>
+        <p class="hero-meta" id="nextMeta">-</p>
+        <div class="hero-actions">
+          <a class="chip chip-gold" id="calLink" href="#" target="_blank" rel="noopener">📅 캘린더 추가</a>
+          <button class="chip" id="copyBtn" type="button">📋 결과 복사</button>
+        </div>
+      </div>
 
-  <div id="tab-schedule">
-    <div class="filters">
-      <button class="pill active" data-comp="ALL" type="button">전체</button>
-      <button class="pill" data-comp="라리가" type="button">라리가</button>
-      <button class="pill" data-comp="챔피언스리그" type="button">UCL</button>
-      <button class="pill" data-comp="코파 델 레이" type="button">코파 델 레이</button>
-    </div>
-    <div class="section-title"><span>다가오는 경기 (한국시간)</span><span id="upCount"></span></div>
-    <div id="upcomingList"></div>
+      <div class="seg-scroll">
+        <div class="seg" role="group" aria-label="대회 필터">
+          <button class="seg-btn is-on" type="button" data-comp="ALL" aria-pressed="true">전체</button>
+          <button class="seg-btn" type="button" data-comp="라리가" aria-pressed="false">라리가</button>
+          <button class="seg-btn" type="button" data-comp="챔피언스리그" aria-pressed="false">UCL</button>
+          <button class="seg-btn" type="button" data-comp="코파 델 레이" aria-pressed="false">코파 델 레이</button>
+        </div>
+      </div>
 
-    <div class="section-title"><span>최근 경기 결과</span><span>ESPN 결과 반영</span></div>
-    <div id="resultsList"></div>
-  </div>
+      <div class="sec-title-row">
+        <h3 class="sec-title">다가오는 경기</h3>
+        <span class="muted-sm" id="upCount"></span>
+      </div>
+      <div id="upcomingList"></div>
 
-  <div id="tab-news" class="hidden">
-    <div class="section-title"><span>최신 주요 뉴스</span><span>탭하면 읽음 표시</span></div>
-    <div id="newsList"></div>
+      <div class="sec-title-row">
+        <h3 class="sec-title">최근 결과</h3>
+        <button class="btn-ghost" type="button" data-goto="results">전체 보기 →</button>
+      </div>
+      <div id="recentResults"></div>
 
-    <div class="section-title"><span>해외 헤드라인</span><span id="headlineTime">영문</span></div>
-    <div id="headlineList"></div>
-  </div>
+      <p class="foot-note" id="footNote"></p>
+    </section>
 
-  <div id="tab-standings" class="hidden">
-    <div class="stat-grid" id="standingsList"></div>
-    <div class="card" style="margin-top: 10px;">
-      <div class="badge">안내</div>
-      <div class="news-title">한국시간(KST) 기준 자동 변환</div>
-      <div class="news-summary">스페인 현지시간(CET) 일정을 한국시간으로 맞췄습니다. 1월 라리가 19~22R 시간은 라리가 사무국 최종 확정 전 임시 기준입니다. 새로고침하면 ESPN 공개 데이터로 결과·순위·헤드라인을 다시 받아옵니다.</div>
-    </div>
-  </div>
+    <!-- ================= 결과 ================= -->
+    <section class="view" id="view-results" data-view="results" role="tabpanel" aria-labelledby="tab-results" hidden>
+      <div class="sec-head">
+        <h2>⚽ 최근 결과</h2>
+        <p>ESPN 결과를 반영합니다 · 카드를 누르면 상세</p>
+      </div>
 
-  <div class="foot" id="footNote"></div>
+      <div class="seg-scroll">
+        <div class="seg" role="group" aria-label="대회 필터">
+          <button class="seg-btn is-on" type="button" data-comp="ALL" aria-pressed="true">전체</button>
+          <button class="seg-btn" type="button" data-comp="라리가" aria-pressed="false">라리가</button>
+          <button class="seg-btn" type="button" data-comp="챔피언스리그" aria-pressed="false">UCL</button>
+          <button class="seg-btn" type="button" data-comp="코파 델 레이" aria-pressed="false">코파 델 레이</button>
+        </div>
+      </div>
+
+      <div id="resultsList"></div>
+
+      <button class="btn-ghost block-copy" type="button" id="copyBtn2" style="width:100%; min-height:44px; margin-top:12px; border-radius:13px; font-size:12.5px;">📋 최근 결과 복사</button>
+    </section>
+
+    <!-- ================= 뉴스 ================= -->
+    <section class="view" id="view-news" data-view="news" role="tabpanel" aria-labelledby="tab-news" hidden>
+      <div class="sec-head">
+        <h2>📰 뉴스</h2>
+        <p>탭하면 읽음 표시 · 원문 링크로 이동</p>
+      </div>
+
+      <div id="newsList"></div>
+
+      <div class="sec-title-row">
+        <h3 class="sec-title">해외 헤드라인</h3>
+        <span class="muted-sm" id="headlineTime">영문</span>
+      </div>
+      <div id="headlineList"></div>
+    </section>
+
+    <!-- ================= 순위 ================= -->
+    <section class="view" id="view-standings" data-view="standings" role="tabpanel" aria-labelledby="tab-standings" hidden>
+      <div class="sec-head">
+        <h2>🏆 시즌 순위</h2>
+        <p>ESPN 순위표에서 레알 마드리드 기준으로 정리</p>
+      </div>
+
+      <div class="stat-list" id="standingsList"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>한국시간(KST) 기준 자동 변환</h3>
+          <span class="pill pill-gold">안내</span>
+        </div>
+        <div class="sc-note">스페인 현지시간(CET) 일정을 한국시간으로 맞췄습니다. 1월 라리가 19~22R 시간은 라리가 사무국 최종 확정 전 임시 기준입니다. 새로고침하면 ESPN 공개 데이터로 결과·순위·헤드라인을 다시 받아옵니다.</div>
+      </div>
+
+      <p class="foot-note">내장 스냅샷 + ESPN 공개 데이터 · 마지막 업데이트 <strong id="footNote2">-</strong></p>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="매치보드 메뉴">
+    <button class="tab is-active" type="button" role="tab" data-tab="schedule" aria-selected="true" aria-controls="view-schedule">
+      <span class="tab-ico" aria-hidden="true">📅</span><span class="tab-label">일정</span>
+    </button>
+    <button class="tab" type="button" role="tab" data-tab="results" aria-selected="false" aria-controls="view-results">
+      <span class="tab-ico" aria-hidden="true">⚽</span><span class="tab-label">결과</span>
+    </button>
+    <button class="tab" type="button" role="tab" data-tab="news" aria-selected="false" aria-controls="view-news">
+      <span class="tab-ico" aria-hidden="true">📰</span><span class="tab-label">뉴스</span>
+    </button>
+    <button class="tab" type="button" role="tab" data-tab="standings" aria-selected="false" aria-controls="view-standings">
+      <span class="tab-ico" aria-hidden="true">🏆</span><span class="tab-label">순위</span>
+    </button>
+  </nav>
 </div>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <span class="sheet-grip" aria-hidden="true"></span>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">경기 상세</h2>
+      <button class="icon-btn sm" id="sheetClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
@@ -470,10 +1278,10 @@
       { id: 'll-rayo', comp: '라리가', round: '22R', date_kst: '2027-02-01 (월)', time_kst: '04:00', iso: '2027-02-01T04:00:00+09:00', home: '라요 바예카노', away: '레알 마드리드', is_home: false, venue: '에스타디오 데 바예카스', note: '시간 추후 확정 가능' }
     ],
     results: [
-      { id: 'res-osasuna', comp: '라리가', round: '16R', date_kst: '2026-12-14 (월)', iso: '2026-12-14T01:00:00+09:00', home: '레알 마드리드', away: '오사수나', score: '5 - 0', outcome: 'W', scorers: "음바페 23'(PK), 실바 51', 귈러 69', 비니시우스 77', 에스피 87'" },
-      { id: 'res-arsenal', comp: '챔피언스리그', round: 'MD6', date_kst: '2026-12-10 (목)', iso: '2026-12-10T05:00:00+09:00', home: '아스널', away: '레알 마드리드', score: '2 - 4', outcome: 'W', scorers: "음바페 2'·19', 디오망데 4', 벨링엄 45+3'" },
-      { id: 'res-athletic', comp: '라리가', round: '15R', date_kst: '2026-12-07 (월)', iso: '2026-12-07T00:15:00+09:00', home: '아틀레틱 빌바오', away: '레알 마드리드', score: '1 - 1', outcome: 'D', scorers: '추아메니(교체/경고), 하위선 득점 등 1-1 무승부' },
-      { id: 'res-sociedad', comp: '라리가', round: '23R(순연)', date_kst: '2026-12-03 (목)', iso: '2026-12-03T03:00:00+09:00', home: '레알 소시에다드', away: '레알 마드리드', score: '0 - 4', outcome: 'W', scorers: "카마빙가 51', 뤼디거 65', 귈러 71', 비니시우스 76'" }
+      { id: 'res-osasuna', comp: '라리가', round: '16R', date_kst: '2026-12-14 (월)', iso: '2026-12-14T01:00:00+09:00', event_id: '401882769', lg: 'esp.1', home: '레알 마드리드', away: '오사수나', score: '5 - 0', outcome: 'W', scorers: "음바페 23'(PK), 실바 51', 귈러 69', 비니시우스 77', 에스피 87'" },
+      { id: 'res-arsenal', comp: '챔피언스리그', round: 'MD6', date_kst: '2026-12-10 (목)', iso: '2026-12-10T05:00:00+09:00', event_id: '401915367', lg: 'uefa.champions', home: '아스널', away: '레알 마드리드', score: '2 - 4', outcome: 'W', scorers: "음바페 2'·19', 디오망데 4', 벨링엄 45+3'" },
+      { id: 'res-athletic', comp: '라리가', round: '15R', date_kst: '2026-12-07 (월)', iso: '2026-12-07T00:15:00+09:00', event_id: '401882785', lg: 'esp.1', home: '아틀레틱 빌바오', away: '레알 마드리드', score: '1 - 1', outcome: 'D', scorers: '추아메니(교체/경고), 하위선 득점 등 1-1 무승부' },
+      { id: 'res-sociedad', comp: '라리가', round: '23R(순연)', date_kst: '2026-12-03 (목)', iso: '2026-12-03T03:00:00+09:00', event_id: '401882698', lg: 'esp.1', home: '레알 소시에다드', away: '레알 마드리드', score: '0 - 4', outcome: 'W', scorers: "카마빙가 51', 뤼디거 65', 귈러 71', 비니시우스 76'" }
     ],
     news: [
       { id: 'n-osasuna', tag: '경기 리포트', date: '2026-12-14', title: '오사수나전 5-0 완승… 베르나르두 실바 라리가 데뷔골', summary: '음바페의 시즌 23호골(PK)을 시작으로 실바·귈러·비니시우스·에스피가 연속 득점하며 2026년 마지막 홈경기를 5-0 대승으로 장식했다. 벨링엄은 2도움을 기록했다.', source: 'BBC Sport', url: 'https://www.bbc.com/sport/football/live/c6y972n0812jt' },
@@ -494,13 +1302,24 @@
   var K_DATA = 'rm_board_data_v1';
   var K_TIME = 'rm_board_updated_v1';
   var K_AT = 'rm_board_at_v1';
-  var K_DISMISS = 'rm_board_install_dismissed_v1';
+  var K_THEME = 'rm_board_theme_v1';
+
+  /* ── 내장 라인업 (ESPN summary API 실측값 · 2026-12-15 조회) ────────── */
+  /* 각 선수: j=등번호 n=이름 sn=짧은이름 pos=포지션 st=선발 g=골 a=도움 y=경고 r=퇴장 out/in=교체시각 */
+  var LINEUPS = {
+    'res-osasuna': {"event":"401882769","venue":"Santiago Bernabéu","teams":[{"side":"home","name":"Real Madrid","abbr":"RMA","color":"ffffff","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/86.png","formation":"4-2-3-1","players":[{"j":"1","n":"Thibaut Courtois","sn":"T. Courtois","pos":"G","st":1},{"j":"4","n":"Dean Huijsen","sn":"D. Huijsen","pos":"CD-L","st":1},{"j":"22","n":"Antonio Rüdiger","sn":"A. Rüdiger","pos":"CD-R","st":1},{"j":"18","n":"Álvaro Carreras","sn":"Á. Carreras","pos":"LB","st":1,"y":["73'"],"out":"82'"},{"j":"8","n":"Federico Valverde","sn":"F. Valverde","pos":"RB","st":1},{"j":"5","n":"Jude Bellingham","sn":"J. Bellingham","pos":"AM","st":1,"a":["69'","77'"],"out":"79'"},{"j":"6","n":"Eduardo Camavinga","sn":"E. Camavinga","pos":"LM","st":1},{"j":"20","n":"Bernardo Silva","sn":"B. Silva","pos":"RM","st":1,"g":["51'"],"out":"80'"},{"j":"10","n":"Kylian Mbappé","sn":"K. Mbappé","pos":"F","st":1,"g":["23'(PK)"],"out":"78'"},{"j":"7","n":"Vinícius Júnior","sn":"Vinícius Júnior","pos":"AM-L","st":1,"g":["77'"]},{"j":"15","n":"Arda Güler","sn":"A. Güler","pos":"AM-R","st":1,"g":["69'"],"a":["51'"],"out":"79'"},{"j":"3","n":"Éder Militão","sn":"É. Militão","pos":"SUB","st":0},{"j":"13","n":"Andriy Lunin","sn":"A. Lunin","pos":"SUB","st":0},{"j":"24","n":"Denzel Dumfries","sn":"D. Dumfries","pos":"SUB","st":0},{"j":"25","n":"Yan Diomande","sn":"Y. Diomande","pos":"SUB","st":0},{"j":"12","n":"Trent Alexander-Arnold","sn":"T. Alexander-Arnold","pos":"SUB","st":0},{"j":"23","n":"Ferland Mendy","sn":"F. Mendy","pos":"SUB","st":0,"in":"82'","forName":"Álvaro Carreras"},{"j":"16","n":"Ibrahima Konaté","sn":"I. Konaté","pos":"SUB","st":0},{"j":"9","n":"Endrick","sn":"Endrick","pos":"SUB","st":0,"in":"79'","forName":"Arda Güler"},{"j":"19","n":"Carlos Espí","sn":"C. Espí","pos":"SUB","st":0,"g":["87'"],"in":"79'","forName":"Jude Bellingham"},{"j":"27","n":"Thiago Pitarch","sn":"T. Pitarch","pos":"SUB","st":0,"in":"80'","forName":"Bernardo Silva"},{"j":"17","n":"Marc Cucurella","sn":"M. Cucurella","pos":"SUB","st":0},{"j":"21","n":"Brahim Díaz","sn":"B. Díaz","pos":"SUB","st":0,"in":"78'","forName":"Kylian Mbappé"}]},{"side":"away","name":"Osasuna","abbr":"OSA","color":"cd0000","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/97.png","formation":"5-3-2","players":[{"j":"1","n":"Sergio Herrera","sn":"S. Herrera","pos":"G","st":1},{"j":"24","n":"Alejandro Catena","sn":"A. Catena","pos":"CD","st":1},{"j":"5","n":"Jorge Herrando","sn":"J. Herrando","pos":"CD-L","st":1},{"j":"22","n":"Enzo Boyomo","sn":"E. Boyomo","pos":"CD-R","st":1,"out":"73'"},{"j":"15","n":"Diego Rico","sn":"D. Rico","pos":"LB","st":1},{"j":"19","n":"Valentin Rosier","sn":"V. Rosier","pos":"RB","st":1,"y":["27'"],"out":"45'"},{"j":"6","n":"Lucas Torró","sn":"L. Torró","pos":"CM","st":1},{"j":"10","n":"Aimar Oroz","sn":"A. Oroz","pos":"CM-L","st":1},{"j":"7","n":"Jon Moncayola","sn":"J. Moncayola","pos":"CM-R","st":1,"out":"58'"},{"j":"18","n":"Raúl Moro","sn":"R. Moro","pos":"CF-L","st":1,"y":["20'"],"out":"82'"},{"j":"17","n":"Ante Budimir","sn":"A. Budimir","pos":"CF-R","st":1,"out":"73'"},{"j":"29","n":"Asier Osambela","sn":"A. Osambela","pos":"SUB","st":0},{"j":"26","n":"Mauro Echegoyen","sn":"M. Echegoyen","pos":"SUB","st":0},{"j":"21","n":"Jonathan Dubasin","sn":"J. Dubasin","pos":"SUB","st":0,"in":"82'","forName":"Raúl Moro"},{"j":"20","n":"Romain Del Castillo","sn":"R. Del Castillo","pos":"SUB","st":0,"in":"58'","forName":"Jon Moncayola"},{"j":"14","n":"Rubén García","sn":"R. García","pos":"SUB","st":0},{"j":"35","n":"Unai Santos","sn":"U. Santos","pos":"SUB","st":0},{"j":"27","n":"Iñigo Arguibide","sn":"I. Arguibide","pos":"SUB","st":0,"in":"45'","forName":"Valentin Rosier"},{"j":"48","n":"Rockson Yeboah","sn":"R. Yeboah","pos":"SUB","st":0,"in":"73'","forName":"Enzo Boyomo"},{"j":"9","n":"Raúl García","sn":"R. García","pos":"SUB","st":0,"in":"73'","forName":"Ante Budimir"},{"j":"8","n":"Iker Muñoz","sn":"I. Muñoz","pos":"SUB","st":0},{"j":"11","n":"Enrique Barja","sn":"E. Barja","pos":"SUB","st":0},{"j":"31","n":"Rafa Fernández","sn":"Rafa Fernández","pos":"SUB","st":0}]}],"att":68106},
+    'res-arsenal': {"event":"401915367","venue":"Emirates Stadium","teams":[{"side":"home","name":"Arsenal","abbr":"ARS","color":"e20520","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/359.png","formation":"4-2-3-1","players":[{"j":"1","n":"David Raya","sn":"D. Raya","pos":"G","st":1},{"j":"6","n":"Gabriel Magalhães","sn":"G. Magalhães","pos":"CD-L","st":1},{"j":"15","n":"Ezri Konsa","sn":"E. Konsa","pos":"CD-R","st":1,"out":"45'"},{"j":"5","n":"Piero Hincapié","sn":"P. Hincapié","pos":"LB","st":1,"out":"66'"},{"j":"12","n":"Jurriën Timber","sn":"J. Timber","pos":"RB","st":1},{"j":"8","n":"Martin Ødegaard","sn":"M. Ødegaard","pos":"AM","st":1,"g":["13'"],"y":["64'"],"out":"66'"},{"j":"49","n":"Myles Lewis-Skelly","sn":"M. Lewis-Skelly","pos":"LM","st":1,"a":["13'"],"y":["25'"],"out":"45'"},{"j":"41","n":"Declan Rice","sn":"D. Rice","pos":"RM","st":1,"a":["38'"]},{"j":"14","n":"Viktor Gyökeres","sn":"V. Gyökeres","pos":"F","st":1,"g":["38'"]},{"j":"17","n":"Christos Tzolis","sn":"C. Tzolis","pos":"AM-L","st":1},{"j":"20","n":"Noni Madueke","sn":"N. Madueke","pos":"AM-R","st":1,"out":"75'"},{"j":"39","n":"Bruno Guimarães","sn":"B. Guimarães","pos":"SUB","st":0,"y":["60'"],"in":"45'","forName":"Myles Lewis-Skelly"},{"j":"29","n":"Kai Havertz","sn":"K. Havertz","pos":"SUB","st":0},{"j":"30","n":"Illan Meslier","sn":"I. Meslier","pos":"SUB","st":0},{"j":"10","n":"Eberechi Eze","sn":"E. Eze","pos":"SUB","st":0},{"j":"4","n":"Ben White","sn":"B. White","pos":"SUB","st":0},{"j":"56","n":"Max Dowman","sn":"M. Dowman","pos":"SUB","st":0,"in":"75'","forName":"Noni Madueke"},{"j":"23","n":"Mikel Merino","sn":"M. Merino","pos":"SUB","st":0,"in":"66'","forName":"Martin Ødegaard"},{"j":"33","n":"Riccardo Calafiori","sn":"R. Calafiori","pos":"SUB","st":0,"in":"66'","forName":"Piero Hincapié"},{"j":"13","n":"Kepa Arrizabalaga","sn":"K. Arrizabalaga","pos":"SUB","st":0},{"j":"2","n":"William Saliba","sn":"W. Saliba","pos":"SUB","st":0,"in":"45'","forName":"Ezri Konsa"},{"j":"3","n":"Cristhian Mosquera","sn":"C. Mosquera","pos":"SUB","st":0}]},{"side":"away","name":"Real Madrid","abbr":"RMA","color":"ffffff","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/86.png","formation":"4-2-3-1","players":[{"j":"1","n":"Thibaut Courtois","sn":"T. Courtois","pos":"G","st":1},{"j":"4","n":"Dean Huijsen","sn":"D. Huijsen","pos":"CD-L","st":1,"a":["45'+3'"]},{"j":"16","n":"Ibrahima Konaté","sn":"I. Konaté","pos":"CD-R","st":1,"y":["90'+1'"]},{"j":"17","n":"Marc Cucurella","sn":"M. Cucurella","pos":"LB","st":1},{"j":"8","n":"Federico Valverde","sn":"F. Valverde","pos":"RB","st":1,"a":["19'"],"out":"86'"},{"j":"5","n":"Jude Bellingham","sn":"J. Bellingham","pos":"AM","st":1,"g":["45'+3'"]},{"j":"6","n":"Eduardo Camavinga","sn":"E. Camavinga","pos":"LM","st":1,"a":["4'"]},{"j":"14","n":"Aurélien Tchouaméni","sn":"A. Tchouaméni","pos":"RM","st":1,"y":["41'"]},{"j":"10","n":"Kylian Mbappé","sn":"K. Mbappé","pos":"F","st":1,"g":["2'","19'"]},{"j":"25","n":"Yan Diomande","sn":"Y. Diomande","pos":"AM-L","st":1,"g":["4'"],"a":["2'"]},{"j":"15","n":"Arda Güler","sn":"A. Güler","pos":"AM-R","st":1,"out":"90'"},{"j":"27","n":"Thiago Pitarch","sn":"T. Pitarch","pos":"SUB","st":0},{"j":"24","n":"Denzel Dumfries","sn":"D. Dumfries","pos":"SUB","st":0,"in":"86'","forName":"Federico Valverde"},{"j":"22","n":"Antonio Rüdiger","sn":"A. Rüdiger","pos":"SUB","st":0},{"j":"9","n":"Endrick","sn":"Endrick","pos":"SUB","st":0},{"j":"7","n":"Vinícius Júnior","sn":"Vinícius Júnior","pos":"SUB","st":0},{"j":"19","n":"Carlos Espí","sn":"C. Espí","pos":"SUB","st":0},{"j":"3","n":"Éder Militão","sn":"É. Militão","pos":"SUB","st":0},{"j":"12","n":"Trent Alexander-Arnold","sn":"T. Alexander-Arnold","pos":"SUB","st":0,"in":"90'","forName":"Arda Güler"},{"j":"13","n":"Andriy Lunin","sn":"A. Lunin","pos":"SUB","st":0},{"j":"20","n":"Bernardo Silva","sn":"B. Silva","pos":"SUB","st":0},{"j":"18","n":"Álvaro Carreras","sn":"Á. Carreras","pos":"SUB","st":0},{"j":"21","n":"Brahim Díaz","sn":"B. Díaz","pos":"SUB","st":0}]}],"att":58226},
+    'res-athletic': {"event":"401882785","venue":"San Mamés","teams":[{"side":"home","name":"Athletic Club","abbr":"ATH","color":"C8142F","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/93.png","formation":"4-2-3-1","players":[{"j":"1","n":"Unai Simón","sn":"U. Simón","pos":"G","st":1},{"j":"14","n":"Aymeric Laporte","sn":"A. Laporte","pos":"CD-L","st":1,"g":["51'"]},{"j":"4","n":"Aitor Paredes","sn":"A. Paredes","pos":"CD-R","st":1,"y":["90'+4'"]},{"j":"17","n":"Yuri Berchiche","sn":"Y. Berchiche","pos":"LB","st":1},{"j":"15","n":"Hugo Rincón","sn":"H. Rincón","pos":"RB","st":1,"y":["74'"],"out":"76'"},{"j":"8","n":"Oihan Sancet","sn":"O. Sancet","pos":"AM","st":1,"y":["39'"],"out":"70'"},{"j":"24","n":"Beñat Gerenabarrena","sn":"B. Gerenabarrena","pos":"LM","st":1,"y":["45'+1'"],"out":"45'"},{"j":"28","n":"Peio Canales","sn":"P. Canales","pos":"RM","st":1},{"j":"9","n":"Iñaki Williams","sn":"I. Williams","pos":"F","st":1},{"j":"10","n":"Nico Williams","sn":"N. Williams","pos":"AM-L","st":1,"y":["27'"]},{"j":"7","n":"Álex Berenguer","sn":"Á. Berenguer","pos":"AM-R","st":1,"a":["51'"],"out":"86'"},{"j":"36","n":"Beñat Larrea Martín","sn":"B. Larrea Martín","pos":"SUB","st":0},{"j":"6","n":"Beñat Prados","sn":"B. Prados","pos":"SUB","st":0,"y":["57'"],"in":"45'","forName":"Beñat Gerenabarrena"},{"j":"5","n":"Yeray","sn":"Yeray","pos":"SUB","st":0},{"j":"22","n":"Nico Serrano","sn":"N. Serrano","pos":"SUB","st":0},{"j":"23","n":"Robert Navarro","sn":"R. Navarro","pos":"SUB","st":0,"in":"70'","forName":"Oihan Sancet"},{"j":"34","n":"Jesús Vizcay Hurtado","sn":"J. Vizcay Hurtado","pos":"SUB","st":0,"in":"86'","forName":"Álex Berenguer"},{"j":"18","n":"Mikel Jauregizar","sn":"M. Jauregizar","pos":"SUB","st":0},{"j":"13","n":"Álex Padilla","sn":"Á. Padilla","pos":"SUB","st":0},{"j":"25","n":"Álvaro Djaló","sn":"Á. Djaló","pos":"SUB","st":0},{"j":"31","n":"Johaneko Louis Jean","sn":"J. Louis Jean","pos":"SUB","st":0},{"j":"20","n":"Alejandro Rego","sn":"A. Rego","pos":"SUB","st":0},{"j":"12","n":"Jesús Areso","sn":"J. Areso","pos":"SUB","st":0,"in":"76'","forName":"Hugo Rincón"}]},{"side":"away","name":"Real Madrid","abbr":"RMA","color":"ffffff","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/86.png","formation":"4-2-3-1","players":[{"j":"1","n":"Thibaut Courtois","sn":"T. Courtois","pos":"G","st":1},{"j":"4","n":"Dean Huijsen","sn":"D. Huijsen","pos":"CD-L","st":1,"g":["56'"]},{"j":"22","n":"Antonio Rüdiger","sn":"A. Rüdiger","pos":"CD-R","st":1},{"j":"17","n":"Marc Cucurella","sn":"M. Cucurella","pos":"LB","st":1},{"j":"8","n":"Federico Valverde","sn":"F. Valverde","pos":"RB","st":1},{"j":"5","n":"Jude Bellingham","sn":"J. Bellingham","pos":"AM","st":1},{"j":"14","n":"Aurélien Tchouaméni","sn":"A. Tchouaméni","pos":"LM","st":1,"r":["33'"]},{"j":"6","n":"Eduardo Camavinga","sn":"E. Camavinga","pos":"RM","st":1,"y":["20'"]},{"j":"7","n":"Vinícius Júnior","sn":"Vinícius Júnior","pos":"F","st":1,"out":"71'"},{"j":"25","n":"Yan Diomande","sn":"Y. Diomande","pos":"AM-L","st":1,"out":"88'"},{"j":"15","n":"Arda Güler","sn":"A. Güler","pos":"AM-R","st":1,"out":"71'"},{"j":"3","n":"Éder Militão","sn":"É. Militão","pos":"SUB","st":0},{"j":"9","n":"Endrick","sn":"Endrick","pos":"SUB","st":0},{"j":"10","n":"Kylian Mbappé","sn":"K. Mbappé","pos":"SUB","st":0,"in":"71'","forName":"Vinícius Júnior"},{"j":"18","n":"Álvaro Carreras","sn":"Á. Carreras","pos":"SUB","st":0},{"j":"13","n":"Andriy Lunin","sn":"A. Lunin","pos":"SUB","st":0},{"j":"12","n":"Trent Alexander-Arnold","sn":"T. Alexander-Arnold","pos":"SUB","st":0},{"j":"23","n":"Ferland Mendy","sn":"F. Mendy","pos":"SUB","st":0},{"j":"21","n":"Brahim Díaz","sn":"B. Díaz","pos":"SUB","st":0},{"j":"20","n":"Bernardo Silva","sn":"B. Silva","pos":"SUB","st":0},{"j":"24","n":"Denzel Dumfries","sn":"D. Dumfries","pos":"SUB","st":0,"y":["90'+3'"],"in":"71'","forName":"Arda Güler"},{"j":"27","n":"Thiago Pitarch","sn":"T. Pitarch","pos":"SUB","st":0},{"j":"19","n":"Carlos Espí","sn":"C. Espí","pos":"SUB","st":0,"in":"88'","forName":"Yan Diomande"}]}],"att":51575},
+    'res-sociedad': {"event":"401882698","venue":"Reale Arena","teams":[{"side":"home","name":"Real Sociedad","abbr":"RSO","color":"3366CC","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/89.png","formation":"4-2-3-1","players":[{"j":"1","n":"Álex Remiro","sn":"Á. Remiro","pos":"G","st":1},{"j":"19","n":"Mamadou Sarr","sn":"M. Sarr","pos":"CD-L","st":1},{"j":"6","n":"Jon Martín","sn":"J. Martín","pos":"CD-R","st":1,"y":["68'"]},{"j":"3","n":"Aihen Muñoz","sn":"A. Muñoz","pos":"LB","st":1,"out":"59'"},{"j":"22","n":"Héctor Fort","sn":"H. Fort","pos":"RB","st":1,"y":["36'"],"out":"59'"},{"j":"24","n":"Luka Sucic","sn":"L. Sucic","pos":"AM","st":1},{"j":"18","n":"Carlos Soler","sn":"C. Soler","pos":"LM","st":1},{"j":"8","n":"Beñat Turrientes","sn":"B. Turrientes","pos":"RM","st":1,"out":"80'"},{"j":"10","n":"Mikel Oyarzabal","sn":"M. Oyarzabal","pos":"F","st":1,"out":"80'"},{"j":"15","n":"Pablo Marín","sn":"P. Marín","pos":"AM-L","st":1,"out":"59'"},{"j":"12","n":"Job Ochieng","sn":"J. Ochieng","pos":"AM-R","st":1},{"j":"11","n":"Gonçalo Guedes","sn":"G. Guedes","pos":"SUB","st":0,"in":"59'","forName":"Pablo Marín"},{"j":"34","n":"Luken Beitia","sn":"L. Beitia","pos":"SUB","st":0},{"j":"30","n":"Daniel Díaz","sn":"D. Díaz","pos":"SUB","st":0},{"j":"16","n":"Jon Pacheco","sn":"J. Pacheco","pos":"SUB","st":0},{"j":"28","n":"Alex Lebarbier","sn":"A. Lebarbier","pos":"SUB","st":0,"in":"80'","forName":"Beñat Turrientes"},{"j":"23","n":"Arsen Zakharyan","sn":"A. Zakharyan","pos":"SUB","st":0,"in":"80'","forName":"Mikel Oyarzabal"},{"j":"17","n":"Sergio Gómez","sn":"S. Gómez","pos":"SUB","st":0,"in":"59'","forName":"Aihen Muñoz"},{"j":"14","n":"Takefusa Kubo","sn":"T. Kubo","pos":"SUB","st":0},{"j":"27","n":"Gorka Carrera","sn":"G. Carrera","pos":"SUB","st":0},{"j":"4","n":"Jon Gorrotxategi","sn":"J. Gorrotxategi","pos":"SUB","st":0},{"j":"5","n":"Igor Zubeldia","sn":"I. Zubeldia","pos":"SUB","st":0,"y":["59'"],"in":"59'","forName":"Héctor Fort"},{"j":"13","n":"Unai Marrero","sn":"U. Marrero","pos":"SUB","st":0}]},{"side":"away","name":"Real Madrid","abbr":"RMA","color":"ffffff","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/86.png","formation":"4-2-3-1","players":[{"j":"1","n":"Thibaut Courtois","sn":"T. Courtois","pos":"G","st":1},{"j":"4","n":"Dean Huijsen","sn":"D. Huijsen","pos":"CD-L","st":1,"out":"82'"},{"j":"22","n":"Antonio Rüdiger","sn":"A. Rüdiger","pos":"CD-R","st":1,"g":["65'"]},{"j":"17","n":"Marc Cucurella","sn":"M. Cucurella","pos":"LB","st":1,"out":"82'"},{"j":"8","n":"Federico Valverde","sn":"F. Valverde","pos":"RB","st":1},{"j":"15","n":"Arda Güler","sn":"A. Güler","pos":"AM","st":1,"g":["71'"],"a":["65'","76'"],"out":"80'"},{"j":"6","n":"Eduardo Camavinga","sn":"E. Camavinga","pos":"LM","st":1,"g":["51'"]},{"j":"14","n":"Aurélien Tchouaméni","sn":"A. Tchouaméni","pos":"RM","st":1,"y":["90'+3'"]},{"j":"10","n":"Kylian Mbappé","sn":"K. Mbappé","pos":"F","st":1,"out":"83'"},{"j":"7","n":"Vinícius Júnior","sn":"Vinícius Júnior","pos":"AM-L","st":1,"g":["76'"]},{"j":"25","n":"Yan Diomande","sn":"Y. Diomande","pos":"AM-R","st":1,"a":["51'"],"out":"80'"},{"j":"23","n":"Ferland Mendy","sn":"F. Mendy","pos":"SUB","st":0},{"j":"19","n":"Carlos Espí","sn":"C. Espí","pos":"SUB","st":0,"in":"83'","forName":"Kylian Mbappé"},{"j":"18","n":"Álvaro Carreras","sn":"Á. Carreras","pos":"SUB","st":0,"in":"82'","forName":"Marc Cucurella"},{"j":"21","n":"Brahim Díaz","sn":"B. Díaz","pos":"SUB","st":0},{"j":"26","n":"Sergio Mestre","sn":"S. Mestre","pos":"SUB","st":0},{"j":"24","n":"Denzel Dumfries","sn":"D. Dumfries","pos":"SUB","st":0,"in":"80'","forName":"Yan Diomande"},{"j":"20","n":"Bernardo Silva","sn":"B. Silva","pos":"SUB","st":0,"in":"80'","forName":"Arda Güler"},{"j":"27","n":"Thiago Pitarch","sn":"T. Pitarch","pos":"SUB","st":0},{"j":"13","n":"Andriy Lunin","sn":"A. Lunin","pos":"SUB","st":0},{"j":"3","n":"Éder Militão","sn":"É. Militão","pos":"SUB","st":0,"in":"82'","forName":"Dean Huijsen"},{"j":"12","n":"Trent Alexander-Arnold","sn":"T. Alexander-Arnold","pos":"SUB","st":0}]}]}
+  };
+
 
   var TEAM_KO = {
     'Real Madrid': '레알 마드리드',
     'Barcelona': '바르셀로나',
     'Osasuna': '오사수나',
     'Athletic Club': '아틀레틱 빌바오',
+    'Athletic Bilbao': '아틀레틱 빌바오',
     'Real Sociedad': '레알 소시에다드',
     'Deportivo La Coruña': '데포르티보',
     'Deportivo': '데포르티보',
@@ -564,6 +1383,10 @@
   var activeComp = 'ALL';
   var lastUpdated = EMBEDDED.base_updated;
   var deferredPrompt = null;
+  var curUp = [];
+  var curRes = [];
+  var activeView = 'schedule';
+  var toastTimer = null;
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function esc(s) {
@@ -572,6 +1395,7 @@
     });
   }
   function $(id) { return document.getElementById(id); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
   function koTeam(t) {
     if (!t) return '';
@@ -612,13 +1436,54 @@
     return { date_kst: date + ' (' + wd + ')', time_kst: time, iso: date + 'T' + time + ':00+09:00' };
   }
 
+  /* ── 테마 ───────────────────────────────────────────────────────────── */
+  function applyTheme(theme, silent) {
+    document.documentElement.setAttribute('data-theme', theme);
+    $('themeIcon').textContent = theme === 'dark' ? '☀️' : '🌙';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f131c' : '#eef1f5');
+    try { localStorage.setItem(K_THEME, theme); } catch (err) { /* 무시 */ }
+    if (!silent) toast(theme === 'dark' ? '🌙 다크 모드로 바꿨어요' : '☀️ 라이트 모드로 돌아왔어요');
+  }
+  function currentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  /* ── 토스트 ─────────────────────────────────────────────────────────── */
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3200);
+  }
+
+  /* ── 바텀 시트 ──────────────────────────────────────────────────────── */
+  function openSheet(title, html) {
+    $('sheetTitle').textContent = title;
+    $('sheetBody').innerHTML = html;
+    $('sheetBackdrop').hidden = false;
+    document.body.classList.add('is-locked');
+    $('sheetBody').scrollTop = 0;
+  }
+  function closeSheet() {
+    sheetSeq++;
+    $('sheetBackdrop').hidden = true;
+    document.body.classList.remove('is-locked');
+  }
+
   /* ── 렌더 ───────────────────────────────────────────────────────────── */
+  function matchFilter(m) {
+    return activeComp === 'ALL' || m.comp === activeComp;
+  }
+
   function renderHero() {
     var next = (appData.upcoming || [])[0];
     if (!next) {
       $('nextTeams').textContent = '다음 경기 미정';
       $('nextMeta').textContent = '일정이 확정되면 새로고침으로 받아옵니다.';
       $('nextDday').textContent = '-';
+      $('calLink').href = '#';
       return;
     }
     $('nextTeams').textContent = next.home + ' vs ' + next.away;
@@ -646,59 +1511,74 @@
     }
   }
 
-  function renderSchedule() {
-    var up = (appData.upcoming || []).filter(function (m) { return activeComp === 'ALL' || m.comp === activeComp; });
-    $('upCount').textContent = up.length + '경기';
-    $('upcomingList').innerHTML = up.length ? up.map(function (m) {
-      return '<div class="card">' +
-        '<div class="match-row">' +
+  function matchCard(m, kind, idx, isNext) {
+    var isRes = kind === 'res';
+    var dateTxt = m.date_kst + (isRes ? '' : ' ' + (m.time_kst || ''));
+    var tail = isRes
+      ? '<span class="home-tag">' + (m.outcome === 'W' ? '승' : m.outcome === 'D' ? '무' : '패') + '</span>'
+      : '<span class="home-tag' + (m.is_home ? '' : ' away') + '">' + (m.is_home ? 'HOME' : 'AWAY') + '</span>';
+    return '<button class="match-card' + (isNext ? ' is-next' : '') + '" type="button" data-kind="' + kind + '" data-idx="' + idx + '">' +
+      '<div class="mc-top">' +
         '<span class="badge ' + compClass(m.comp) + '">' + esc(m.comp) + (m.round ? ' · ' + esc(m.round) : '') + '</span>' +
-        '<span class="match-date">' + esc(m.date_kst) + ' ' + esc(m.time_kst) + '</span>' +
-        '</div>' +
-        '<div class="match-teams">' + esc(m.home) + ' vs ' + esc(m.away) + '</div>' +
-        '<div class="match-sub">' +
-        '<span>📍 ' + esc(m.venue || '') + (m.note ? ' · ' + esc(m.note) : '') + '</span>' +
-        '<span class="home-tag">' + (m.is_home ? 'HOME' : 'AWAY') + '</span>' +
-        '</div>' +
-        '</div>';
-    }).join('') : '<div class="card"><div class="news-summary">해당 대회 일정이 없습니다.</div></div>';
+        '<span class="mc-date">' + esc(dateTxt) + '</span>' +
+      '</div>' +
+      '<div class="mc-mid">' +
+        '<div class="mc-teams">' + esc(m.home) + ' <span class="vs">vs</span> ' + esc(m.away) + '</div>' +
+        (isRes ? '<span class="score-box ' + esc(m.outcome || '') + '">' + esc(m.score) + '</span>' : '') +
+      '</div>' +
+      '<div class="mc-bot">' +
+        '<span class="mc-venue">📍 ' + esc(m.venue || (isRes ? (m.scorers ? '⚽ ' + m.scorers : '경기 종료') : '구장 미정')) + '</span>' +
+        '<span class="mc-tail">' + tail + '<span class="chev" aria-hidden="true">›</span></span>' +
+      '</div>' +
+      (isRes && m.scorers ? '<div class="mc-scorers">⚽ ' + esc(m.scorers) + '</div>' : '') +
+      '</button>';
+  }
 
-    var res = (appData.results || []).filter(function (m) { return activeComp === 'ALL' || m.comp === activeComp; });
-    $('resultsList').innerHTML = res.length ? res.map(function (m) {
-      return '<div class="card">' +
-        '<div class="match-row">' +
-        '<span class="badge ' + compClass(m.comp) + '">' + esc(m.comp) + (m.round ? ' · ' + esc(m.round) : '') + '</span>' +
-        '<span class="match-date">' + esc(m.date_kst) + '</span>' +
-        '</div>' +
-        '<div class="match-row" style="margin-top:6px;">' +
-        '<div class="match-teams" style="margin-top:0;">' + esc(m.home) + ' vs ' + esc(m.away) + '</div>' +
-        '<div class="score-box ' + esc(m.outcome || '') + '">' + esc(m.score) + '</div>' +
-        '</div>' +
-        (m.scorers ? '<div class="match-sub"><span>⚽ ' + esc(m.scorers) + '</span></div>' : '') +
-        '</div>';
-    }).join('') : '<div class="card"><div class="news-summary">해당 대회 결과가 없습니다.</div></div>';
+  function emptyBox(text) {
+    return '<div class="empty">' + esc(text) + '</div>';
+  }
+
+  function renderSchedule() {
+    curUp = (appData.upcoming || []).filter(matchFilter);
+    curRes = (appData.results || []).filter(matchFilter);
+
+    $('upCount').textContent = curUp.length + '경기';
+    $('upcomingList').innerHTML = curUp.length
+      ? curUp.map(function (m, i) { return matchCard(m, 'up', i, i === 0 && activeComp === 'ALL'); }).join('')
+      : emptyBox('해당 대회 일정이 없습니다.');
+
+    $('resultsList').innerHTML = curRes.length
+      ? curRes.map(function (m, i) { return matchCard(m, 'res', i); }).join('')
+      : emptyBox('해당 대회 결과가 없습니다.');
+
+    var recent = curRes.slice(0, 3);
+    $('recentResults').innerHTML = recent.length
+      ? recent.map(function (m, i) { return matchCard(m, 'res', i); }).join('')
+      : emptyBox('해당 대회 결과가 없습니다.');
   }
 
   function renderNews() {
     var list = appData.news || [];
-    $('newsList').innerHTML = list.map(function (n) {
-      var isRead = localStorage.getItem('rm_read_' + n.id) === '1';
+    $('newsList').innerHTML = list.length ? list.map(function (n) {
+      var isRead = false;
+      try { isRead = localStorage.getItem('rm_read_' + n.id) === '1'; } catch (err) { /* 무시 */ }
       return '<div class="card news-card' + (isRead ? ' read' : '') + '" data-nid="' + esc(n.id) + '">' +
-        '<div class="news-top"><span class="badge">' + esc(n.tag) + '</span><span>' + esc(n.date) + ' · ' + esc(n.source) + '</span></div>' +
+        '<div class="news-top"><span class="badge ' + compClass(n.tag) + '">' + esc(n.tag) + '</span><span>' + esc(n.date) + ' · ' + esc(n.source) + '</span></div>' +
         '<div class="news-title">' + esc(n.title) + '</div>' +
         '<div class="news-summary">' + esc(n.summary) + '</div>' +
-        '<div class="news-foot"><span style="color:var(--muted);">' + (isRead ? '✓ 읽음' : '읽지 않음') + '</span>' +
+        '<div class="news-foot"><span>' + (isRead ? '✓ 읽음' : '읽지 않음') + '</span>' +
         '<a class="news-link" href="' + esc(n.url) + '" target="_blank" rel="noopener">원문 보기 →</a></div>' +
         '</div>';
-    }).join('');
+    }).join('') : emptyBox('뉴스가 아직 없습니다.');
 
-    Array.prototype.forEach.call(document.querySelectorAll('.news-card'), function (el) {
+    $$('.news-card').forEach(function (el) {
       el.addEventListener('click', function (e) {
         if (e.target.tagName === 'A') return;
         var id = el.getAttribute('data-nid');
-        var next = localStorage.getItem('rm_read_' + id) === '1' ? '0' : '1';
-        localStorage.setItem('rm_read_' + id, next);
+        var was = localStorage.getItem('rm_read_' + id) === '1';
+        try { localStorage.setItem('rm_read_' + id, was ? '0' : '1'); } catch (err) { /* 무시 */ }
         renderNews();
+        if (!was) toast('✓ 읽음으로 표시했어요');
       });
     });
 
@@ -709,25 +1589,31 @@
             '<div class="headline-title">' + esc(h.title) + '</div>' +
             '<div class="headline-meta">' + esc(h.source) + ' · ' + esc(h.date) + '</div></a>';
         }).join('') + '</div>'
-      : '<div class="card"><div class="news-summary">새로고침하면 ESPN 헤드라인을 받아옵니다. (영문)</div></div>';
+      : '<div class="card"><div class="sc-detail">새로고침하면 ESPN 헤드라인을 받아옵니다. (영문)</div></div>';
     $('headlineTime').textContent = hs.length ? 'ESPN · 영문' : '영문';
   }
 
   function renderStandings() {
-    $('standingsList').innerHTML = (appData.standings || []).map(function (s) {
-      return '<div class="card">' +
-        '<div class="badge ' + compClass(s.comp) + '">' + esc(s.comp) + '</div>' +
-        '<div class="stat-rank">' + esc(s.rank) + '</div>' +
-        '<div style="font-size:14px; font-weight:700;">' + esc(s.record) + '</div>' +
-        '<div class="news-summary">' + esc(s.detail) + '</div>' +
+    var rows = appData.standings || [];
+    $('standingsList').innerHTML = rows.length ? rows.map(function (s, i) {
+      return '<div class="stat-card' + (i === 0 ? ' accent' : '') + '">' +
+        '<div class="sc-head">' +
+          '<span class="badge ' + compClass(s.comp) + '">' + esc(s.comp) + '</span>' +
+          '<span class="pill ' + (i === 0 ? 'pill-gold' : 'pill-blue') + '">' + esc(s.comp === 'UCL' ? '유럽' : '국내') + '</span>' +
+        '</div>' +
+        '<div class="sc-rank">' + esc(s.rank) + '</div>' +
+        '<div class="sc-record">' + esc(s.record) + '</div>' +
+        '<div class="sc-detail">' + esc(s.detail) + '</div>' +
         '</div>';
-    }).join('');
+    }).join('') : '<div class="empty">순위 정보가 없습니다. 새로고침해 주세요.</div>';
   }
 
   function renderFoot() {
     $('footNote').innerHTML =
-      '마지막 업데이트 <b>' + esc(lastUpdated) + '</b><br>' +
+      '마지막 업데이트 <strong>' + esc(lastUpdated) + '</strong><br>' +
       '내장 스냅샷 + ESPN 공개 데이터 · 한국시간(KST) 기준';
+    $('footNote2').innerHTML = esc(lastUpdated);
+    $('seasonLabel').textContent = (appData.season || EMBEDDED.season) + ' 시즌 · KST';
   }
 
   function renderAll() {
@@ -738,10 +1624,375 @@
     renderFoot();
   }
 
-  function toast(msg) {
-    var t = $('toast');
-    t.textContent = msg;
-    t.classList.remove('hidden');
+  /* ── 경기 상세 시트 · 라인업(네이버 해축 스타일) ───────────────────── */
+  var sheetSeq = 0;
+  var sheetTeamIdx = 0;
+  var LINEUP_CACHE = {};
+
+  function teamKoName(name) { return TEAM_KO[name] || name; }
+
+  function playerName(p) {
+    if (!p) return '';
+    return PLAYER_KO[p.n] || p.sn || p.n || '';
+  }
+
+  function eventIdOf(m) {
+    if (!m) return null;
+    if (m.event_id) return String(m.event_id);
+    var hit = /^espn-(\d+)$/.exec(String(m.id || ''));
+    return hit ? hit[1] : null;
+  }
+
+  function leagueSlugOf(m) {
+    if (m && m.lg) return m.lg;
+    if (m && m.comp && String(m.comp).indexOf('챔피언스') >= 0) return 'uefa.champions';
+    return 'esp.1';
+  }
+
+  function getLineup(m) {
+    if (!m) return null;
+    if (m.lineup) return m.lineup;
+    if (LINEUPS[m.id]) return normalizeLineup(LINEUPS[m.id]);
+    var eid = eventIdOf(m);
+    if (eid && LINEUP_CACHE[eid]) return LINEUP_CACHE[eid];
+    return null;
+  }
+
+  function normalizeLineup(lu) {
+    if (!lu || !lu.teams || lu.teams.length < 2) return null;
+    lu.teams = lu.teams.slice().sort(function (a, b) {
+      return (a.side === 'home' ? 0 : 1) - (b.side === 'home' ? 0 : 1);
+    });
+    return lu;
+  }
+
+  function parseEspnLineup(d) {
+    if (!d || !d.rosters || d.rosters.length < 2) return null;
+    var teams = d.rosters.map(function (r) {
+      var t = r.team || {};
+      var players = (r.roster || []).map(function (p) {
+        var ath = p.athlete || {};
+        var item = {
+          j: String(p.jersey || ''),
+          n: ath.displayName || '',
+          sn: ath.shortName || '',
+          pos: (p.position && p.position.abbreviation) || '',
+          st: !!p.starter,
+          g: [], a: [], y: [], r: [], out: null, in: null, forName: ''
+        };
+        (p.plays || []).forEach(function (play) {
+          var min = (play.clock && play.clock.displayValue) || '';
+          if (play.didScore) item.g.push(min + (play.penaltyKick ? '(PK)' : ''));
+          if (play.didAssist) item.a.push(min);
+          if (play.yellowCard) item.y.push(min);
+          if (play.redCard) item.r.push(min);
+          if (play.substitution) {
+            if (p.starter) item.out = min;
+            else item.in = min;
+          }
+        });
+        if (p.subbedInFor && p.subbedInFor.athlete) item.forName = p.subbedInFor.athlete.displayName || '';
+        return item;
+      });
+      return {
+        side: r.homeAway || '',
+        name: t.displayName || '',
+        abbr: t.abbreviation || '',
+        logo: (t.logos && t.logos[0] && t.logos[0].href) || '',
+        formation: r.formation || '',
+        players: players
+      };
+    });
+    var gi = d.gameInfo || {};
+    var out = { venue: (gi.venue && gi.venue.fullName) || '', teams: teams };
+    if (gi.attendance) out.att = gi.attendance;
+    return normalizeLineup(out);
+  }
+
+  function fetchLineup(m) {
+    var eid = eventIdOf(m);
+    if (!eid) return Promise.resolve(null);
+    if (LINEUP_CACHE[eid]) return Promise.resolve(LINEUP_CACHE[eid]);
+    var slug = leagueSlugOf(m);
+    var all = 'https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=' + eid;
+    var lg = 'https://site.api.espn.com/apis/site/v2/sports/soccer/' + slug + '/summary?event=' + eid;
+    return fetchJson(all).catch(function () { return fetchJson(lg); })
+      .then(function (d) {
+        var lu = parseEspnLineup(d);
+        if (lu) {
+          LINEUP_CACHE[eid] = lu;
+          m.lineup = lu;
+        }
+        return lu;
+      })
+      .catch(function () { return null; });
+  }
+
+  /* 포지션 → 줄(골키퍼 0 … 최전방 4) */
+  function posRow(pos) {
+    var p = String(pos || '').toUpperCase();
+    if (!p || p === 'SUB') return 2;
+    if (/^(DM|CDM)/.test(p)) return 2;
+    if (p === 'G' || p === 'GK') return 0;
+    if (/^(CD|CB|RB|LB|RWB|LWB|SW|D)/.test(p)) return 1;
+    if (/^(CM|M|RM|LM|MF)/.test(p)) return 2;
+    if (/^(AM|CAM|SS)/.test(p)) return 3;
+    if (/^(F|CF|ST|RW|LW|FW)/.test(p)) return 4;
+    return 2;
+  }
+
+  /* 포지션 → 좌(-1)·중앙(0)·우(1) */
+  function sideRank(pos) {
+    var p = String(pos || '').toUpperCase();
+    if (p === 'G' || p === 'GK') return 0;
+    if (p.slice(-2) === '-L') return -1;
+    if (p.slice(-2) === '-R') return 1;
+    if (p.charAt(0) === 'L') return -1;
+    if (p.charAt(0) === 'R') return 1;
+    return 0;
+  }
+
+  function buildRows(team) {
+    var buckets = [[], [], [], [], []];
+    (team.players || []).forEach(function (p) {
+      if (!p.st) return;
+      buckets[posRow(p.pos)].push(p);
+    });
+    var rows = [];
+    buckets.forEach(function (row) {
+      if (!row.length) return;
+      row.sort(function (a, b) { return sideRank(a.pos) - sideRank(b.pos); });
+      rows.push(row);
+    });
+    return rows;
+  }
+
+  function playerToken(p) {
+    var badges = '';
+    if (p.g && p.g.length) badges += '<i class="bd bd-goal">⚽' + (p.g.length > 1 ? p.g.length : '') + '</i>';
+    if (p.a && p.a.length) badges += '<i class="bd bd-assist">👟</i>';
+    if (p.y && p.y.length) badges += '<i class="bd bd-yellow">🟨</i>';
+    if (p.r && p.r.length) badges += '<i class="bd bd-red">🟥</i>';
+    if (p.out) badges += '<i class="bd bd-sub">🔄</i>';
+
+    var tip = [playerName(p) + (p.pos ? ' · ' + p.pos : '')];
+    if (p.g && p.g.length) tip.push('골 ' + p.g.join(', '));
+    if (p.a && p.a.length) tip.push('도움 ' + p.a.join(', '));
+    if (p.y && p.y.length) tip.push('경고 ' + p.y.join(', '));
+    if (p.r && p.r.length) tip.push('퇴장 ' + p.r.join(', '));
+    if (p.out) tip.push('교체 아웃 ' + p.out);
+
+    return '<div class="pui" title="' + esc(tip.join(' · ')) + '">' +
+      '<span class="pui-bub">' +
+        '<span class="pui-shirt">' + esc(p.j || '') + '</span>' +
+        (badges ? '<span class="pui-badges">' + badges + '</span>' : '') +
+      '</span>' +
+      '<span class="pui-name">' + esc(playerName(p)) + '</span>' +
+      '</div>';
+  }
+
+  function pitchHtml(team) {
+    var rows = buildRows(team);
+    var n = rows.length;
+    var html = '<div class="pitch">' +
+      '<span class="pitch-mid" aria-hidden="true"></span>' +
+      '<span class="pitch-circle" aria-hidden="true"></span>' +
+      '<span class="pitch-spot" aria-hidden="true"></span>' +
+      '<span class="pitch-box top" aria-hidden="true"></span>' +
+      '<span class="pitch-box top small" aria-hidden="true"></span>' +
+      '<span class="pitch-box bottom" aria-hidden="true"></span>' +
+      '<span class="pitch-box bottom small" aria-hidden="true"></span>';
+    rows.forEach(function (row, i) {
+      var y = n === 1 ? 50 : 11 + (i * (78 / (n - 1)));
+      html += '<div class="pitch-row" style="bottom:' + y.toFixed(1) + '%">' +
+        row.map(playerToken).join('') + '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function benchHtml(team) {
+    var bench = (team.players || []).filter(function (p) { return !p.st; });
+    if (!bench.length) return '';
+    var ins = bench.filter(function (p) { return p.in; });
+    var rest = bench.filter(function (p) { return !p.in; });
+    var html = '<div class="lu-sec-head"><h4>후보선수</h4><span class="muted-sm">교체 투입 ' + ins.length + '명 · 대기 ' + rest.length + '명</span></div>' +
+      '<div class="lu-bench">';
+    ins.concat(rest).forEach(function (p) {
+      var meta = p.in
+        ? '<b>🔄 ' + esc(p.in) + '</b>' + (p.forName ? ' ' + esc(playerName({ n: p.forName, sn: '' })) : '')
+        : '대기';
+      html += '<div class="lu-bp' + (p.in ? ' in' : '') + '">' +
+        '<span class="lu-j">' + esc(p.j || '') + '</span>' +
+        '<span class="lu-n">' + esc(playerName(p)) + '</span>' +
+        '<span class="lu-meta">' + meta + '</span>' +
+        '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function lineupBody(lu, idx) {
+    var t = lu.teams[idx];
+    if (!t) return '<div class="lu-empty">라인업 정보 없음</div>';
+    var head = '<div class="lu-head">' +
+      (t.logo ? '<img src="' + esc(t.logo) + '" alt="" loading="lazy" />' : '') +
+      '<b>' + esc(teamKoName(t.name)) + '</b>' +
+      '<span class="lu-side">' + (t.side === 'home' ? '홈' : '원정') + '</span>' +
+      '<span class="lu-form">' + esc(t.formation || '-') + '</span>' +
+      '</div>';
+    return head + pitchHtml(t) + benchHtml(t) +
+      '<p class="lu-note">선발·교체·포메이션은 ESPN 공식 라인업 데이터 기준입니다.</p>';
+  }
+
+  function luTabsHtml(m, lu) {
+    var names = lu
+      ? lu.teams.map(function (t) { return teamKoName(t.name); })
+      : [m.home, m.away];
+    var logos = lu ? lu.teams.map(function (t) { return t.logo || ''; }) : ['', ''];
+    return names.map(function (nm, i) {
+      return '<button class="lu-tab' + (i === sheetTeamIdx ? ' is-on' : '') + '" type="button" data-team="' + i + '" aria-pressed="' + (i === sheetTeamIdx ? 'true' : 'false') + '">' +
+        (logos[i] ? '<img src="' + esc(logos[i]) + '" alt="" loading="lazy" />' : '') +
+        '<span>' + esc(nm) + '</span></button>';
+    }).join('');
+  }
+
+  function bindLuTabs(lu) {
+    $$('.lu-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        sheetTeamIdx = Number(btn.getAttribute('data-team'));
+        $$('.lu-tab').forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        var body = $('luBody');
+        if (body && lu) body.innerHTML = lineupBody(lu, sheetTeamIdx);
+      });
+    });
+  }
+
+  function paintLu(lu, m) {
+    var tabs = $('luTabs');
+    if (tabs) tabs.innerHTML = luTabsHtml(m, lu);
+    bindLuTabs(lu);
+    var body = $('luBody');
+    if (body) body.innerHTML = lineupBody(lu, sheetTeamIdx);
+  }
+
+  function lineupScorersHtml(lu, fallback) {
+    var lines = [];
+    if (lu) {
+      lu.teams.forEach(function (t) {
+        var list = [];
+        (t.players || []).forEach(function (p) {
+          if (p.g && p.g.length) list.push(playerName(p) + ' ' + p.g.join('·'));
+        });
+        if (list.length) lines.push({ team: teamKoName(t.name), txt: list.join(', ') });
+      });
+    }
+    if (!lines.length && fallback) lines.push({ team: '', txt: fallback });
+    if (!lines.length) return '';
+    return '<div class="lu-scorers">' + lines.map(function (l) {
+      return '<div class="lu-scorer-row">⚽ ' + (l.team ? '<b>' + esc(l.team) + '</b>' : '') + '<span>' + esc(l.txt) + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  function sheetActionButtons(kind, idx) {
+    return '<div class="sheet-actions">' +
+      '<button class="btn-ghost" type="button" id="sheetCopyOne" data-kind="' + kind + '" data-idx="' + idx + '" style="min-height:44px; border-radius:13px; font-size:12.5px;">📋 이 경기 요약 복사</button>' +
+      '</div>';
+  }
+
+  function bindSheetCopy(kind, listIdx, isRes) {
+    var one = $('sheetCopyOne');
+    if (!one) return;
+    one.addEventListener('click', function () {
+      var list = kind === 'res' ? curRes : curUp;
+      var mm = list[Number(one.getAttribute('data-idx'))];
+      if (!mm) return;
+      var txt = '⚽ ' + mm.date_kst + ' ' + mm.home + ' ' + (isRes ? mm.score + ' ' + mm.away + ' (' + resultWord(mm) + ')' : (mm.time_kst || '') + ' KST vs ' + mm.away);
+      copyText(txt, '경기 요약을 복사했어요.');
+    });
+  }
+
+  function openUpcomingSheet(m, idx) {
+    sheetSeq++;
+    var rows = [
+      ['대회', esc(m.comp) + (m.round ? ' · ' + esc(m.round) : '')],
+      ['일시', esc(m.date_kst) + ' ' + esc(m.time_kst || '') + ' KST'],
+      ['구장', esc(m.venue || '미정')],
+      ['홈/원정', m.is_home ? '홈 (베르나베우)' : '원정']
+    ];
+    if (m.note) rows.push(['메모', esc(m.note)]);
+
+    var html =
+      '<div class="sheet-badge-row">' +
+        '<span class="badge ' + compClass(m.comp) + '">' + esc(m.comp) + (m.round ? ' · ' + esc(m.round) : '') + '</span>' +
+        '<span class="pill ' + (m.is_home ? 'pill-blue' : '') + '">' + (m.is_home ? 'HOME' : 'AWAY') + '</span>' +
+      '</div>' +
+      '<h3 class="sheet-teams">' + esc(m.home) + ' <span class="vs">vs</span> ' + esc(m.away) + '</h3>' +
+      '<div class="info-list">' +
+        rows.map(function (r) { return '<div class="info-row"><span class="ir-k">' + r[0] + '</span><span class="ir-v">' + r[1] + '</span></div>'; }).join('') +
+      '</div>' +
+      '<div class="sheet-actions">' +
+        '<a class="btn-primary" href="' + esc(gcalUrl(m)) + '" target="_blank" rel="noopener" style="text-decoration:none;">📅 구글 캘린더에 추가</a>' +
+      '</div>' +
+      sheetActionButtons('up', idx) +
+      '<p class="sheet-note">일정·중계 시간은 KST 기준이며 방송사 사정에 따라 바뀔 수 있습니다.</p>';
+
+    openSheet('경기 상세', html);
+    bindSheetCopy('up', idx, false);
+  }
+
+  function openResultSheet(m, idx) {
+    var seq = ++sheetSeq;
+    sheetTeamIdx = 0;
+    var lu = getLineup(m);
+    var rows = [['일시', esc(m.date_kst) + ' KST']];
+    if (lu && lu.venue) rows.push(['구장', esc(lu.venue)]);
+    else if (m.venue) rows.push(['구장', esc(m.venue)]);
+    if (lu && lu.att) rows.push(['관중', Number(lu.att).toLocaleString('ko-KR') + '명']);
+    rows.push(['결과', resultWord(m) + ' · ' + esc(m.score)]);
+
+    var html =
+      '<div class="sheet-badge-row">' +
+        '<span class="badge ' + compClass(m.comp) + '">' + esc(m.comp) + (m.round ? ' · ' + esc(m.round) : '') + '</span>' +
+        '<span class="pill ' + (m.outcome === 'W' ? 'pill-green' : m.outcome === 'D' ? 'pill-gold' : 'pill-red') + '">' + resultWord(m) + '</span>' +
+      '</div>' +
+      '<h3 class="sheet-teams">' + esc(m.home) + ' <span class="vs">vs</span> ' + esc(m.away) + '</h3>' +
+      '<span class="sheet-score ' + esc(m.outcome || '') + '">' + esc(m.score) + '</span>' +
+      lineupScorersHtml(lu, m.scorers) +
+      '<div class="info-list">' +
+        rows.map(function (r) { return '<div class="info-row"><span class="ir-k">' + r[0] + '</span><span class="ir-v">' + r[1] + '</span></div>'; }).join('') +
+      '</div>' +
+      '<div class="lu-tabs" id="luTabs" role="group" aria-label="팀 선택">' + luTabsHtml(m, lu) + '</div>' +
+      '<div id="luBody">' + (lu ? lineupBody(lu, 0) : '<div class="lu-loading"><i></i>라인업 불러오는 중…</div>') + '</div>' +
+      sheetActionButtons('res', idx);
+
+    openSheet('경기 결과', html);
+    bindSheetCopy('res', idx, true);
+    bindLuTabs(lu);
+
+    if (!lu) {
+      fetchLineup(m).then(function (found) {
+        if (seq !== sheetSeq || $('sheetBackdrop').hidden) return;
+        if (found) paintLu(found, m);
+        else $('luBody').innerHTML = '<div class="lu-empty">라인업 정보 없음<br><span style="font-size:11px;">ESPN에 이 경기의 선발 라인업 데이터가 없습니다.</span></div>';
+      });
+    }
+  }
+
+  function resultWord(m) {
+    return m.outcome === 'W' ? '승' : m.outcome === 'D' ? '무' : '패';
+  }
+
+  function openMatch(kind, idx) {
+    var list = kind === 'res' ? curRes : curUp;
+    var m = list[idx];
+    if (!m) return;
+    if (kind === 'res') openResultSheet(m, idx);
+    else openUpcomingSheet(m, idx);
   }
 
   /* ── ESPN 실시간 갱신 ───────────────────────────────────────────────── */
@@ -991,13 +2242,19 @@
     });
   }
 
+  function setLoading(on) {
+    var btn = $('refreshBtn');
+    btn.classList.toggle('is-loading', !!on);
+    btn.disabled = !!on;
+  }
+
   function doRefresh(loud) {
     var btn = $('refreshBtn');
     if (btn.disabled) return;
-    if (loud) { btn.textContent = '불러오는 중...'; btn.disabled = true; }
+    if (loud) setLoading(true);
     if (!navigator.onLine) {
       if (loud) {
-        btn.textContent = '↻ 새로고침'; btn.disabled = false;
+        setLoading(false);
         toast('오프라인 상태예요. 마지막 업데이트 ' + lastUpdated + ' 데이터로 보여 드립니다.');
       }
       return;
@@ -1023,7 +2280,7 @@
       apply(out);
     }).catch(function () {
       if (loud) {
-        btn.textContent = '↻ 새로고침'; btn.disabled = false;
+        setLoading(false);
         toast('실시간 갱신이 안 됐어요. 마지막 업데이트 ' + lastUpdated + ' 데이터로 보여 드립니다.');
       }
     });
@@ -1036,15 +2293,13 @@
       stamp();
       renderAll();
       if (loud) {
-        btn.textContent = '↻ 새로고침';
-        btn.disabled = false;
-        toast('✓ ' + lastUpdated + ' 최신 정보 반영 — 결과·순위·헤드라인');
+        setLoading(false);
+        toast('✓ ' + lastUpdated + ' 최신 정보 반영');
       }
     }
-    if (!loud) { /* 조용히 갱신: 실패해도 아무 것도 띄우지 않는다 */ }
   }
 
-  /* ── 최근 결과 복사 ─────────────────────────────────────────────────── */
+  /* ── 요약·복사 ──────────────────────────────────────────────────────── */
   function summaryText() {
     var lines = ['⚽ 레알 마드리드 최근 경기 (' + lastUpdated + ')'];
     (appData.results || []).slice(0, 5).forEach(function (m) {
@@ -1056,11 +2311,13 @@
     return lines.join('\n');
   }
 
-  function copySummary() {
-    var txt = summaryText();
-    var done = function () { toast('최근 경기 요약을 복사했어요. 붙여넣기 하세요.'); };
+  function copyText(txt, okMsg) {
+    var done = function () { toast(okMsg || '복사했어요. 붙여넣기 하세요.'); };
     var fail = function () {
-      toast('복사가 막혔어요. 아래 요약을 길게 눌러 복사하세요. / ' + txt.replace(/\n/g, ' · '));
+      openSheet('복사할 내용', '<p class="sheet-note">자동 복사가 막혔어요. 아래 내용을 길게 눌러 복사하세요.</p>' +
+        '<textarea class="copy-area" rows="8" readonly>' + esc(txt) + '</textarea>');
+      var area = document.querySelector('.copy-area');
+      if (area) { area.focus(); area.select(); }
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(done).catch(fail);
@@ -1069,25 +2326,49 @@
     }
   }
 
+  function copySummary() {
+    copyText(summaryText(), '최근 경기 요약을 복사했어요. 붙여넣기 하세요.');
+  }
+
   /* ── 탭·필터 ────────────────────────────────────────────────────────── */
+  function showView(name) {
+    activeView = name;
+    $$('.view').forEach(function (v) {
+      var on = v.getAttribute('data-view') === name;
+      v.hidden = !on;
+      v.classList.toggle('is-active', on);
+    });
+    $$('.tab').forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setComp(comp) {
+    activeComp = comp;
+    $$('.seg-btn[data-comp]').forEach(function (b) {
+      var on = b.getAttribute('data-comp') === comp;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderSchedule();
+  }
+
   function bindTabs() {
-    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (btn) {
+    $$('.tab').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        var t = btn.getAttribute('data-tab');
-        ['schedule', 'news', 'standings'].forEach(function (id) {
-          $('tab-' + id).classList.toggle('hidden', id !== t);
-        });
+        showView(btn.getAttribute('data-tab'));
       });
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.pill'), function (btn) {
+    $$('.seg-btn[data-comp]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        Array.prototype.forEach.call(document.querySelectorAll('.pill'), function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        activeComp = btn.getAttribute('data-comp');
-        renderSchedule();
+        setComp(btn.getAttribute('data-comp'));
       });
+    });
+    $$('[data-goto]').forEach(function (btn) {
+      btn.addEventListener('click', function () { showView(btn.getAttribute('data-goto')); });
     });
   }
 
@@ -1096,33 +2377,42 @@
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   }
 
-  function showInstallBar() {
-    if (isStandalone() || localStorage.getItem(K_DISMISS) === '1') return;
-    $('installBar').classList.remove('hidden');
-    if (deferredPrompt) $('installBtn').classList.remove('hidden');
+  function showInstallButton() {
+    if (isStandalone()) return;
+    $('installBtn').classList.remove('hidden');
+  }
+
+  function installGuideSheet() {
+    openSheet('홈 화면에 추가',
+      '<p class="sheet-note">홈 화면에 추가하면 주소창 없는 전체 화면으로 열려 진짜 앱처럼 쓸 수 있어요.</p>' +
+      '<div class="install-steps">' +
+        '<div class="install-step"><span class="step-num">1</span><div><b>안드로이드 크롬</b>오른쪽 위 ⋮ → <b style="display:inline">홈 화면에 추가</b>(앱 설치)를 누르세요.</div></div>' +
+        '<div class="install-step"><span class="step-num">2</span><div><b>아이폰 사파리</b>아래 공유 버튼 → <b style="display:inline">홈 화면에 추가</b>를 누르세요.</div></div>' +
+        '<div class="install-step"><span class="step-num">3</span><div><b>설치되면</b>홈 화면의 레알 마드리드 엠블럼 아이콘으로 바로 열립니다.</div></div>' +
+      '</div>');
   }
 
   function bindInstall() {
-    $('installClose').addEventListener('click', function () {
-      localStorage.setItem(K_DISMISS, '1');
-      $('installBar').classList.add('hidden');
-    });
     $('installBtn').addEventListener('click', function () {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(function () {
-        deferredPrompt = null;
-        $('installBtn').classList.add('hidden');
-        $('installBar').classList.add('hidden');
-      });
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function () {
+          deferredPrompt = null;
+          $('installBtn').classList.add('hidden');
+          toast('✓ 홈 화면에 추가했어요');
+        });
+      } else {
+        installGuideSheet();
+      }
     });
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredPrompt = e;
-      showInstallBar();
+      showInstallButton();
     });
     window.addEventListener('appinstalled', function () {
-      $('installBar').classList.add('hidden');
+      $('installBtn').classList.add('hidden');
+      toast('✓ 홈 화면에 추가했어요');
     });
   }
 
@@ -1139,13 +2429,43 @@
       if (t) lastUpdated = t;
     } catch (err) { /* 무시 */ }
 
+    applyTheme(currentTheme(), true);
     bindTabs();
     bindInstall();
     renderAll();
-    showInstallBar();
+    showInstallButton();
 
     $('refreshBtn').addEventListener('click', function () { doRefresh(true); });
     $('copyBtn').addEventListener('click', copySummary);
+    var copy2 = $('copyBtn2');
+    if (copy2) copy2.addEventListener('click', copySummary);
+
+    $('themeBtn').addEventListener('click', function () {
+      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', false);
+    });
+
+    $('sheetClose').addEventListener('click', closeSheet);
+    $('sheetBackdrop').addEventListener('click', function (e) {
+      if (e.target === $('sheetBackdrop')) closeSheet();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('sheetBackdrop').hidden) closeSheet();
+    });
+
+    // 경기 카드 → 상세 시트
+    document.addEventListener('click', function (e) {
+      var card = e.target.closest ? e.target.closest('.match-card') : null;
+      if (!card) return;
+      openMatch(card.getAttribute('data-kind'), Number(card.getAttribute('data-idx')));
+    });
+
+    // 상단바 스크롤 그림자
+    var topbar = $('topbar');
+    var onScroll = function () {
+      topbar.classList.toggle('is-scrolled', window.scrollY > 6);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
     // 조용한 자동 갱신 (10분에 한 번)
     var at = Number(localStorage.getItem(K_AT) || 0);

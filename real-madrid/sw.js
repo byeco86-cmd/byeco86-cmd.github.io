@@ -1,5 +1,5 @@
 /* 레알 마드리드 매치보드 — 앱 껍데기 오프라인 캐시 (API 호출은 그대로 네트워크로) */
-const CACHE = 'rm-board-v1';
+const CACHE = 'rm-board-v2';
 const ASSETS = [
   './',
   './index.html',
