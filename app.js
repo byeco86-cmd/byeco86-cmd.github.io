@@ -1335,7 +1335,7 @@
     var b = e && e.b1Quota;
     var parts = [];
     if (q) parts.push("1F 피주임 " + (q.p6 || 0) + " · 피사원 " + (q.p2 || 0) + " · 피인턴 " + (q.p7 || 0));
-    if (b) parts.push("B1 키노예1 " + (b.k1 || 0) + " · 키노예2 " + (b.k2 || 0));
+    if (b && !(e && e.b1QuotaLabel)) parts.push("B1 키노예1 " + (b.k1 || 0) + " · 키노예2 " + (b.k2 || 0));
     return parts.length ? " (" + parts.join(" · ") + ")" : "";
   }
 
@@ -1685,10 +1685,10 @@
         '<span class="hud-tile">🧭 체험단 <b>' + ((s.deals && s.deals.total) || 0) + '</b>건 점수화</span>'],
       "1": ['<span class="hud-tile day">📅 오늘 전체 <b>' + ((s.entries && s.entries.today) || 0) + '</b>건</span>',
         '<span class="hud-tile">🎟️ 총 누적 <b>' + ((s.entries && s.entries.total) || 0) + '</b>건</span>',
-        '<span class="hud-tile">🎯 신규 B1 <b>' + ((s.entries && s.entries.b1Quota) ? ((s.entries.b1Quota.k1 || 0) + (s.entries.b1Quota.k2 || 0)) : 0) + '</b>건/일</span>',
+        '<span class="hud-tile">🎯 신규 B1 <b>' + esc((s.entries && s.entries.b1HudLabel) || "하루 160건") + '</b></span>',
         '<span class="hud-tile">🎫 0원 쿠폰 <b>' + ((s.coupons && s.coupons.zero) || 0) + '</b>종</span>'],
       "B1": ['<span class="hud-tile">🔑 <b>3</b>기 가동 · 노션 연결</span>',
-        '<span class="hud-tile">🎯 하루 <b>80</b>건씩</span>',
+        '<span class="hud-tile">🎯 ' + esc(f.hudGoal || "하루 80건씩") + '</span>',
         '<span class="hud-tile">🎟️ 키노예1 <b>' + kt("k1") + '</b> · 키노예2 <b>' + kt("k2") + '</b> · 키노예3 <b>' + kt("k3") + '</b>건</span>',
         '<span class="hud-tile">💳 결제·발송 <b>없음</b></span>']
     }[f.id] || [];
