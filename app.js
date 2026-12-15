@@ -1192,9 +1192,9 @@
     var box = $("#scheduleList");
     if (!box || !data.schedule || !data.schedule.days) return;
     var stamp = $("#scheduleStamp");
-    if (stamp) stamp.textContent = data.schedule.updatedAt + " · " + data.schedule.sources;
+    if (stamp) stamp.textContent = data.schedule.updatedAt.slice(11) + " 기준 · 구글 2계정";
     var note = $("#scheduleNote");
-    if (note) note.textContent = data.schedule.note || "";
+    if (note) note.textContent = (data.schedule.note || "") + " (" + data.schedule.sources + ")";
     box.innerHTML = data.schedule.days.map(function (day) {
       return '<div class="sched-day">' +
         '<div class="sd-head"><span class="sd-date">' + esc(day.label || day.date) + '</span>' +
