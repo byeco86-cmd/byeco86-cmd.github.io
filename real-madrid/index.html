@@ -1378,6 +1378,12 @@
     'Espi': '에스피',
     'Carlos Espí': '에스피',
     'Yan Diomande': '디오망데',
+    'Andriy Lunin': '루닌',
+    'Ibrahima Konaté': '코나테',
+    'Denzel Dumfries': '둘프리스',
+    'Marc Cucurella': '쿠쿠레야',
+    'Thiago Pitarch': '피타르크',
+    'Sergio Mestre': '메스트레',
     'Diomande': '디오망데'
   };
 
@@ -1530,7 +1536,7 @@
         (isRes ? '<span class="score-box ' + esc(m.outcome || '') + '">' + esc(m.score) + '</span>' : '') +
       '</div>' +
       '<div class="mc-bot">' +
-        '<span class="mc-venue">📍 ' + esc(m.venue || (isRes ? (m.scorers ? '⚽ ' + m.scorers : '경기 종료') : '구장 미정')) + '</span>' +
+        '<span class="mc-venue">' + (m.venue ? '📍 ' + esc(m.venue) : (isRes ? '경기 종료' : '구장 미정')) + '</span>' +
         '<span class="mc-tail">' + tail + '<span class="chev" aria-hidden="true">›</span></span>' +
       '</div>' +
       (isRes && m.scorers ? '<div class="mc-scorers">⚽ ' + esc(m.scorers) + '</div>' : '') +
@@ -2410,10 +2416,14 @@
     $('installBtn').addEventListener('click', function () {
       if (deferredPrompt) {
         deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function () {
+        deferredPrompt.userChoice.then(function (res) {
           deferredPrompt = null;
-          $('installBtn').classList.add('hidden');
-          toast('✓ 홈 화면에 추가했어요');
+          if (res && res.outcome === 'accepted') {
+            $('installBtn').classList.add('hidden');
+            toast('✓ 홈 화면에 추가했어요');
+          } else {
+            installGuideSheet();
+          }
         });
       } else {
         installGuideSheet();
