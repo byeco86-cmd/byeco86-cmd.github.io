@@ -151,9 +151,15 @@
       fur: "#F6DCC6", furDark: "#D2A98B", furLight: "#FFF7EF", cheek: "#F0A9A0",
       suit: "#6A3B4E", suitLight: "#855064", lapel: "#9A6076", trouser: "#522C3B",
       shirt: "#FFFFFF", tie: "#F2C46A", tieStyle: "necktie"
+    },
+    /* 1F 버드 — 네이버 AI (흰 비둘기 · 네이버 초록 정장) */
+    bird: {
+      fur: "#EDF4FB", furDark: "#A6BBD0", furLight: "#FFFFFF", beak: "#1FAE5B", cheek: "#F3B9BE",
+      suit: "#0B6B3A", suitLight: "#12884B", lapel: "#17A05B", trouser: "#084F2B",
+      shirt: "#FFFFFF", tie: "#03C75A", tieStyle: "necktie"
     }
   };
-  var EAR = { captain: "tiger", p1: "shiba", p2: "rabbit", p0: "bear", p4: "fox", p3: "squirrel", p5: "wolf", p6: "penguin", p7: "hamster", k1: "cat", k2: "mouse", k3: "hamster" };
+  var EAR = { captain: "tiger", p1: "shiba", p2: "rabbit", p0: "bear", p4: "fox", p3: "squirrel", p5: "wolf", p6: "penguin", p7: "hamster", k1: "cat", k2: "mouse", k3: "hamster", bird: "bird" };
 
   /* 직급별 수트 디테일 — 라펠·조끼·단추·포켓스퀘어·커프스 (회장님 호랑이는 별도 룩 유지) */
   var SUIT = {
@@ -167,7 +173,8 @@
     p7: { lapel: "notch", vest: false, db: false, sheen: "#AEBBCA", pin: null, square: null, cuff: "#DCE3EC", watch: null, buttons: "pale" },
     k1: { lapel: "peak", vest: false, db: false, sheen: "#C9B6E4", pin: "gold", square: "#F3ECFB", squareEdge: "#B49CD6", cuff: "#D9C8EE", watch: null, buttons: "silver" },
     k2: { lapel: "notch", vest: false, db: false, sheen: "#8FC9BC", pin: "silver", square: "#E6F5F0", squareEdge: "#8FBDB2", cuff: "#CFE8E1", watch: null, buttons: "silver" },
-    k3: { lapel: "shawl", vest: false, db: false, sheen: "#E0A9B8", pin: "pearl", square: "#FBEDF1", squareEdge: "#C08E9C", cuff: "#EBCBD3", watch: null, buttons: "pale" }
+    k3: { lapel: "shawl", vest: false, db: false, sheen: "#E0A9B8", pin: "pearl", square: "#FBEDF1", squareEdge: "#C08E9C", cuff: "#EBCBD3", watch: null, buttons: "pale" },
+    bird: { lapel: "peak", vest: false, db: false, sheen: "#9BE3BE", pin: "silver", square: "#EAFBF1", squareEdge: "#7FC9A5", cuff: "#C9F0DC", watch: null, buttons: "pale" }
   };
   var PIN_COL = { gold: "#E9C46A", silver: "#D2DCE6", pale: "#DFF7EE", pearl: "#FBF3F7" };
   var BTN_COL = { gold: "#E2BC5C", silver: "#C2CCD6", pale: "#5D6B80" };
@@ -324,11 +331,17 @@
         '<path d="M35.9 19.2l2.8-6.8-5.4 3.2z" fill="' + a.furLight + '"/>';
     }
     if (kind === "mouse") {
-      /* 생쥐 — 동그란 큰 귀 (B1F 키노예2) */
+      /* 생쥐 — 동그란 큰 귀 (1F 키노예2) */
       return '<circle cx="17.4" cy="15.6" r="6.1" fill="' + a.fur + '"/>' +
         '<circle cx="17.4" cy="15.8" r="3.3" fill="' + (a.cheek || "#F2B8B4") + '" opacity=".8"/>' +
         '<circle cx="38.6" cy="15.6" r="6.1" fill="' + a.fur + '"/>' +
         '<circle cx="38.6" cy="15.8" r="3.3" fill="' + (a.cheek || "#F2B8B4") + '" opacity=".8"/>';
+    }
+    if (kind === "bird") {
+      /* 비둘기 — 이마에 세운 깃털 볏 (1F 버드) */
+      return '<path d="M26.6 17.4c-1.0-3.6-1.0-6.1.4-7.6 1.5 1.4 2.0 3.4 1.9 6.4z" fill="' + a.fur + '"/>' +
+        '<path d="M29.2 16.8c.1-3.0.7-5.1 2.2-6.3 1.1 1.7 1.2 3.9.5 6.7z" fill="' + a.fur + '"/>' +
+        '<path d="M28.7 9.4c.9 1.2 1.2 2.8.9 4.6" stroke="' + a.furDark + '" stroke-width=".5" fill="none" opacity=".5"/>';
     }
     /* squirrel */
     return '<path d="M19.4 20.6L16.2 11.2l6.6 3.7z" fill="' + a.fur + '"/>' +
@@ -359,6 +372,11 @@
       /* 생쥐 — 가느다란 꼬리 */
       return '<path d="M17.9 59.0c-5.0.4-7.8 3.0-7.6 6.8" fill="none" stroke="' + a.fur + '"' +
         ' stroke-width="2.2" stroke-linecap="round" opacity=".9"/>';
+    }
+    if (kind === "bird") {
+      /* 비둘기 — 오른쪽으로 뻗은 깃 꼬리 */
+      return '<path d="M38.2 57.2c4.8.2 7.8 2.4 8.2 6.0-3.4-.2-6.2-1.7-8.2-4.4z" fill="' + a.fur + '"/>' +
+        '<path d="M38.4 58.2c3.6.4 6.0 2.0 6.8 4.6-2.6-.4-4.8-1.6-6.2-3.6z" fill="' + a.furDark + '" opacity=".45"/>';
     }
     if (kind === "squirrel") {
       return '<path d="M39.8 61.4c4.6-.2 7.6-3 7.8-7 .2-3.6-2.2-6.4-5-6.2-2.2.2-3.4 2.4-2.6 4.2.6 1.4 2.4 1.6 3.3.5" fill="none" stroke="' + a.furDark + '" stroke-width="7.4" stroke-linecap="round"/>' +
@@ -466,6 +484,9 @@
       /* 펭귄 — 앞면은 힌색, 부리는 주황 */
       s.push('<ellipse cx="28" cy="30.4" rx="10.3" ry="9.4" fill="' + a.furLight + '" opacity=".97"/>' +
         '<path d="M18.9 26.6c1.4-4.2 5-6.6 9.1-6.6s7.7 2.4 9.1 6.6z" fill="' + a.furLight + '" opacity=".6"/>');
+    } else if (kind === "bird") {
+      /* 비둘기 — 밝은 앞얼굴, 부리는 따로 */
+      s.push('<ellipse cx="28" cy="29.8" rx="11.0" ry="9.8" fill="' + a.furLight + '" opacity=".6"/>');
     } else if (kind === "wolf") {
       /* 늑대 — 길게 뻗은 회색 주둥이 */
       s.push('<ellipse cx="28" cy="33.4" rx="8.4" ry="6.9" fill="' + a.furLight + '"/>' +
@@ -527,6 +548,12 @@
     if (kind === "penguin") {
       s.push('<path d="M25.5 30.4h5L28 34.7z" fill="' + (a.beak || "#F5A623") + '" stroke="#D98A12" stroke-width=".4" stroke-linejoin="round"/>' +
         '<path d="M26.2 31.3h3.6" stroke="#FFE0A8" stroke-width=".5" stroke-linecap="round" opacity=".85"/>');
+    } else if (kind === "bird") {
+      /* 비둘기 — 네이버 초록 부리 + 볼터치 */
+      s.push('<path d="M25.6 29.4h4.8L28 34.0z" fill="' + (a.beak || "#1FAE5B") + '" stroke="#0F7A3F" stroke-width=".4" stroke-linejoin="round"/>' +
+        '<path d="M26.3 30.2h3.4" stroke="#A7ECBF" stroke-width=".5" stroke-linecap="round" opacity=".9"/>' +
+        '<ellipse cx="18.2" cy="31.6" rx="2.4" ry="1.5" fill="' + (a.cheek || "#F3B9BE") + '" opacity=".38"/>' +
+        '<ellipse cx="37.8" cy="31.6" rx="2.4" ry="1.5" fill="' + (a.cheek || "#F3B9BE") + '" opacity=".38"/>');
     } else if (kind === "wolf") {
       s.push('<path d="M25.2 30.2c.5-1.7 5.1-1.7 5.6 0 .5 1.5-.9 2.8-2.8 2.8s-3.3-1.3-2.8-2.8z" fill="#1E242C"/>' +
         '<path d="M28 33v1.5" stroke="#1E242C" stroke-width=".9" stroke-linecap="round"/>' +
@@ -1057,7 +1084,7 @@
     /* 12/15 14:25 지시(4시간마다 각 50건)처럼 일일 목표 기준이 바뀌면 이 라벨을 씁니다. */
     var b1Goal = (s.entries && s.entries.b1QuotaLabel)
       ? s.entries.b1QuotaLabel
-      : "B1 하루 " + (((s.entries && s.entries.b1Quota) ? (s.entries.b1Quota.k1 || 0) + (s.entries.b1Quota.k2 || 0) : 0)) + "건 목표";
+      : "1F 응모실 하루 " + (((s.entries && s.entries.b1Quota) ? (s.entries.b1Quota.k1 || 0) + (s.entries.b1Quota.k2 || 0) : 0)) + "건 목표";
     var cards = [
       {
         cls: "accent",
@@ -1335,7 +1362,7 @@
     var b = e && e.b1Quota;
     var parts = [];
     if (q) parts.push("1F 피주임 " + (q.p6 || 0) + " · 피사원 " + (q.p2 || 0) + " · 피인턴 " + (q.p7 || 0));
-    if (b && !(e && e.b1QuotaLabel)) parts.push("B1 키노예1 " + (b.k1 || 0) + " · 키노예2 " + (b.k2 || 0));
+    if (b && !(e && e.b1QuotaLabel)) parts.push("1F 키노예1 " + (b.k1 || 0) + " · 키노예2 " + (b.k2 || 0));
     return parts.length ? " (" + parts.join(" · ") + ")" : "";
   }
 
@@ -1676,20 +1703,21 @@
     var kt = function (id) { return (by[id] && by[id].total) || 0; };
     var pend = pendingDecisions().length;
     var tiles = {
-      "4": ['<span class="hud-tile">📣 08:00 브리핑 <b>✓</b></span>',
+      "5": ['<span class="hud-tile">📣 08:00 브리핑 <b>✓</b></span>',
         '<span class="hud-tile warn">👑 결정 대기 <b>' + pend + '</b></span>',
         '<button type="button" class="hud-tile hud-btn" data-profile="captain">👑 회장석 ›</button>'],
-      "3": ['<span class="hud-tile code"><i></i><i></i><i></i></span>',
+      "4": ['<span class="hud-tile code"><i></i><i></i><i></i></span>',
         '<span class="hud-tile">🔗 GitHub 동기화 <b>✓</b></span>'],
-      "2": ['<span class="hud-tile">🔍 게이트 ② 검증</span>',
+      "3": ['<span class="hud-tile">🔍 게이트 ② 검증</span>',
         '<span class="hud-tile">🧭 체험단 <b>' + ((s.deals && s.deals.total) || 0) + '</b>건 점수화</span>'],
-      "1": ['<span class="hud-tile day">📅 오늘 전체 <b>' + ((s.entries && s.entries.today) || 0) + '</b>건</span>',
+      "2": ['<span class="hud-tile day">📅 오늘 전체 <b>' + ((s.entries && s.entries.today) || 0) + '</b>건</span>',
         '<span class="hud-tile">🎟️ 총 누적 <b>' + ((s.entries && s.entries.total) || 0) + '</b>건</span>',
-        '<span class="hud-tile">🎯 신규 B1 <b>' + esc((s.entries && s.entries.b1HudLabel) || "하루 160건") + '</b></span>',
+        '<span class="hud-tile">🎯 1F 응모실 <b>' + esc((s.entries && s.entries.b1HudLabel) || "4시간 50건씩") + '</b></span>',
         '<span class="hud-tile">🎫 0원 쿠폰 <b>' + ((s.coupons && s.coupons.zero) || 0) + '</b>종</span>'],
-      "B1": ['<span class="hud-tile">🔑 <b>3</b>기 가동 · 노션 연결</span>',
+      "1": ['<span class="hud-tile">🔑 <b>3</b>기 + 🕊️ 버드 가동</span>',
         '<span class="hud-tile">🎯 ' + esc(f.hudGoal || "하루 80건씩") + '</span>',
         '<span class="hud-tile">🎟️ 키노예1 <b>' + kt("k1") + '</b> · 키노예2 <b>' + kt("k2") + '</b> · 키노예3 <b>' + kt("k3") + '</b>건</span>',
+        '<span class="hud-tile">🕊️ 버드 <b>네이버</b> 인증 응모</span>',
         '<span class="hud-tile">💳 결제·발송 <b>없음</b></span>']
     }[f.id] || [];
     return '<div class="floor-hud">' + tiles.join("") + '</div>';
@@ -1909,24 +1937,24 @@
      ------------------------------------------------------------ */
   /* 층별 좌표 — 각 층 안에서의 % */
   var FLOOR_SPOTS = {
-    "4": [[46, 74], [57, 78], [66, 72], [52, 82]],
-    "3": [[24, 76], [36, 80], [64, 74], [75, 78]],
-    "2": [[38, 78], [50, 74], [60, 80], [45, 84]],
-    "1": [[44, 78], [56, 74], [66, 80], [50, 84]],
-    "B1": [[34, 76], [50, 80], [66, 75], [42, 84]]
+    "5": [[46, 74], [57, 78], [66, 72], [52, 82]],
+    "4": [[24, 76], [36, 80], [64, 74], [75, 78]],
+    "3": [[38, 78], [50, 74], [60, 80], [45, 84]],
+    "2": [[44, 78], [56, 74], [66, 80], [50, 84]],
+    "1": [[34, 76], [50, 80], [66, 75], [42, 84], [58, 79]]
   };
   /* 좌표는 바닥 배경 이미지에 그려진 3D 책상·의자 위치에 맞춰 둡니다 (책상 앞·옆에 서는 구도)
-     · 4F 회장님은 대형 책상 앞 러그 위, 피비서는 구석 자기 책상 자리
-     · 3F·2F는 벽 쪽 책상 곁, 1F는 3인 데스크 사이 통로 */
+     · 5F 회장님은 대형 책상 앞 러그 위, 피비서는 구석 자기 책상 자리
+     · 4F·3F는 벽 쪽 책상 곁, 2F는 3인 데스크 사이 통로, 1F 응모실은 키노예·버드 자리 */
   var HOME = {
     captain: [68.3, 78.4], p1: [39.0, 76.9],
     p0: [33.0, 60.0], p5: [63.4, 67.0],
     p4: [34.0, 60.0], p3: [67.0, 72.2],
     p6: [28.0, 68.0], p2: [50.0, 69.0], p7: [73.3, 76.5],
-    k1: [31.0, 74.0], k2: [50.0, 79.0], k3: [69.0, 74.5]
+    k1: [31.0, 74.0], k2: [50.0, 79.0], k3: [69.0, 74.5], bird: [58.0, 79.0]
   };
-  /* 각자 자기 자리 곁 바닥 여백을 오가며 걷습니다 — 2F·3F 중앙 라운지 테이블·스툴과
-     4F 회장님 책상, 1F 3인 데스크를 지나지 않도록 캐릭터마다 손으로 잡은 좌표입니다. */
+  /* 각자 자기 자리 곁 바닥 여백을 오가며 걷습니다 — 3F·4F 중앙 라운지 테이블·스툴과
+     5F 회장님 책상, 2F 3인 데스크, 1F 키노예·버드 자리를 지나지 않도록 캐릭터마다 손으로 잡은 좌표입니다. */
   var SPOTS = {
     captain: [[68.3, 78.4], [63.4, 80.6], [72.2, 80.0], [66.2, 74.9]],
     p1: [[39.0, 76.9], [35.8, 80.4], [42.2, 79.0], [37.4, 73.2]],
@@ -1939,44 +1967,47 @@
     p7: [[73.3, 76.5], [72.2, 75.2], [77.0, 76.2], [74.0, 78.4]],
     k1: [[31.0, 74.0], [27.8, 77.4], [35.4, 76.4], [29.6, 71.8]],
     k2: [[50.0, 79.0], [46.2, 81.4], [54.0, 80.4], [48.8, 77.5]],
-    k3: [[69.0, 74.5], [66.0, 77.4], [72.6, 76.6], [67.4, 72.2]]
+    k3: [[69.0, 74.5], [66.0, 77.4], [72.6, 76.6], [67.4, 72.2]],
+    bird: [[58.0, 79.0], [55.4, 81.6], [61.6, 80.8], [56.8, 76.4]]
   };
   var LINES = {
-    captain: ["👑 최종 의사결정 대기", "📣 08:00 브리핑 확인", "🏛️ 4F 기획실 상주", "⚡ 릴레이 보고 수신"],
-    p0: ["🛠️ 웹앱 3F 개편", "🔗 GitHub 동기화", "⚙️ 자동화 개발 중", "📋 고난도 실무 처리"],
+    captain: ["👑 최종 의사결정 대기", "📣 08:00 브리핑 확인", "🏛️ 5F 기획실 상주", "⚡ 릴레이 보고 수신"],
+    p0: ["🛠️ 웹앱 4F 개편", "🔗 GitHub 동기화", "⚙️ 자동화 개발 중", "📋 고난도 실무 처리"],
     p1: ["📣 08:00 통합 브리핑", "🧾 응모 제외 · 기획·보고 전담", "🪙 토큰 절약 모드", "⚡ 크레딧 릴레이 총괄"],
     p5: ["🛠️ 코드 리뷰 2건", "📈 X 실시간 트렌드", "🧪 데이터 정합성 확인", "🗂️ 클부장 백업 대기"],
     p4: ["🔍 교차 검증 완료", "💡 아이디어 제안", "💬 전략 조언", "📰 아침 뉴스 브리핑"],
     p3: ["🔎 리서치 정리 중", "🗓️ 일정표 업데이트", "🎟️ 체험단 조사", "🩺 의료기기 브리핑"],
-    p6: ["🏃 1F 중복 대조·기록 유지", "🗣️ 수시 보고 체계", "🎒 토리 입학 서류 12/18", "✅ 응모 결과 정리"],
-    p2: ["🎯 1F 중복 대조·기록 유지", "⏱️ 2시간마다 20건 · 누적 866건", "💼 쥬베뉴 지원자·메디잡", "☕ 네이버페이 로그인 대기"],
-    p7: ["🧾 이카운트 ERP 전담", "📋 후보 목록 정리 중", "🔁 1F 중복 대조 보조", "🖥️ 원주 02:00 확인 요청 2건"],
+    p6: ["🏃 2F 중복 대조·기록 유지", "🗣️ 수시 보고 체계", "🎒 토리 입학 서류 12/18", "✅ 응모 결과 정리"],
+    p2: ["🎯 2F 중복 대조·기록 유지", "⏱️ 2시간마다 20건 · 누적 866건", "💼 쥬베뉴 지원자·메디잡", "☕ 네이버페이 로그인 대기"],
+    p7: ["🧾 이카운트 ERP 전담", "📋 후보 목록 정리 중", "🔁 2F 중복 대조 보조", "🖥️ 원주 02:00 확인 요청 2건"],
     k1: ["🔑 010-3711-8587 · 4시간 50건", "🎟️ 0원·무인증 설문 응모", "📨 노션 완료 보고", "🚫 결제·인증 건 제외"],
     k2: ["🔑 010-8031-8576 · 4시간 50건", "🔍 쇼핑 가격 감시 중", "🎟️ 12/16 3건 완료", "💳 결제는 승인 후"],
-    k3: ["🔑 X·타플랫폼 대량 응모", "🎟️ 번호 010-3711-8587", "📨 노션 연결 완료(12/11)", "🚫 결제·인증 건 제외"]
+    k3: ["🔑 X·타플랫폼 대량 응모", "🎟️ 번호 010-3711-8587", "📨 노션 연결 완료(12/11)", "🚫 결제·인증 건 제외"],
+    bird: ["🕊️ 네이버 로그인 응모", "📝 네이버폼·블로그 댓글", "🗂️ 노션 작업실 체크", "🚫 결제·본인인증 없음"]
   };
   var FLOOR_LINES = {
-    "4": {
+    "5": {
       captain: ["👑 최종 의사결정 대기", "📣 08:00 브리핑 확인", "🏛️ 기획실 상주", "⚡ 릴레이 보고 수신"],
       p1: ["📣 08:00 통합 브리핑", "🗂️ 04:00 전체 상황공유", "🧾 응모 제외 · 기획·보고 전담", "🪙 토큰 절약 모드"]
     },
-    "3": {
-      p0: ["🛠️ 웹앱 3F 개편", "🔗 GitHub 동기화", "⚙️ 자동화 개발 중", "📋 고난도 실무 처리"],
+    "4": {
+      p0: ["🛠️ 웹앱 4F 개편", "🔗 GitHub 동기화", "⚙️ 자동화 개발 중", "📋 고난도 실무 처리"],
       p5: ["🛠️ 코드 리뷰 2건", "📈 X 실시간 트렌드", "🧪 데이터 정합성 확인", "🗂️ 클부장 백업 대기"]
     },
-    "2": {
+    "3": {
       p4: ["🔍 교차 검증 완료", "💬 전략 조언 3건", "📰 아침 뉴스 브리핑", "🩺 의료기기 브리핑"],
       p3: ["🔎 리서치 정리 중", "🧺 가족 일정 확인", "🗓️ 일정표 업데이트", "🎟️ 체험단 조사"]
     },
-    "1": {
-      p2: ["🎯 1F 중복 대조·기록 유지", "⏱️ 2시간마다 20건 · 누적 866건", "💼 쥬베뉴 지원자·메디잡", "☕ 네이버페이 로그인 대기"],
-      p6: ["🏃 1F 중복 대조·기록 유지", "🗣️ 수시 보고 체계", "🎒 토리 입학 서류 12/18", "✅ 응모 결과 정리"],
-      p7: ["🧾 이카운트 ERP 전담", "📋 후보 목록 정리 중", "🔁 1F 중복 대조 보조", "🖥️ 원주 02:00 확인 요청 2건"]
+    "2": {
+      p2: ["🎯 2F 중복 대조·기록 유지", "⏱️ 2시간마다 20건 · 누적 866건", "💼 쥬베뉴 지원자·메디잡", "☕ 네이버페이 로그인 대기"],
+      p6: ["🏃 2F 중복 대조·기록 유지", "🗣️ 수시 보고 체계", "🎒 토리 입학 서류 12/18", "✅ 응모 결과 정리"],
+      p7: ["🧾 이카운트 ERP 전담", "📋 후보 목록 정리 중", "🔁 2F 중복 대조 보조", "🖥️ 원주 02:00 확인 요청 2건"]
     },
-    "B1": {
+    "1": {
       k1: ["🔑 010-3711-8587 · 4시간 50건", "🎟️ 0원·무인증 설문 응모", "📨 노션 완료 보고", "🚫 결제·인증 건 제외"],
       k2: ["🔑 010-8031-8576 · 4시간 50건", "🔍 쇼핑 가격 감시 중", "🎟️ 12/16 3건 완료", "💳 결제는 승인 후"],
-      k3: ["🔑 X·타플랫폼 대량 응모", "🎟️ 번호 010-3711-8587", "📨 노션 연결 완료(12/11)", "🚫 결제·인증 건 제외"]
+      k3: ["🔑 X·타플랫폼 대량 응모", "🎟️ 번호 010-3711-8587", "📨 노션 연결 완료(12/11)", "🚫 결제·인증 건 제외"],
+      bird: ["🕊️ 네이버 로그인 응모", "📝 네이버폼·블로그 댓글", "🗂️ 노션 작업실 체크", "🚫 결제·인증 없음"]
     }
   };
 

@@ -522,11 +522,11 @@ html[data-theme="dark"] .motion-btn.is-on { background: linear-gradient(140deg, 
   text-align: center;
   box-shadow: inset 0 1px 0 #fff;
 }
-.floor-switch .floor-btn[data-floor="4"].is-on { background: radial-gradient(120% 120% at 50% 0%, #fdf4de, #f1dcae); border-color: #e4cf9f; }
-.floor-switch .floor-btn[data-floor="3"].is-on { background: radial-gradient(120% 120% at 50% 0%, #eafaf3, #c9ecdd); border-color: #aadfc9; }
-.floor-switch .floor-btn[data-floor="2"].is-on { background: radial-gradient(120% 120% at 50% 0%, #ebf3fd, #cfdff3); border-color: #b7d1ec; }
-.floor-switch .floor-btn[data-floor="1"].is-on { background: radial-gradient(120% 120% at 50% 0%, #f1fae4, #dbecc4); border-color: #c6e2ab; }
-.floor-switch .floor-btn[data-floor="B1"].is-on { background: radial-gradient(120% 120% at 50% 0%, #f0ebfb, #d9cfee); border-color: #c3b2e3; }
+.floor-switch .floor-btn[data-floor="5"].is-on { background: radial-gradient(120% 120% at 50% 0%, #fdf4de, #f1dcae); border-color: #e4cf9f; }
+.floor-switch .floor-btn[data-floor="4"].is-on { background: radial-gradient(120% 120% at 50% 0%, #eafaf3, #c9ecdd); border-color: #aadfc9; }
+.floor-switch .floor-btn[data-floor="3"].is-on { background: radial-gradient(120% 120% at 50% 0%, #ebf3fd, #cfdff3); border-color: #b7d1ec; }
+.floor-switch .floor-btn[data-floor="2"].is-on { background: radial-gradient(120% 120% at 50% 0%, #f1fae4, #dbecc4); border-color: #c6e2ab; }
+.floor-switch .floor-btn[data-floor="1"].is-on { background: radial-gradient(120% 120% at 50% 0%, #e9f9ef, #c6ecd8); border-color: #9fdcbb; }
 .floor-switch .floor-btn.is-on {
   background: linear-gradient(180deg, #ffffff, #f2f5fa);
   color: #22314a;
@@ -647,16 +647,16 @@ html[data-theme="dark"] .office-stage.style-clay { background: linear-gradient(1
   transition: background .3s ease, box-shadow .3s ease;
 }
 .office-stage[data-focus]:not([data-focus="all"]) .shaft-stops i { flex-grow: .62; }
+.office-stage[data-focus="5"] .shaft-stops i[data-stop="5"],
 .office-stage[data-focus="4"] .shaft-stops i[data-stop="4"],
 .office-stage[data-focus="3"] .shaft-stops i[data-stop="3"],
 .office-stage[data-focus="2"] .shaft-stops i[data-stop="2"],
-.office-stage[data-focus="1"] .shaft-stops i[data-stop="1"],
-.office-stage[data-focus="B1"] .shaft-stops i[data-stop="B1"] { flex-grow: 3.2; }
+.office-stage[data-focus="1"] .shaft-stops i[data-stop="1"] { flex-grow: 3.2; }
+.office-stage[data-focus="5"] .shaft-stops i[data-stop="5"]::after,
 .office-stage[data-focus="4"] .shaft-stops i[data-stop="4"]::after,
 .office-stage[data-focus="3"] .shaft-stops i[data-stop="3"]::after,
 .office-stage[data-focus="2"] .shaft-stops i[data-stop="2"]::after,
-.office-stage[data-focus="1"] .shaft-stops i[data-stop="1"]::after,
-.office-stage[data-focus="B1"] .shaft-stops i[data-stop="B1"]::after { background: #7c6bbf; box-shadow: 0 0 8px rgba(124, 107, 191, .85); }
+.office-stage[data-focus="1"] .shaft-stops i[data-stop="1"]::after { background: #7c6bbf; box-shadow: 0 0 8px rgba(124, 107, 191, .85); }
 
 .shaft-car {
   position: absolute;
@@ -747,7 +747,7 @@ html[data-theme="dark"] .office-stage.style-clay { background: linear-gradient(1
 .floor.tone-blue .floor-scene { background-image: url("floor-3f.webp"); }
 .floor.tone-mint .floor-scene { background-image: url("floor-2f.webp"); }
 .floor.tone-green .floor-scene { background-image: url("floor-1f.webp"); }
-/* B1F 지하 키노예실 — 1F 장면을 보랏빛으로 어둡게 깔아 지하 느낌만 냅니다 (이미지 추가 없음) */
+/* 1F 응모실(기존 B1F 승격) — 2F 장면을 보랏빛으로 깔아 응모실 느낌을 냅니다 (이미지 추가 없음) */
 .floor.tone-violet .floor-scene {
   background-image: linear-gradient(180deg, #7d6cad, #4d3f78), url("floor-1f.webp");
   background-blend-mode: multiply, normal;
@@ -756,8 +756,7 @@ html[data-theme="dark"] .office-stage.style-clay { background: linear-gradient(1
   background-image: linear-gradient(180deg, #8d7cbb, #5b4c88), url("clay-1f.webp");
   background-blend-mode: multiply, normal;
 }
-/* 지하층은 바닥 비네팅을 연보라로 낮춰 장면이 뜨지 않게 */
-.floor.tone-violet::after { background: linear-gradient(0deg, rgba(240, 236, 255, .20), transparent); }
+/* 지하층은 바닥 비네팅을 연보라로 낮춰 장면이 뜨지 않게 */.floor.tone-violet::after { background: linear-gradient(0deg, rgba(240, 236, 255, .20), transparent); }
 html[data-theme="dark"] .floor.tone-violet:not(.is-dim) .floor-scene {
   filter: brightness(.92) saturate(.9);
 }
@@ -1550,6 +1549,7 @@ button.floor-card:active { transform: scale(.98); box-shadow: none; }
 .chain-node.blue .cn-ava { border-color: #95BAD9; }
 .chain-node.sage .cn-ava { border-color: #A9C88C; }
 .chain-node.mint .cn-ava { border-color: #10A37F; }
+.chain-node.sky .cn-ava { border-color: #23C16B; }
 .chain-arrow { display: none; }
 
 .team-grid { display: grid; gap: 8px; margin-bottom: 12px; }
@@ -2487,8 +2487,9 @@ html[data-theme="dark"] .relay-node.is-now { background: linear-gradient(160deg,
   pointer-events: none;
 }
 .floor.is-focus .floor-hud { opacity: 1; transform: none; }
-/* 1F는 캐릭터 머리 위 숫자 배지와 겹치지 않도록 모니터를 위쪽 2×2로 모읍니다 */
-.floor[data-floor="1"] .floor-hud {
+/* 2F 작업장은 캐릭터 머리 위 숫자 배지와 겹치지 않도록 모니터를 위쪽 2×2로 모으고,
+   1F 응모실은 4명(키노예1·2·3·버드)이라 아래쪽 2×2로 모읍니다 */
+.floor[data-floor="2"] .floor-hud {
   top: auto;
   bottom: 8px;
   left: 7px;
@@ -2496,6 +2497,16 @@ html[data-theme="dark"] .relay-node.is-now { background: linear-gradient(160deg,
   display: grid;
   grid-template-columns: auto auto;
   gap: 4px;
+  align-items: end;
+}
+.floor[data-floor="1"] .floor-hud {
+  top: 54px;
+  right: 7px;
+  left: auto;
+  bottom: auto;
+  display: grid;
+  grid-template-columns: auto;
+  gap: 3px;
   align-items: end;
 }
 .floor.is-focus .hud-btn { pointer-events: auto; }
