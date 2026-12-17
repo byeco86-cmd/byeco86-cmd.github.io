@@ -2487,8 +2487,7 @@ html[data-theme="dark"] .relay-node.is-now { background: linear-gradient(160deg,
   pointer-events: none;
 }
 .floor.is-focus .floor-hud { opacity: 1; transform: none; }
-/* 2F 작업장은 캐릭터 머리 위 숫자 배지와 겹치지 않도록 모니터를 위쪽 2×2로 모으고,
-   1F 응모실은 4명(키노예1·2·3·버드)이라 아래쪽 2×2로 모읍니다 */
+/* 2F 작업장은 캐릭터 머리 위 숫자 배지와 겹치지 않도록 모니터를 위쪽 2×2로 모읍니다 */
 .floor[data-floor="2"] .floor-hud {
   top: auto;
   bottom: 8px;
@@ -2497,16 +2496,6 @@ html[data-theme="dark"] .relay-node.is-now { background: linear-gradient(160deg,
   display: grid;
   grid-template-columns: auto auto;
   gap: 4px;
-  align-items: end;
-}
-.floor[data-floor="1"] .floor-hud {
-  top: 54px;
-  right: 7px;
-  left: auto;
-  bottom: auto;
-  display: grid;
-  grid-template-columns: auto;
-  gap: 3px;
   align-items: end;
 }
 .floor.is-focus .hud-btn { pointer-events: auto; }

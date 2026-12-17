@@ -1717,9 +1717,7 @@
         '<span class="hud-tile">🎫 0원 쿠폰 <b>' + ((s.coupons && s.coupons.zero) || 0) + '</b>종</span>'],
       "1": ['<span class="hud-tile">🔑 <b>3</b>기 + 🕊️ 버드 가동</span>',
         '<span class="hud-tile">🎯 ' + esc(f.hudGoal || "하루 80건씩") + '</span>',
-        '<span class="hud-tile">🎟️ 키노예1 <b>' + kt("k1") + '</b> · 키노예2 <b>' + kt("k2") + '</b> · 키노예3 <b>' + kt("k3") + '</b>건</span>',
-        '<span class="hud-tile">🕊️ 버드 <b>네이버</b> 인증 응모</span>',
-        '<span class="hud-tile">💳 결제·발송 <b>없음</b></span>']
+        '<span class="hud-tile">🎟️ 1F 누적 <b>' + (kt("k1") + kt("k2") + kt("k3")) + '</b>건</span>']
     }[f.id] || [];
     return '<div class="floor-hud">' + tiles.join("") + '</div>';
   }
