@@ -1,7 +1,7 @@
 /* 자동 생성 파일입니다. 원본은 data.json — scripts/build-seed.py 로 다시 만듭니다. */
 window.SECRETARY_SEED = {
-  "version": "v47",
-  "updatedAt": "2026-12-17 22:20",
+  "version": "v48",
+  "updatedAt": "2026-12-17 23:00",
   "captain": {
     "name": "회장님",
     "badge": "회장님 전용",
@@ -2020,7 +2020,7 @@ window.SECRETARY_SEED = {
         "크레딧 릴레이 총괄",
         "응모 제외 · 토큰 절약"
       ],
-      "line": "피비서 · [12/17 22:20] v47 배포 · 08:00 통합 브리핑 · 응모 실행 제외"
+      "line": "피비서 · [12/17 23:00] v48 배포 · 1F 밝은 로비·버드 민트 정장 · 1F·2F 가구 재배치"
     },
     {
       "id": "4",

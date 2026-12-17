@@ -709,7 +709,8 @@ html[data-theme="dark"] .office-stage.style-clay { background: linear-gradient(1
 .floor.tone-mint { --tone: #7fdcb8; --tone-rgb: 127, 220, 184; }
 .floor.tone-blue { --tone: #8fc0f0; --tone-rgb: 143, 192, 240; }
 .floor.tone-green { --tone: #b4dc86; --tone-rgb: 180, 220, 134; }
-.floor.tone-violet { --tone: #b9a6e6; --tone-rgb: 185, 166, 230; }
+/* 1F 응모실 — 밝은 로비 톤 (v48: 보랏빛 → 따뜻한 아이보리·아프리콧) */
+.floor.tone-violet { --tone: #f0b27a; --tone-rgb: 240, 178, 122; }
 .floor.is-focus {
   flex-grow: 3.2;
   box-shadow: 0 0 0 2px var(--tone), 0 0 22px -4px rgba(var(--tone-rgb), .55), 0 14px 28px -14px rgba(0, 0, 0, .85);
@@ -746,25 +747,39 @@ html[data-theme="dark"] .office-stage.style-clay { background: linear-gradient(1
 .floor.tone-gold .floor-scene { background-image: url("floor-4f.webp"); }
 .floor.tone-blue .floor-scene { background-image: url("floor-3f.webp"); }
 .floor.tone-mint .floor-scene { background-image: url("floor-2f.webp"); }
-.floor.tone-green .floor-scene { background-image: url("floor-1f.webp"); }
-/* 1F 응모실(기존 B1F 승격) — 2F 작업장 장면(floor-1f.webp)을 보랏빛으로 깔아 응모실 느낌을 냅니다 (이미지 추가 없음) */
+/* 2F 작업장(v48) — 3인 데스크를 좌·중·우로 벌리고 화이트보드·수납장을 더한 새 배치 */
+.floor.tone-green .floor-scene { background-image: url("office-2f-workshop.webp"); }
+/* 1F 응모실(v48) — 지상 1층 로비처럼 환한 톤.
+   새 1F 장면(office-1f-lobby.webp)이 밝은 사진이라 보랏빛 multiply를 걷어내고,
+   위에 옅은 아이보리 워시 + 창가 스카이 빛 + 바닥 민트 빛만 얹어 화사하게 만듭니다. */
 .floor.tone-violet .floor-scene {
-  background-image: linear-gradient(180deg, #7d6cad, #4d3f78), url("floor-1f.webp");
-  background-blend-mode: multiply, normal;
+  background-image:
+    radial-gradient(112% 76% at 74% -10%, rgba(162, 217, 255, .60), transparent 64%),
+    radial-gradient(64% 46% at 96% 0%, rgba(255, 203, 143, .50), transparent 72%),
+    radial-gradient(96% 64% at 6% 112%, rgba(150, 234, 194, .60), transparent 70%),
+    linear-gradient(172deg, rgba(255, 247, 224, .50) 0%, rgba(255, 236, 205, .30) 46%, rgba(202, 238, 255, .42) 100%),
+    url("office-1f-lobby.webp");
 }
 .office-stage.style-clay .floor.tone-violet .floor-scene {
-  background-image: linear-gradient(180deg, #8d7cbb, #5b4c88), url("clay-1f.webp");
-  background-blend-mode: multiply, normal;
+  background-image:
+    radial-gradient(112% 76% at 74% -10%, rgba(192, 233, 255, .55), transparent 62%),
+    radial-gradient(64% 46% at 94% 2%, rgba(255, 214, 168, .32), transparent 72%),
+    radial-gradient(88% 58% at 10% 108%, rgba(192, 244, 216, .48), transparent 68%),
+    linear-gradient(172deg, rgba(255, 251, 240, .56) 0%, rgba(255, 243, 220, .30) 48%, rgba(226, 246, 255, .42) 100%),
+    url("office-1f-lobby-clay.webp");
 }
-/* 1F 응모실은 바닥 비네팅을 연보라로 낮춰 장면이 뜨지 않게 */
-.floor.tone-violet::after { background: linear-gradient(0deg, rgba(240, 236, 255, .20), transparent); }
+/* 밝은 장면 위에서 한 겹 더 환하게 — 단, 다른 층을 볼 때 흐려지는 is-dim 상태는 건드리지 않습니다 */
+.floor.tone-violet:not(.is-dim) .floor-scene { filter: brightness(1.05) saturate(1.06); }
+/* 1F 바닥 비네팅은 아이보리로 — 밝은 배경에서도 이름표가 또렷하게 */
+.floor.tone-violet::after { background: linear-gradient(0deg, rgba(255, 252, 244, .58), transparent); }
+/* 나이트 오피스에서도 1F는 켜 둔 로비처럼 가장 밝게 */
 html[data-theme="dark"] .floor.tone-violet:not(.is-dim) .floor-scene {
-  filter: brightness(.92) saturate(.9);
+  filter: brightness(.9) saturate(1.02);
 }
 .office-stage.style-clay .floor.tone-gold .floor-scene { background-image: url("clay-4f.webp"); }
 .office-stage.style-clay .floor.tone-blue .floor-scene { background-image: url("clay-3f.webp"); }
 .office-stage.style-clay .floor.tone-mint .floor-scene { background-image: url("clay-2f.webp"); }
-.office-stage.style-clay .floor.tone-green .floor-scene { background-image: url("clay-1f.webp"); }
+.office-stage.style-clay .floor.tone-green .floor-scene { background-image: url("office-2f-workshop-clay.webp"); }
 html[data-theme="dark"] .floor:not(.is-dim) .floor-scene { filter: brightness(.55) saturate(.78); }
 
 /* 바닥 쪽 은은한 비네팅 — 캐릭터 이름표 가독성 */
@@ -804,7 +819,7 @@ html[data-theme="dark"] .floor:not(.is-dim) .floor-scene { filter: brightness(.5
 .floor.tone-mint .fl-no { background: #cfe9dc; }
 .floor.tone-blue .fl-no { background: #cfe0ef; }
 .floor.tone-green .fl-no { background: #d8e8c7; }
-.floor.tone-violet .fl-no { background: #d9cfee; }
+.floor.tone-violet .fl-no { background: #ffe2c6; }
 .fl-name {
   min-width: 0;
   font-size: 11px;
@@ -1245,7 +1260,7 @@ button.floor-card:active { transform: scale(.98); box-shadow: none; }
 .tone-mint .fc-no { background: linear-gradient(145deg, #6bb293, #4a8a6e); }
 .tone-blue .fc-no { background: linear-gradient(145deg, #6a98c2, #4a7395); }
 .tone-green .fc-no { background: linear-gradient(145deg, #84ad6c, #5d864a); }
-.tone-violet .fc-no { background: linear-gradient(145deg, #8b78c9, #63519c); }
+.tone-violet .fc-no { background: linear-gradient(145deg, #eaa868, #c07a35); }
 .floor-card .fc-body { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
 .floor-card .fc-name { font-size: 14px; font-weight: 850; letter-spacing: -0.3px; line-height: 1.3; }
 .floor-card .fc-who { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 1px; }
@@ -1281,7 +1296,7 @@ button.floor-card:active { transform: scale(.98); box-shadow: none; }
 .floor-card.is-detail.tone-mint::before { background: linear-gradient(90deg, #6bb293, #4a8a6e); }
 .floor-card.is-detail.tone-blue::before { background: linear-gradient(90deg, #6a98c2, #4a7395); }
 .floor-card.is-detail.tone-green::before { background: linear-gradient(90deg, #84ad6c, #5d864a); }
-.floor-card.is-detail.tone-violet::before { background: linear-gradient(90deg, #8b78c9, #63519c); }
+.floor-card.is-detail.tone-violet::before { background: linear-gradient(90deg, #eaa868, #c07a35); }
 .floor-card.is-detail .fc-head { display: flex; align-items: center; gap: 12px; }
 .floor-card.is-detail .fc-head .fc-body { flex: 1 1 auto; }
 .fc-line {
@@ -2488,8 +2503,10 @@ html[data-theme="dark"] .relay-node.is-now { background: linear-gradient(160deg,
   pointer-events: none;
 }
 .floor.is-focus .floor-hud { opacity: 1; transform: none; }
-/* 2F 작업장은 캐릭터 머리 위 숫자 배지와 겹치지 않도록 모니터를 위쪽 2×2로 모읍니다 */
-.floor[data-floor="2"] .floor-hud {
+/* 2F 작업장·1F 응모실은 캐릭터 머리 위 숫자 배지·말풍선과 겹치지 않도록
+   모니터를 아래쪽(빈 바닥)으로 내리고 2열로 모읍니다 */
+.floor[data-floor="2"] .floor-hud,
+.floor[data-floor="1"] .floor-hud {
   top: auto;
   bottom: 8px;
   left: 7px;
@@ -2524,6 +2541,29 @@ html[data-theme="dark"] .relay-node.is-now { background: linear-gradient(160deg,
 .hud-tile.code i:nth-child(2) { width: 45%; animation-delay: -.9s; background: #f3c977; }
 .hud-tile.code i:nth-child(3) { width: 85%; animation-delay: -1.7s; }
 @keyframes codeType { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* 1F(v48) — 밝은 로비 위에서도 HUD·배지가 또렷하도록 테두리·그림자를 한 단계 진하게 (라이트·나이트 공통) */
+.floor.tone-violet .hud-tile {
+  background: rgba(255, 255, 255, .96);
+  border-color: rgba(196, 120, 60, .5);
+  box-shadow: 0 2px 9px -4px rgba(122, 78, 38, .55), inset 0 1px 0 #fff;
+  color: #2a2016;
+}
+.floor.tone-violet .hud-tile b { color: #a75d15; }
+.floor.tone-violet .hud-btn { background: #fff3e2; border-color: #e8c69e; color: #5a3a19; }
+.floor.tone-violet .floor-hud .entry-count,
+.floor.tone-violet .agent .entry-count {
+  border-color: rgba(196, 120, 60, .55);
+  box-shadow: 0 2px 8px -3px rgba(122, 78, 38, .5), inset 0 1px 0 #fff;
+}
+/* 나이트 오피스에서도 1F는 밝은 로비이므로 HUD를 어두운 타일로 뒤집지 않습니다 */
+html[data-theme="dark"] .floor.tone-violet .hud-tile {
+  background: rgba(255, 253, 246, .96);
+  border-color: rgba(224, 154, 92, .55);
+  color: #2a2016;
+  box-shadow: 0 2px 9px -4px rgba(60, 36, 12, .6), inset 0 1px 0 #fff;
+}
+html[data-theme="dark"] .floor.tone-violet .hud-tile b { color: #a75d15; }
+html[data-theme="dark"] .floor.tone-violet .hud-btn { background: #fff3e2; border-color: #e8c69e; color: #5a3a19; }
 .fp-more {
   flex: 0 0 auto;
   align-self: stretch;
@@ -2634,7 +2674,7 @@ html[data-theme="dark"] .fp-more { background: #f2c089; color: #2b2118; }
 .tone-mint { --tc: #3f9d7b; }
 .tone-green { --tc: #6b9a4e; }
 .tone-coral { --tc: #d1704f; }
-.tone-violet { --tc: #7c6bbf; }
+.tone-violet { --tc: #b0631f; }
 .tone-amber { --tc: #b07d2e; }
 .tone-slate { --tc: #55708a; }
 .role-panel.in-sheet { padding-bottom: 6px; }

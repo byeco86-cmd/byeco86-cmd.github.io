@@ -152,11 +152,11 @@
       suit: "#6A3B4E", suitLight: "#855064", lapel: "#9A6076", trouser: "#522C3B",
       shirt: "#FFFFFF", tie: "#F2C46A", tieStyle: "necktie"
     },
-    /* 1F 버드 — 네이버 AI (흰 비둘기 · 네이버 초록 정장) */
+    /* 1F 버드 — 네이버 AI (흰 비둘기 · 밝은 민트 에메랄드 정장, v48) */
     bird: {
       fur: "#EDF4FB", furDark: "#A6BBD0", furLight: "#FFFFFF", beak: "#1FAE5B", cheek: "#F3B9BE",
-      suit: "#0B6B3A", suitLight: "#12884B", lapel: "#17A05B", trouser: "#084F2B",
-      shirt: "#FFFFFF", tie: "#03C75A", tieStyle: "necktie"
+      suit: "#3FCDA0", suitLight: "#57DDB2", lapel: "#78E9C8", trouser: "#2BB98C",
+      shirt: "#FFFFFF", tie: "#0C7A55", tieStyle: "necktie"
     }
   };
   var EAR = { captain: "tiger", p1: "shiba", p2: "rabbit", p0: "bear", p4: "fox", p3: "squirrel", p5: "wolf", p6: "penguin", p7: "hamster", k1: "cat", k2: "mouse", k3: "hamster", bird: "bird" };
@@ -174,7 +174,7 @@
     k1: { lapel: "peak", vest: false, db: false, sheen: "#C9B6E4", pin: "gold", square: "#F3ECFB", squareEdge: "#B49CD6", cuff: "#D9C8EE", watch: null, buttons: "silver" },
     k2: { lapel: "notch", vest: false, db: false, sheen: "#8FC9BC", pin: "silver", square: "#E6F5F0", squareEdge: "#8FBDB2", cuff: "#CFE8E1", watch: null, buttons: "silver" },
     k3: { lapel: "shawl", vest: false, db: false, sheen: "#E0A9B8", pin: "pearl", square: "#FBEDF1", squareEdge: "#C08E9C", cuff: "#EBCBD3", watch: null, buttons: "pale" },
-    bird: { lapel: "peak", vest: false, db: false, sheen: "#9BE3BE", pin: "silver", square: "#EAFBF1", squareEdge: "#7FC9A5", cuff: "#C9F0DC", watch: null, buttons: "pale" }
+    bird: { lapel: "peak", vest: false, db: false, sheen: "#E4FFF4", pin: "silver", square: "#FFFFFF", squareEdge: "#4EC9A0", cuff: "#DCFFF0", watch: null, buttons: "pale" }
   };
   var PIN_COL = { gold: "#E9C46A", silver: "#D2DCE6", pale: "#DFF7EE", pearl: "#FBF3F7" };
   var BTN_COL = { gold: "#E2BC5C", silver: "#C2CCD6", pale: "#5D6B80" };
@@ -1940,7 +1940,7 @@
     "4": [[24, 76], [36, 80], [64, 74], [75, 78]],
     "3": [[38, 78], [50, 74], [60, 80], [45, 84]],
     "2": [[44, 78], [56, 74], [66, 80], [50, 84]],
-    "1": [[34, 76], [50, 80], [66, 75], [42, 84], [58, 79]]
+    "1": [[30, 68], [47, 71], [64, 69], [42, 76], [77, 64]]
   };
   /* 좌표는 바닥 배경 이미지에 그려진 3D 책상·의자 위치에 맞춰 둡니다 (책상 앞·옆에 서는 구도)
      · 5F 회장님은 대형 책상 앞 러그 위, 피비서는 구석 자기 책상 자리
@@ -1949,8 +1949,8 @@
     captain: [68.3, 78.4], p1: [39.0, 76.9],
     p0: [33.0, 60.0], p5: [63.4, 67.0],
     p4: [34.0, 60.0], p3: [67.0, 72.2],
-    p6: [28.0, 68.0], p2: [50.0, 69.0], p7: [73.3, 76.5],
-    k1: [31.0, 74.0], k2: [50.0, 79.0], k3: [69.0, 74.5], bird: [58.0, 79.0]
+    p6: [28.0, 68.0], p2: [50.0, 69.0], p7: [73.3, 73.0],
+    k1: [30.0, 68.0], k2: [47.0, 71.0], k3: [64.0, 69.0], bird: [77.0, 64.0]
   };
   /* 각자 자기 자리 곁 바닥 여백을 오가며 걷습니다 — 3F·4F 중앙 라운지 테이블·스툴과
      5F 회장님 책상, 2F 3인 데스크, 1F 키노예·버드 자리를 지나지 않도록 캐릭터마다 손으로 잡은 좌표입니다. */
@@ -1963,11 +1963,11 @@
     p3: [[67.0, 72.2], [63.8, 74.6], [68.4, 74.0], [64.6, 69.9]],
     p6: [[28.0, 68.0], [24.6, 70.4], [31.4, 69.6], [26.4, 67.6]],
     p2: [[50.0, 69.0], [46.4, 71.2], [53.6, 70.2], [48.6, 68.0]],
-    p7: [[73.3, 76.5], [72.2, 75.2], [77.0, 76.2], [74.0, 78.4]],
-    k1: [[31.0, 74.0], [27.8, 77.4], [35.4, 76.4], [29.6, 71.8]],
-    k2: [[50.0, 79.0], [46.2, 81.4], [54.0, 80.4], [48.8, 77.5]],
-    k3: [[69.0, 74.5], [66.0, 77.4], [72.6, 76.6], [67.4, 72.2]],
-    bird: [[58.0, 79.0], [55.4, 81.6], [61.6, 80.8], [56.8, 76.4]]
+    p7: [[73.3, 73.0], [72.2, 71.8], [77.0, 72.8], [74.0, 74.8]],
+    k1: [[30.0, 68.0], [27.4, 70.8], [33.6, 70.2], [28.6, 65.6]],
+    k2: [[47.0, 71.0], [43.8, 73.6], [50.4, 72.6], [45.4, 68.8]],
+    k3: [[64.0, 69.0], [60.8, 71.6], [67.4, 70.8], [62.4, 66.8]],
+    bird: [[77.0, 64.0], [74.4, 66.8], [79.6, 66.2], [75.8, 61.4]]
   };
   var LINES = {
     captain: ["👑 최종 의사결정 대기", "📣 08:00 브리핑 확인", "🏛️ 5F 기획실 상주", "⚡ 릴레이 보고 수신"],
