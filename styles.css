@@ -747,7 +747,7 @@ html[data-theme="dark"] .office-stage.style-clay { background: linear-gradient(1
 .floor.tone-blue .floor-scene { background-image: url("floor-3f.webp"); }
 .floor.tone-mint .floor-scene { background-image: url("floor-2f.webp"); }
 .floor.tone-green .floor-scene { background-image: url("floor-1f.webp"); }
-/* 1F 응모실(기존 B1F 승격) — 2F 장면을 보랏빛으로 깔아 응모실 느낌을 냅니다 (이미지 추가 없음) */
+/* 1F 응모실(기존 B1F 승격) — 2F 작업장 장면(floor-1f.webp)을 보랏빛으로 깔아 응모실 느낌을 냅니다 (이미지 추가 없음) */
 .floor.tone-violet .floor-scene {
   background-image: linear-gradient(180deg, #7d6cad, #4d3f78), url("floor-1f.webp");
   background-blend-mode: multiply, normal;
@@ -756,7 +756,8 @@ html[data-theme="dark"] .office-stage.style-clay { background: linear-gradient(1
   background-image: linear-gradient(180deg, #8d7cbb, #5b4c88), url("clay-1f.webp");
   background-blend-mode: multiply, normal;
 }
-/* 지하층은 바닥 비네팅을 연보라로 낮춰 장면이 뜨지 않게 */.floor.tone-violet::after { background: linear-gradient(0deg, rgba(240, 236, 255, .20), transparent); }
+/* 1F 응모실은 바닥 비네팅을 연보라로 낮춰 장면이 뜨지 않게 */
+.floor.tone-violet::after { background: linear-gradient(0deg, rgba(240, 236, 255, .20), transparent); }
 html[data-theme="dark"] .floor.tone-violet:not(.is-dim) .floor-scene {
   filter: brightness(.92) saturate(.9);
 }

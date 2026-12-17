@@ -136,7 +136,7 @@
       suit: "#6C7A8E", suitLight: "#8593A7", lapel: "#9BA9BC", trouser: "#5A6779",
       shirt: "#FFFFFF", tie: "#3F6EA8", tieStyle: "necktie"
     },
-    /* B1F 키노예 3기 — 외부 키링 AI 앱에서 온 실행 담당 (보라·틸·자두 톤) */
+    /* 1F 키노예 3기 — 외부 키링 AI 앱에서 온 실행 담당 (보라·틸·자두 톤) */
     k1: {
       fur: "#DDD0EC", furDark: "#A794C4", furLight: "#FBF7FF", cheek: "#F0B9C8",
       suit: "#3B2A5A", suitLight: "#4C3872", lapel: "#5E4788", trouser: "#2E2148",
@@ -324,7 +324,7 @@
         '<circle cx="36.3" cy="18.6" r="1.9" fill="' + (a.cheek || "#F0B9B4") + '" opacity=".85"/>';
     }
     if (kind === "cat") {
-      /* 고양이 — 부드러운 삼각 귀 (B1F 키노예1) */
+      /* 고양이 — 부드러운 삼각 귀 (1F 키노예1) */
       return '<path d="M20.2 21.8 15.4 8.6l10.4 6.1z" fill="' + a.fur + '"/>' +
         '<path d="M20.1 19.2l-2.8-6.8 5.4 3.2z" fill="' + a.furLight + '"/>' +
         '<path d="M35.8 21.8 40.6 8.6l-10.4 6.1z" fill="' + a.fur + '"/>' +
