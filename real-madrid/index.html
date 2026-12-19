@@ -1217,7 +1217,7 @@
           <h3>한국시간(KST) 기준 자동 변환</h3>
           <span class="pill pill-gold">안내</span>
         </div>
-        <div class="sc-note">스페인 현지시간(CET) 일정을 한국시간으로 맞췄습니다. 1월 라리가 19~22R 시간은 라리가 사무국 최종 확정 전 임시 기준입니다. 새로고침하면 ESPN 공개 데이터로 결과·순위·헤드라인을 다시 받아옵니다.</div>
+        <div class="sc-note">스페인 현지시간(CET) 일정을 한국시간으로 맞췄습니다. 새로고침하면 ESPN 공개 데이터로 결과·순위·헤드라인을 다시 받아오고, 시작 후 3시간이 지난 경기는 다가오는 경기 목록에서 자동으로 내려갑니다.</div>
       </div>
 
       <p class="foot-note">내장 스냅샷 + ESPN 공개 데이터 · 마지막 업데이트 <strong id="footNote2">-</strong></p>
@@ -1261,34 +1261,35 @@
   /* ── 처음 열 때 바로 뜨는 내장 데이터 (피클 미니앱 스냅샷) ───────────── */
   var EMBEDDED = {
     season: '2026-27',
-    base_updated: '2026-12-15 14:40 KST',
+    base_updated: '2026-12-19 23:45 KST',
     standings: [
       { comp: 'La Liga', rank: '2위', record: '17전 13승 1무 3패 · 승점 40', detail: '44득 14실 (+30) · 선두 바르셀로나와 8점 차' },
       { comp: 'UCL', rank: '1위 (16강 직행 확정)', record: '6전 6승 0무 0패 · 승점 18', detail: '22득 10실 (+12) · 리그 페이즈 단독 선두' }
     ],
     upcoming: [
-      { id: 'cdr-avila', comp: '코파 델 레이', round: '32강', date_kst: '2026-12-18 (금)', time_kst: '05:00', iso: '2026-12-18T05:00:00+09:00', home: '레알 아빌라', away: '레알 마드리드', is_home: false, venue: '아돌포 수아레스 시립구장', note: '2026년 마지막 원정 2연전 첫 경기' },
-      { id: 'll-depor', comp: '라리가', round: '17R', date_kst: '2026-12-21 (월)', time_kst: '05:00', iso: '2026-12-21T05:00:00+09:00', home: '데포르티보', away: '레알 마드리드', is_home: false, venue: '에스타디오 아방카-리아소르', note: '2026년 최종전' },
+      { id: 'll-depor', comp: '라리가', round: '17R', date_kst: '2026-12-21 (월)', time_kst: '05:00', iso: '2026-12-21T05:00:00+09:00', home: '데포르티보', away: '레알 마드리드', is_home: false, venue: '리아소르 (아방카-리아소르)', note: '2026년 최종전' },
       { id: 'll-getafe', comp: '라리가', round: '18R', date_kst: '2027-01-04 (월)', time_kst: '00:15', iso: '2027-01-04T00:15:00+09:00', home: '레알 마드리드', away: '헤타페', is_home: true, venue: '산티아고 베르나베우', note: '새해 첫 경기' },
-      { id: 'll-levante', comp: '라리가', round: '19R', date_kst: '2027-01-11 (월)', time_kst: '04:00', iso: '2027-01-11T04:00:00+09:00', home: '레알 마드리드', away: '레반테', is_home: true, venue: '산티아고 베르나베우', note: '시간 추후 확정 가능' },
-      { id: 'll-malaga', comp: '라리가', round: '20R', date_kst: '2027-01-18 (월)', time_kst: '04:00', iso: '2027-01-18T04:00:00+09:00', home: '말라가', away: '레알 마드리드', is_home: false, venue: '라 로살레다', note: '시간 추후 확정 가능' },
-      { id: 'ucl-lask', comp: '챔피언스리그', round: 'MD7', date_kst: '2027-01-20 (수)', time_kst: '05:00', iso: '2027-01-20T05:00:00+09:00', home: '레알 마드리드', away: 'LASK 린츠', is_home: true, venue: '산티아고 베르나베우', note: '16강 직행 확정 후 홈 경기' },
-      { id: 'll-betis', comp: '라리가', round: '21R', date_kst: '2027-01-25 (월)', time_kst: '04:00', iso: '2027-01-25T04:00:00+09:00', home: '레알 마드리드', away: '레알 베티스', is_home: true, venue: '산티아고 베르나베우', note: '시간 추후 확정 가능' },
+      { id: 'cdr-europa', comp: '코파 델 레이', round: '16강', date_kst: '2027-01-07 (목)', time_kst: '05:00', iso: '2027-01-07T05:00:00+09:00', home: 'CE 에우로파', away: '레알 마드리드', is_home: false, venue: '노우 사르데냐', note: '단판 승부 · 상대 홈' },
+      { id: 'll-levante', comp: '라리가', round: '19R', date_kst: '2027-01-10 (일)', time_kst: '05:00', iso: '2027-01-10T05:00:00+09:00', home: '레알 마드리드', away: '레반테', is_home: true, venue: '산티아고 베르나베우', note: '' },
+      { id: 'll-malaga', comp: '라리가', round: '20R', date_kst: '2027-01-18 (월)', time_kst: '05:00', iso: '2027-01-18T05:00:00+09:00', home: '말라가', away: '레알 마드리드', is_home: false, venue: '라 로살레다', note: '' },
+      { id: 'ucl-lask', comp: '챔피언스리그', round: 'MD7', date_kst: '2027-01-20 (수)', time_kst: '05:00', iso: '2027-01-20T05:00:00+09:00', home: '레알 마드리드', away: 'LASK 린츠', is_home: true, venue: '산티아고 베르나베우', note: '리그 페이즈 7차전' },
+      { id: 'll-betis', comp: '라리가', round: '21R', date_kst: '2027-01-25 (월)', time_kst: '05:00', iso: '2027-01-25T05:00:00+09:00', home: '레알 마드리드', away: '레알 베티스', is_home: true, venue: '산티아고 베르나베우', note: '' },
       { id: 'ucl-shakhtar', comp: '챔피언스리그', round: 'MD8', date_kst: '2027-01-28 (목)', time_kst: '05:00', iso: '2027-01-28T05:00:00+09:00', home: '샤흐타르 도네츠크', away: '레알 마드리드', is_home: false, venue: '스탬포드 브리지 (중립)', note: '리그 페이즈 최종전' },
-      { id: 'll-rayo', comp: '라리가', round: '22R', date_kst: '2027-02-01 (월)', time_kst: '04:00', iso: '2027-02-01T04:00:00+09:00', home: '라요 바예카노', away: '레알 마드리드', is_home: false, venue: '에스타디오 데 바예카스', note: '시간 추후 확정 가능' }
+      { id: 'll-rayo', comp: '라리가', round: '22R', date_kst: '2027-02-01 (월)', time_kst: '05:00', iso: '2027-02-01T05:00:00+09:00', home: '라요 바예카노', away: '레알 마드리드', is_home: false, venue: '에스타디오 데 바예카스', note: '' }
     ],
     results: [
+      { id: 'res-avila', comp: '코파 델 레이', round: '32강', date_kst: '2026-12-18 (금)', iso: '2026-12-18T05:00:00+09:00', event_id: '401938083', lg: 'esp.copa_del_rey', home: '레알 아빌라', away: '레알 마드리드', score: '1 - 3', outcome: 'W', scorers: "둠프리스 5', 에스피 63', 비니시우스 74' · 실점: 루닌 자책골 90+1'" },
       { id: 'res-osasuna', comp: '라리가', round: '16R', date_kst: '2026-12-14 (월)', iso: '2026-12-14T01:00:00+09:00', event_id: '401882769', lg: 'esp.1', home: '레알 마드리드', away: '오사수나', score: '5 - 0', outcome: 'W', scorers: "음바페 23'(PK), 실바 51', 귈러 69', 비니시우스 77', 에스피 87'" },
       { id: 'res-arsenal', comp: '챔피언스리그', round: 'MD6', date_kst: '2026-12-10 (목)', iso: '2026-12-10T05:00:00+09:00', event_id: '401915367', lg: 'uefa.champions', home: '아스널', away: '레알 마드리드', score: '2 - 4', outcome: 'W', scorers: "음바페 2'·19', 디오망데 4', 벨링엄 45+3'" },
       { id: 'res-athletic', comp: '라리가', round: '15R', date_kst: '2026-12-07 (월)', iso: '2026-12-07T00:15:00+09:00', event_id: '401882785', lg: 'esp.1', home: '아틀레틱 빌바오', away: '레알 마드리드', score: '1 - 1', outcome: 'D', scorers: '추아메니(교체/경고), 하위선 득점 등 1-1 무승부' },
       { id: 'res-sociedad', comp: '라리가', round: '23R(순연)', date_kst: '2026-12-03 (목)', iso: '2026-12-03T03:00:00+09:00', event_id: '401882698', lg: 'esp.1', home: '레알 소시에다드', away: '레알 마드리드', score: '0 - 4', outcome: 'W', scorers: "카마빙가 51', 뤼디거 65', 귈러 71', 비니시우스 76'" }
     ],
     news: [
-      { id: 'n-osasuna', tag: '경기 리포트', date: '2026-12-14', title: '오사수나전 5-0 완승… 베르나르두 실바 라리가 데뷔골', summary: '음바페의 시즌 23호골(PK)을 시작으로 실바·귈러·비니시우스·에스피가 연속 득점하며 2026년 마지막 홈경기를 5-0 대승으로 장식했다. 벨링엄은 2도움을 기록했다.', source: 'BBC Sport', url: 'https://www.bbc.com/sport/football/live/c6y972n0812jt' },
-      { id: 'n-mourinho-chem', tag: '팀 이슈', date: '2026-12-12', title: '무리뉴 감독, 비니시우스·벨링엄-음바페 불화설 일축', summary: "조제 무리뉴 감독은 '내가 온 첫날부터 라커룸에 서로 말을 섞지 않는 갈등은 전혀 없었다'며 주축 선수들의 호흡과 프로 의식을 강조했다.", source: 'ElDesmarque', url: 'https://www.eldesmarque.com/futbol/liga-1a-division/20261212/jose-mourinho-defiende-vinicius-relacion-bellingham-mbappe-real-madrid_18_020949761.html' },
-      { id: 'n-ucl-arsenal', tag: '챔피언스리그', date: '2026-12-10', title: '아스널 원정 4-2 제압… UCL 6전 전승 16강 직행 확정', summary: '에미레이츠 스타디움에서 음바페 멀티골과 디오망데·벨링엄의 득점으로 승리하며 리그 페이즈 단독 1위(승점 18)로 16강 직행을 조기 확정했다.', source: 'BBC Sport', url: 'https://www.bbc.com/sport/football/live/cw808jljdgp2t' },
-      { id: 'n-mbappe-record', tag: '기록', date: '2026-12-10', title: '음바페 UCL 8경기 연속골, 호날두 구단 기록과 타이', summary: '아스널전 멀티골로 음바페는 챔피언스리그 8경기 연속 득점(10골)을 달성하며 구단 역사상 크리스티아누 호날두와 어깨를 나란히 했다.', source: 'AFP', url: 'https://www.afp.com/en/mourinho-hails-special-mbappe-after-real-star-leaves-arsenal-tatters' },
-      { id: 'n-december-end', tag: '프리뷰', date: '2026-12-13', title: '2026년 남은 일정 2경기: 아빌라(코파) · 데포르티보(리그)', summary: '레알 아빌라전(12/18 새벽 5시)으로 코파 델 레이 일정을 시작하고, 12/21 새벽 5시 데포르티보 원정을 끝으로 2026년 공식 일정을 마친다.', source: 'Real Madrid CF', url: 'https://www.realmadrid.com/en-US/news/football/first-team/fixtures/real-madrid-osasuna-ultimo-partido-del-ano-en-el-bernabeu-13-12-2026' }
+      { id: 'n-avila', tag: '경기 리포트', date: '2026-12-18', title: '아빌라 3-1 제압… 코파 델 레이 16강 진출', summary: "둠프리스의 마드리드 데뷔골(5')과 에스피(63'), 비니시우스(74')의 연속골로 4부 리그 아빌라를 꺾고 16강에 올랐다. 후반 추가시간 내준 페널티킥이 루닌 자책골로 이어져 1실점. 무리뉴는 9명을 교체했고 카르바할·나세이가 데뷔했다.", source: 'Real Madrid CF', url: 'https://www.realmadrid.com/en-US/news/football/first-team/reports/cronica-avila-real-madrid-dieciseisavos-de-final-copa-del-rey-17-12-2026' },
+      { id: 'n-europa', tag: '대진', date: '2026-12-18', title: '코파 16강 상대는 CE 에우로파… 1월 5~7일 누우 사르데냐 원정', summary: '18일 추첨에서 바르셀로나의 CE 에우로파와 맞붙었다. 인조잔디 누우 사르데냐에서 단판 승부로 1월 5~7일 치러지며, 에우로파는 이번 대회에서 라요 바예카노와 말라가를 꺾고 올라왔다.', source: 'Real Madrid CF', url: 'https://www.realmadrid.com/en-US/news/football/first-team/latest-news/sorteo-octavos-de-final-de-la-copa-del-rey-18-12-2026' },
+      { id: 'n-endrick', tag: '팀 이슈', date: '2026-12-19', title: "무리뉴, 엔드릭 이적설 일축… '문은 더 단단히 닫혀 있다'", summary: "엔드릭이 출전 시간 불만과 이적 의사를 공개적으로 드러낸 가운데, 무리뉴 감독이 그를 보낼 생각이 없다며 잔류를 못 박았다.", source: 'ESPN', url: 'https://www.espn.com/soccer/story/_/id/50826369/jose-mourinho-endrick-exiting-real-madrid' },
+      { id: 'n-mbappe-contract', tag: '이적', date: '2026-12-16', title: '레알 마드리드, 음바페 새 계약 추진', summary: 'ESPN 이적 소문 코너에 따르면 레알 마드리드가 시즌 23골을 기록 중인 음바페와의 재계약을 계획하고 있다.', source: 'ESPN', url: 'https://www.espn.com/soccer/story/_/id/50796709/transfer-rumors-news-liverpool-man-united-barcelona-balde' },
+      { id: 'n-mourinho-100', tag: '기록', date: '2026-12-14', title: '무리뉴, 라리가 100승 달성… 과르디올라 기록 경신', summary: '오사수나전 5-0 승리로 무리뉴 감독이 라리가 통산 100승을 달성하며 펩 과르디올라가 보유했던 기록을 갈아치웠다.', source: 'ESPN', url: 'https://www.espn.com/soccer/story/_/id/50778902/jose-mourinho-la-liga-pep-guardiola-record-previously-held' }
     ],
     headlines: []
   };
@@ -1297,16 +1298,18 @@
   var ESPN_TEAM_ID = '86';
   var ESPN_LEAGUES = [
     { code: 'esp.1', label: '라리가', standing: 'La Liga' },
-    { code: 'uefa.champions', label: '챔피언스리그', standing: 'UCL' }
+    { code: 'uefa.champions', label: '챔피언스리그', standing: 'UCL' },
+    { code: 'esp.copa_del_rey', label: '코파 델 레이', standing: null }
   ];
-  var K_DATA = 'rm_board_data_v1';
-  var K_TIME = 'rm_board_updated_v1';
-  var K_AT = 'rm_board_at_v1';
+  var K_DATA = 'rm_board_data_v2';
+  var K_TIME = 'rm_board_updated_v2';
+  var K_AT = 'rm_board_at_v2';
   var K_THEME = 'rm_board_theme_v1';
 
-  /* ── 내장 라인업 (ESPN summary API 실측값 · 2026-12-15 조회) ────────── */
+  /* ── 내장 라인업 (ESPN summary API 실측값 · 2026-12-19 조회) ────────── */
   /* 각 선수: j=등번호 n=이름 sn=짧은이름 pos=포지션 st=선발 g=골 a=도움 y=경고 r=퇴장 out/in=교체시각 */
   var LINEUPS = {
+    'res-avila': {"event":"401938083","venue":"Municipal Adolfo Suárez","teams":[{"side":"home","name":"Real Ávila","abbr":"AVI","color":"000000","logo":"https://a.espncdn.com/guid/181b12e8-1cad-3b77-82d2-2820f9e97375/logos/default.png","formation":"3-4-3","players":[{"j":"1","n":"Álvaro Cortés","sn":"Á. Cortés","pos":"G","st":1},{"j":"14","n":"Óscar De Frutos","sn":"Ó. De Frutos","pos":"CD","st":1,"y":["30'"],"out":"79'"},{"j":"5","n":"Jesús Del Amo","sn":"J. Del Amo","pos":"CD-L","st":1},{"j":"15","n":"Boubacar Bonfing Diallo","sn":"B. Diallo","pos":"CD-R","st":1,"y":["57'"]},{"j":"4","n":"Miguel De La Peña","sn":"M. De La Peña","pos":"CM-L","st":1},{"j":"8","n":"Diego González","sn":"D. González","pos":"CM-R","st":1,"out":"78'"},{"j":"17","n":"Alejandro Muñiz García","sn":"A. Muñiz García","pos":"LM","st":1},{"j":"23","n":"Asier Grande","sn":"A. Grande","pos":"RM","st":1},{"j":"9","n":"Mouhamed Ndiaye Sarr","sn":"M. Ndiaye Sarr","pos":"F","st":1,"out":"69'"},{"j":"28","n":"Mamadou Sarr","sn":"M. Sarr","pos":"CF-L","st":1,"out":"69'"},{"j":"19","n":"Antonio Molina","sn":"Antonio Molina","pos":"CF-R","st":1,"out":"55'"},{"j":"22","n":"Fernando Díaz","sn":"F. Díaz","pos":"SUB","st":0},{"j":"27","n":"Pape Aliou Mbaye","sn":"P. Mbaye","pos":"SUB","st":0},{"j":"21","n":"Darius Fustos","sn":"D. Fustos","pos":"SUB","st":0,"in":"69'","forName":"Mouhamed Ndiaye Sarr"},{"j":"2","n":"Carlos Luengo","sn":"C. Luengo","pos":"SUB","st":0,"in":"79'","forName":"Óscar De Frutos"},{"j":"29","n":"Gahyeong Joo","sn":"G. Joo","pos":"SUB","st":0},{"j":"6","n":"Adilson Fernandes","sn":"A. Fernandes","pos":"SUB","st":0},{"j":"20","n":"Alejandro Millán Coutiño","sn":"A. Millán Coutiño","pos":"SUB","st":0},{"j":"7","n":"Guillermo Castrillejo Manso","sn":"G. Castrillejo Manso","pos":"SUB","st":0,"in":"55'","forName":"Antonio Molina"},{"j":"24","n":"Bless Aniekan","sn":"B. Aniekan","pos":"SUB","st":0,"in":"78'","forName":"Diego González"},{"j":"13","n":"Klavs Lauva","sn":"K. Lauva","pos":"SUB","st":0},{"j":"11","n":"Luis Forcen","sn":"L. Forcen","pos":"SUB","st":0,"in":"69'","forName":"Mamadou Sarr"},{"j":"3","n":"Oier Kortazar Eskauriaza","sn":"O. Kortazar Eskauriaza","pos":"SUB","st":0}]},{"side":"away","name":"Real Madrid","abbr":"RMA","color":"ffffff","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/86.png","formation":"4-2-3-1","players":[{"j":"13","n":"Andriy Lunin","sn":"A. Lunin","pos":"G","st":1},{"j":"14","n":"Aurélien Tchouaméni","sn":"A. Tchouaméni","pos":"CD-L","st":1,"out":"45'"},{"j":"3","n":"Éder Militão","sn":"É. Militão","pos":"CD-R","st":1},{"j":"18","n":"Álvaro Carreras","sn":"Á. Carreras","pos":"LB","st":1,"a":["74'"],"out":"77'"},{"j":"24","n":"Denzel Dumfries","sn":"D. Dumfries","pos":"RB","st":1,"g":["5'"],"out":"86'"},{"j":"21","n":"Brahim Díaz","sn":"B. Díaz","pos":"AM","st":1,"a":["5'"]},{"j":"27","n":"Thiago Pitarch","sn":"T. Pitarch","pos":"LM","st":1,"out":"64'"},{"j":"12","n":"Trent Alexander-Arnold","sn":"T. Alexander-Arnold","pos":"RM","st":1},{"j":"19","n":"Carlos Espí","sn":"C. Espí","pos":"F","st":1,"g":["63'"]},{"j":"7","n":"Vinícius Júnior","sn":"Vinícius Júnior","pos":"AM-L","st":1,"g":["74'"],"out":"77'"},{"j":"9","n":"Endrick","sn":"Endrick","pos":"AM-R","st":1,"a":["63'"]},{"j":"22","n":"Antonio Rüdiger","sn":"A. Rüdiger","pos":"SUB","st":0,"in":"45'","forName":"Aurélien Tchouaméni"},{"j":"31","n":"Javier Navarro","sn":"J. Navarro","pos":"SUB","st":0},{"j":"25","n":"Yan Diomande","sn":"Y. Diomande","pos":"SUB","st":0},{"j":"29","n":"Jorge Cestero","sn":"J. Cestero","pos":"SUB","st":0},{"j":"6","n":"Eduardo Camavinga","sn":"E. Camavinga","pos":"SUB","st":0},{"j":"20","n":"Bernardo Silva","sn":"B. Silva","pos":"SUB","st":0,"in":"64'","forName":"Thiago Pitarch"},{"j":"26","n":"Sergio Mestre","sn":"S. Mestre","pos":"SUB","st":0},{"j":"15","n":"Arda Güler","sn":"A. Güler","pos":"SUB","st":0},{"j":"23","n":"Ferland Mendy","sn":"F. Mendy","pos":"SUB","st":0,"in":"77'","forName":"Álvaro Carreras"},{"j":"41","n":"Ángel Carvajal","sn":"Á. Carvajal","pos":"SUB","st":0,"in":"77'","forName":"Vinícius Júnior"},{"j":"40","n":"Oscar Naasei Oppong","sn":"O. Oppong","pos":"SUB","st":0,"in":"86'","forName":"Denzel Dumfries"}]}]},
     'res-osasuna': {"event":"401882769","venue":"Santiago Bernabéu","teams":[{"side":"home","name":"Real Madrid","abbr":"RMA","color":"ffffff","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/86.png","formation":"4-2-3-1","players":[{"j":"1","n":"Thibaut Courtois","sn":"T. Courtois","pos":"G","st":1},{"j":"4","n":"Dean Huijsen","sn":"D. Huijsen","pos":"CD-L","st":1},{"j":"22","n":"Antonio Rüdiger","sn":"A. Rüdiger","pos":"CD-R","st":1},{"j":"18","n":"Álvaro Carreras","sn":"Á. Carreras","pos":"LB","st":1,"y":["73'"],"out":"82'"},{"j":"8","n":"Federico Valverde","sn":"F. Valverde","pos":"RB","st":1},{"j":"5","n":"Jude Bellingham","sn":"J. Bellingham","pos":"AM","st":1,"a":["69'","77'"],"out":"79'"},{"j":"6","n":"Eduardo Camavinga","sn":"E. Camavinga","pos":"LM","st":1},{"j":"20","n":"Bernardo Silva","sn":"B. Silva","pos":"RM","st":1,"g":["51'"],"out":"80'"},{"j":"10","n":"Kylian Mbappé","sn":"K. Mbappé","pos":"F","st":1,"g":["23'(PK)"],"out":"78'"},{"j":"7","n":"Vinícius Júnior","sn":"Vinícius Júnior","pos":"AM-L","st":1,"g":["77'"]},{"j":"15","n":"Arda Güler","sn":"A. Güler","pos":"AM-R","st":1,"g":["69'"],"a":["51'"],"out":"79'"},{"j":"3","n":"Éder Militão","sn":"É. Militão","pos":"SUB","st":0},{"j":"13","n":"Andriy Lunin","sn":"A. Lunin","pos":"SUB","st":0},{"j":"24","n":"Denzel Dumfries","sn":"D. Dumfries","pos":"SUB","st":0},{"j":"25","n":"Yan Diomande","sn":"Y. Diomande","pos":"SUB","st":0},{"j":"12","n":"Trent Alexander-Arnold","sn":"T. Alexander-Arnold","pos":"SUB","st":0},{"j":"23","n":"Ferland Mendy","sn":"F. Mendy","pos":"SUB","st":0,"in":"82'","forName":"Álvaro Carreras"},{"j":"16","n":"Ibrahima Konaté","sn":"I. Konaté","pos":"SUB","st":0},{"j":"9","n":"Endrick","sn":"Endrick","pos":"SUB","st":0,"in":"79'","forName":"Arda Güler"},{"j":"19","n":"Carlos Espí","sn":"C. Espí","pos":"SUB","st":0,"g":["87'"],"in":"79'","forName":"Jude Bellingham"},{"j":"27","n":"Thiago Pitarch","sn":"T. Pitarch","pos":"SUB","st":0,"in":"80'","forName":"Bernardo Silva"},{"j":"17","n":"Marc Cucurella","sn":"M. Cucurella","pos":"SUB","st":0},{"j":"21","n":"Brahim Díaz","sn":"B. Díaz","pos":"SUB","st":0,"in":"78'","forName":"Kylian Mbappé"}]},{"side":"away","name":"Osasuna","abbr":"OSA","color":"cd0000","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/97.png","formation":"5-3-2","players":[{"j":"1","n":"Sergio Herrera","sn":"S. Herrera","pos":"G","st":1},{"j":"24","n":"Alejandro Catena","sn":"A. Catena","pos":"CD","st":1},{"j":"5","n":"Jorge Herrando","sn":"J. Herrando","pos":"CD-L","st":1},{"j":"22","n":"Enzo Boyomo","sn":"E. Boyomo","pos":"CD-R","st":1,"out":"73'"},{"j":"15","n":"Diego Rico","sn":"D. Rico","pos":"LB","st":1},{"j":"19","n":"Valentin Rosier","sn":"V. Rosier","pos":"RB","st":1,"y":["27'"],"out":"45'"},{"j":"6","n":"Lucas Torró","sn":"L. Torró","pos":"CM","st":1},{"j":"10","n":"Aimar Oroz","sn":"A. Oroz","pos":"CM-L","st":1},{"j":"7","n":"Jon Moncayola","sn":"J. Moncayola","pos":"CM-R","st":1,"out":"58'"},{"j":"18","n":"Raúl Moro","sn":"R. Moro","pos":"CF-L","st":1,"y":["20'"],"out":"82'"},{"j":"17","n":"Ante Budimir","sn":"A. Budimir","pos":"CF-R","st":1,"out":"73'"},{"j":"29","n":"Asier Osambela","sn":"A. Osambela","pos":"SUB","st":0},{"j":"26","n":"Mauro Echegoyen","sn":"M. Echegoyen","pos":"SUB","st":0},{"j":"21","n":"Jonathan Dubasin","sn":"J. Dubasin","pos":"SUB","st":0,"in":"82'","forName":"Raúl Moro"},{"j":"20","n":"Romain Del Castillo","sn":"R. Del Castillo","pos":"SUB","st":0,"in":"58'","forName":"Jon Moncayola"},{"j":"14","n":"Rubén García","sn":"R. García","pos":"SUB","st":0},{"j":"35","n":"Unai Santos","sn":"U. Santos","pos":"SUB","st":0},{"j":"27","n":"Iñigo Arguibide","sn":"I. Arguibide","pos":"SUB","st":0,"in":"45'","forName":"Valentin Rosier"},{"j":"48","n":"Rockson Yeboah","sn":"R. Yeboah","pos":"SUB","st":0,"in":"73'","forName":"Enzo Boyomo"},{"j":"9","n":"Raúl García","sn":"R. García","pos":"SUB","st":0,"in":"73'","forName":"Ante Budimir"},{"j":"8","n":"Iker Muñoz","sn":"I. Muñoz","pos":"SUB","st":0},{"j":"11","n":"Enrique Barja","sn":"E. Barja","pos":"SUB","st":0},{"j":"31","n":"Rafa Fernández","sn":"Rafa Fernández","pos":"SUB","st":0}]}],"att":68106},
     'res-arsenal': {"event":"401915367","venue":"Emirates Stadium","teams":[{"side":"home","name":"Arsenal","abbr":"ARS","color":"e20520","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/359.png","formation":"4-2-3-1","players":[{"j":"1","n":"David Raya","sn":"D. Raya","pos":"G","st":1},{"j":"6","n":"Gabriel Magalhães","sn":"G. Magalhães","pos":"CD-L","st":1},{"j":"15","n":"Ezri Konsa","sn":"E. Konsa","pos":"CD-R","st":1,"out":"45'"},{"j":"5","n":"Piero Hincapié","sn":"P. Hincapié","pos":"LB","st":1,"out":"66'"},{"j":"12","n":"Jurriën Timber","sn":"J. Timber","pos":"RB","st":1},{"j":"8","n":"Martin Ødegaard","sn":"M. Ødegaard","pos":"AM","st":1,"g":["13'"],"y":["64'"],"out":"66'"},{"j":"49","n":"Myles Lewis-Skelly","sn":"M. Lewis-Skelly","pos":"LM","st":1,"a":["13'"],"y":["25'"],"out":"45'"},{"j":"41","n":"Declan Rice","sn":"D. Rice","pos":"RM","st":1,"a":["38'"]},{"j":"14","n":"Viktor Gyökeres","sn":"V. Gyökeres","pos":"F","st":1,"g":["38'"]},{"j":"17","n":"Christos Tzolis","sn":"C. Tzolis","pos":"AM-L","st":1},{"j":"20","n":"Noni Madueke","sn":"N. Madueke","pos":"AM-R","st":1,"out":"75'"},{"j":"39","n":"Bruno Guimarães","sn":"B. Guimarães","pos":"SUB","st":0,"y":["60'"],"in":"45'","forName":"Myles Lewis-Skelly"},{"j":"29","n":"Kai Havertz","sn":"K. Havertz","pos":"SUB","st":0},{"j":"30","n":"Illan Meslier","sn":"I. Meslier","pos":"SUB","st":0},{"j":"10","n":"Eberechi Eze","sn":"E. Eze","pos":"SUB","st":0},{"j":"4","n":"Ben White","sn":"B. White","pos":"SUB","st":0},{"j":"56","n":"Max Dowman","sn":"M. Dowman","pos":"SUB","st":0,"in":"75'","forName":"Noni Madueke"},{"j":"23","n":"Mikel Merino","sn":"M. Merino","pos":"SUB","st":0,"in":"66'","forName":"Martin Ødegaard"},{"j":"33","n":"Riccardo Calafiori","sn":"R. Calafiori","pos":"SUB","st":0,"in":"66'","forName":"Piero Hincapié"},{"j":"13","n":"Kepa Arrizabalaga","sn":"K. Arrizabalaga","pos":"SUB","st":0},{"j":"2","n":"William Saliba","sn":"W. Saliba","pos":"SUB","st":0,"in":"45'","forName":"Ezri Konsa"},{"j":"3","n":"Cristhian Mosquera","sn":"C. Mosquera","pos":"SUB","st":0}]},{"side":"away","name":"Real Madrid","abbr":"RMA","color":"ffffff","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/86.png","formation":"4-2-3-1","players":[{"j":"1","n":"Thibaut Courtois","sn":"T. Courtois","pos":"G","st":1},{"j":"4","n":"Dean Huijsen","sn":"D. Huijsen","pos":"CD-L","st":1,"a":["45'+3'"]},{"j":"16","n":"Ibrahima Konaté","sn":"I. Konaté","pos":"CD-R","st":1,"y":["90'+1'"]},{"j":"17","n":"Marc Cucurella","sn":"M. Cucurella","pos":"LB","st":1},{"j":"8","n":"Federico Valverde","sn":"F. Valverde","pos":"RB","st":1,"a":["19'"],"out":"86'"},{"j":"5","n":"Jude Bellingham","sn":"J. Bellingham","pos":"AM","st":1,"g":["45'+3'"]},{"j":"6","n":"Eduardo Camavinga","sn":"E. Camavinga","pos":"LM","st":1,"a":["4'"]},{"j":"14","n":"Aurélien Tchouaméni","sn":"A. Tchouaméni","pos":"RM","st":1,"y":["41'"]},{"j":"10","n":"Kylian Mbappé","sn":"K. Mbappé","pos":"F","st":1,"g":["2'","19'"]},{"j":"25","n":"Yan Diomande","sn":"Y. Diomande","pos":"AM-L","st":1,"g":["4'"],"a":["2'"]},{"j":"15","n":"Arda Güler","sn":"A. Güler","pos":"AM-R","st":1,"out":"90'"},{"j":"27","n":"Thiago Pitarch","sn":"T. Pitarch","pos":"SUB","st":0},{"j":"24","n":"Denzel Dumfries","sn":"D. Dumfries","pos":"SUB","st":0,"in":"86'","forName":"Federico Valverde"},{"j":"22","n":"Antonio Rüdiger","sn":"A. Rüdiger","pos":"SUB","st":0},{"j":"9","n":"Endrick","sn":"Endrick","pos":"SUB","st":0},{"j":"7","n":"Vinícius Júnior","sn":"Vinícius Júnior","pos":"SUB","st":0},{"j":"19","n":"Carlos Espí","sn":"C. Espí","pos":"SUB","st":0},{"j":"3","n":"Éder Militão","sn":"É. Militão","pos":"SUB","st":0},{"j":"12","n":"Trent Alexander-Arnold","sn":"T. Alexander-Arnold","pos":"SUB","st":0,"in":"90'","forName":"Arda Güler"},{"j":"13","n":"Andriy Lunin","sn":"A. Lunin","pos":"SUB","st":0},{"j":"20","n":"Bernardo Silva","sn":"B. Silva","pos":"SUB","st":0},{"j":"18","n":"Álvaro Carreras","sn":"Á. Carreras","pos":"SUB","st":0},{"j":"21","n":"Brahim Díaz","sn":"B. Díaz","pos":"SUB","st":0}]}],"att":58226},
     'res-athletic': {"event":"401882785","venue":"San Mamés","teams":[{"side":"home","name":"Athletic Club","abbr":"ATH","color":"C8142F","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/93.png","formation":"4-2-3-1","players":[{"j":"1","n":"Unai Simón","sn":"U. Simón","pos":"G","st":1},{"j":"14","n":"Aymeric Laporte","sn":"A. Laporte","pos":"CD-L","st":1,"g":["51'"]},{"j":"4","n":"Aitor Paredes","sn":"A. Paredes","pos":"CD-R","st":1,"y":["90'+4'"]},{"j":"17","n":"Yuri Berchiche","sn":"Y. Berchiche","pos":"LB","st":1},{"j":"15","n":"Hugo Rincón","sn":"H. Rincón","pos":"RB","st":1,"y":["74'"],"out":"76'"},{"j":"8","n":"Oihan Sancet","sn":"O. Sancet","pos":"AM","st":1,"y":["39'"],"out":"70'"},{"j":"24","n":"Beñat Gerenabarrena","sn":"B. Gerenabarrena","pos":"LM","st":1,"y":["45'+1'"],"out":"45'"},{"j":"28","n":"Peio Canales","sn":"P. Canales","pos":"RM","st":1},{"j":"9","n":"Iñaki Williams","sn":"I. Williams","pos":"F","st":1},{"j":"10","n":"Nico Williams","sn":"N. Williams","pos":"AM-L","st":1,"y":["27'"]},{"j":"7","n":"Álex Berenguer","sn":"Á. Berenguer","pos":"AM-R","st":1,"a":["51'"],"out":"86'"},{"j":"36","n":"Beñat Larrea Martín","sn":"B. Larrea Martín","pos":"SUB","st":0},{"j":"6","n":"Beñat Prados","sn":"B. Prados","pos":"SUB","st":0,"y":["57'"],"in":"45'","forName":"Beñat Gerenabarrena"},{"j":"5","n":"Yeray","sn":"Yeray","pos":"SUB","st":0},{"j":"22","n":"Nico Serrano","sn":"N. Serrano","pos":"SUB","st":0},{"j":"23","n":"Robert Navarro","sn":"R. Navarro","pos":"SUB","st":0,"in":"70'","forName":"Oihan Sancet"},{"j":"34","n":"Jesús Vizcay Hurtado","sn":"J. Vizcay Hurtado","pos":"SUB","st":0,"in":"86'","forName":"Álex Berenguer"},{"j":"18","n":"Mikel Jauregizar","sn":"M. Jauregizar","pos":"SUB","st":0},{"j":"13","n":"Álex Padilla","sn":"Á. Padilla","pos":"SUB","st":0},{"j":"25","n":"Álvaro Djaló","sn":"Á. Djaló","pos":"SUB","st":0},{"j":"31","n":"Johaneko Louis Jean","sn":"J. Louis Jean","pos":"SUB","st":0},{"j":"20","n":"Alejandro Rego","sn":"A. Rego","pos":"SUB","st":0},{"j":"12","n":"Jesús Areso","sn":"J. Areso","pos":"SUB","st":0,"in":"76'","forName":"Hugo Rincón"}]},{"side":"away","name":"Real Madrid","abbr":"RMA","color":"ffffff","logo":"https://a.espncdn.com/i/teamlogos/soccer/500/86.png","formation":"4-2-3-1","players":[{"j":"1","n":"Thibaut Courtois","sn":"T. Courtois","pos":"G","st":1},{"j":"4","n":"Dean Huijsen","sn":"D. Huijsen","pos":"CD-L","st":1,"g":["56'"]},{"j":"22","n":"Antonio Rüdiger","sn":"A. Rüdiger","pos":"CD-R","st":1},{"j":"17","n":"Marc Cucurella","sn":"M. Cucurella","pos":"LB","st":1},{"j":"8","n":"Federico Valverde","sn":"F. Valverde","pos":"RB","st":1},{"j":"5","n":"Jude Bellingham","sn":"J. Bellingham","pos":"AM","st":1},{"j":"14","n":"Aurélien Tchouaméni","sn":"A. Tchouaméni","pos":"LM","st":1,"r":["33'"]},{"j":"6","n":"Eduardo Camavinga","sn":"E. Camavinga","pos":"RM","st":1,"y":["20'"]},{"j":"7","n":"Vinícius Júnior","sn":"Vinícius Júnior","pos":"F","st":1,"out":"71'"},{"j":"25","n":"Yan Diomande","sn":"Y. Diomande","pos":"AM-L","st":1,"out":"88'"},{"j":"15","n":"Arda Güler","sn":"A. Güler","pos":"AM-R","st":1,"out":"71'"},{"j":"3","n":"Éder Militão","sn":"É. Militão","pos":"SUB","st":0},{"j":"9","n":"Endrick","sn":"Endrick","pos":"SUB","st":0},{"j":"10","n":"Kylian Mbappé","sn":"K. Mbappé","pos":"SUB","st":0,"in":"71'","forName":"Vinícius Júnior"},{"j":"18","n":"Álvaro Carreras","sn":"Á. Carreras","pos":"SUB","st":0},{"j":"13","n":"Andriy Lunin","sn":"A. Lunin","pos":"SUB","st":0},{"j":"12","n":"Trent Alexander-Arnold","sn":"T. Alexander-Arnold","pos":"SUB","st":0},{"j":"23","n":"Ferland Mendy","sn":"F. Mendy","pos":"SUB","st":0},{"j":"21","n":"Brahim Díaz","sn":"B. Díaz","pos":"SUB","st":0},{"j":"20","n":"Bernardo Silva","sn":"B. Silva","pos":"SUB","st":0},{"j":"24","n":"Denzel Dumfries","sn":"D. Dumfries","pos":"SUB","st":0,"y":["90'+3'"],"in":"71'","forName":"Arda Güler"},{"j":"27","n":"Thiago Pitarch","sn":"T. Pitarch","pos":"SUB","st":0},{"j":"19","n":"Carlos Espí","sn":"C. Espí","pos":"SUB","st":0,"in":"88'","forName":"Yan Diomande"}]}],"att":51575},
@@ -1339,6 +1342,8 @@
     'Levante': '레반테',
     'Real Ávila': '레알 아빌라',
     'Real Avila': '레알 아빌라',
+    'CE Europa': 'CE 에우로파',
+    'Europa': 'CE 에우로파',
     'Arsenal': '아스널',
     'PSV Eindhoven': 'PSV 아인트호벤',
     'AEK Athens': 'AEK 아테네',
@@ -1350,7 +1355,14 @@
   };
   var VENUE_KO = {
     'Santiago Bernabéu': '산티아고 베르나베우',
-    'Estadio Santiago Bernabéu': '산티아고 베르나베우'
+    'Estadio Santiago Bernabéu': '산티아고 베르나베우',
+    'Riazor': '리아소르 (아방카-리아소르)',
+    'Estadio Abanca-Riazor': '리아소르 (아방카-리아소르)',
+    'Municipal Adolfo Suárez': '아돌포 수아레스 시립구장',
+    'Estadio Municipal Adolfo Suárez': '아돌포 수아레스 시립구장',
+    'Nou Sardenya': '노우 사르데냐',
+    'Camp Municipal de Futbol Nou Sardenya': '노우 사르데냐',
+    'La Rosaleda': '라 로살레다'
   };
   var PLAYER_KO = {
     'Kylian Mbappé': '음바페', 'Kylian Mbappe': '음바페', 'Mbappé': '음바페',
@@ -1384,7 +1396,10 @@
     'Marc Cucurella': '쿠쿠레야',
     'Thiago Pitarch': '피타르크',
     'Sergio Mestre': '메스트레',
-    'Diomande': '디오망데'
+    'Diomande': '디오망데',
+    'Ángel Carvajal': '카르바할',
+    'Oscar Naasei Oppong': '나세이',
+    'Oscar Naasei': '나세이'
   };
 
   /* ── 상태 ───────────────────────────────────────────────────────────── */
@@ -2184,6 +2199,17 @@
     appData.results = merged.slice(0, 8);
   }
 
+  var UPCOMING_GRACE_MS = 3 * 3600 * 1000;
+  function isPastMatch(m, nowMs) {
+    var t = new Date(m && m.iso).getTime();
+    if (isNaN(t)) return false;
+    return t + UPCOMING_GRACE_MS <= nowMs;
+  }
+  function pruneUpcoming() {
+    var nowMs = Date.now();
+    appData.upcoming = (appData.upcoming || []).filter(function (m) { return !isPastMatch(m, nowMs); });
+  }
+
   function mergeUpcoming(espnUpcoming) {
     var keyOf = function (m) { return String(m.iso || '').slice(0, 10) + '|' + m.home + '|' + m.away; };
     var map = {};
@@ -2195,7 +2221,9 @@
     });
     var list = order.map(function (k) { return map[k]; });
     list.sort(function (a, b) { return new Date(a.iso) - new Date(b.iso); });
-    appData.upcoming = list;
+    // 이미 시작 후 3시간이 지난 경기는 다가오는 경기에서 자동으로 내린다
+    var nowMs = Date.now();
+    appData.upcoming = list.filter(function (m) { return !isPastMatch(m, nowMs); });
   }
 
   function mergeStandings(rows) {
@@ -2247,7 +2275,7 @@
         .catch(function () { return null; });
     });
 
-    var standJobs = ESPN_LEAGUES.map(function (lg) {
+    var standJobs = ESPN_LEAGUES.filter(function (lg) { return !!lg.standing; }).map(function (lg) {
       return fetchStanding(lg).then(function (row) {
         if (row) { out.standings.push(row); out.any = true; }
       });
@@ -2308,6 +2336,7 @@
     function apply(out) {
       if (out.results.length) mergeResults(out.results);
       if (out.upcoming.length) mergeUpcoming(out.upcoming);
+      pruneUpcoming();
       if (out.standings.length) mergeStandings(out.standings);
       if (out.headlines.length) appData.headlines = out.headlines;
       stamp();
@@ -2449,6 +2478,7 @@
         var parsed = JSON.parse(cached);
         if (parsed && parsed.upcoming && parsed.results) appData = parsed;
       }
+      pruneUpcoming();
       var t = localStorage.getItem(K_TIME);
       if (t) lastUpdated = t;
     } catch (err) { /* 무시 */ }

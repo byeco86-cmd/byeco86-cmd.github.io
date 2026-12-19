@@ -36,12 +36,13 @@ https://byeco86-cmd.github.io/real-madrid/
 ## 데이터
 
 - **내장 스냅샷**: `mini-apps/real-madrid/app.py`의 `DEFAULT_DATA`(일정·결과·뉴스·순위)를 그대로 넣었다. 첫 화면은 이걸로 즉시 뜬다.
-- **내장 라인업**: 최근 결과 4경기(오사수나·아스널·빌바오·소시에다드)의 라인업을 ESPN summary API에서 그대로 받아 `LINEUPS` 객체에 넣었다(2026-12-15 조회). 선발 11명·포메이션·교체·골/도움/카드는 실측값이고, 팀별 골 합계가 최종 스코어와 일치하는 것을 확인했다. **감독 정보는 ESPN에 없어 표기하지 않는다.**
+- **내장 라인업**: 최근 결과 5경기(아빌라·오사수나·아스널·빌바오·소시에다드)의 라인업을 ESPN summary API에서 그대로 받아 `LINEUPS` 객체에 넣었다(2026-12-19 조회). 선발 11명·포메이션·교체·골/도움/카드는 실측값이고, 팀별 골 합계가 최종 스코어와 일치하는 것을 확인했다. **감독 정보는 ESPN에 없어 표기하지 않는다.**
 - **새로고침(↻)**: ESPN 공개 API에서 실시간으로 다시 받는다. 브라우저에서 CORS 허용(`access-control-allow-origin: *`).
-  - 일정·결과: `site.api.espn.com/apis/site/v2/sports/soccer/{esp.1|uefa.champions}/teams/86/schedule`
+  - 일정·결과: `site.api.espn.com/apis/site/v2/sports/soccer/{esp.1|uefa.champions|esp.copa_del_rey}/teams/86/schedule`
   - 순위: `site.api.espn.com/apis/v2/sports/soccer/{esp.1|uefa.champions}/standings`
   - 헤드라인: `site.api.espn.com/apis/site/v2/sports/soccer/esp.1/news`
   - 새 경기 득점자·라인업: `site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event={id}`의 `keyEvents`·`rosters`
+- 다가오는 경기 목록은 시작 시각 + 3시간이 지난 경기를 자동으로 걸러낸다(`pruneUpcoming()` / `mergeUpcoming()`). 같은 이유로 캐시 키(`K_DATA`·`K_TIME`·`K_AT`)는 `v2`다.
 - **새로 받아온 종료 경기**를 누르면 그 자리에서 summary API를 호출해 `rosters`(포메이션·선발·교체 선수·골/카드 이벤트)를 파싱해 피치를 그린다. 라인업이 없는 경기는 **"라인업 정보 없음"**으로 표시한다.
 - 실패해도 에러 화면 없이 마지막 데이터 + "마지막 업데이트" 시각을 보여 준다. 받은 데이터는 `localStorage`에 저장돼 오프라인에서도 첫 화면이 뜬다.
 
@@ -49,5 +50,5 @@ https://byeco86-cmd.github.io/real-madrid/
 
 - 내장 스냅샷을 새로 만들려면 `mini-apps/real-madrid/app.py`의 `DEFAULT_DATA`를 `index.html`의 `EMBEDDED` 객체에 옮겨 적고 `base_updated`를 바꾼다.
 - 내장 라인업을 새로 넣으려면 `EMBEDDED.results`의 각 경기에 `event_id`·`lg`를 적고, `LINEUPS`에 같은 id로 `{event, venue, att, teams:[{side, name, abbr, logo, formation, players:[{j,n,sn,pos,st,g,a,y,r,out,in,forName}]}]}`를 넣는다. `pos`는 ESPN 포지션 약어(G·CD-L·CD-R·LB·RB·LM·RM·CM·AM·AM-L·AM-R·F·CF-L·CF-R)를 쓰면 줄 배치가 자동으로 잡힌다.
-- `sw.js`의 `CACHE` 버전(`rm-board-v2`)을 올리면 폰에 캐시된 옛 화면이 교체된다.
+- `sw.js`의 `CACHE` 버전(`rm-board-v3`)을 올리면 폰에 캐시된 옛 화면이 교체된다.
 - 스타일은 `index.html` 안 `<style>` 한 곳에 있다(라이트/다크 토큰).
