@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>바이코 AI 오피스</title>
 <meta name="theme-color" content="#EEF1F5">
-<meta name="description" content="회장님 전용 AI 오피스 — 회장님·피비서·클부장·그록 차장·지과장·제미대리·피주임·피사원·피인턴·뮤즈1·뮤즈2·키노예1·키노예2·키노예3·버드가 움직이는 5개 층(5F~1F) 본부 맵, 회의실, 대시보드, 캘린더, AI한도, 응모/당첨">
+<meta name="description" content="재영회장 전용 AI 오피스 — 재영회장·피비서·클부장·그록 차장·지과장·제미대리·피주임·피사원·피인턴·뮤즈1·뮤즈2·뮤즈3·키노예1·키노예2·키노예3·버드·하니·나윤·포도가 움직이는 7개 층(6F~B1F) 19명 본부 맵, 회의실, 대시보드, 캘린더, AI한도, 응모/당첨">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="바이코 AI 오피스">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=59">
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=59">
-<link rel="manifest" href="manifest.json?v=59">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=60">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=60">
+<link rel="manifest" href="manifest.json?v=60">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=59">
+<link rel="stylesheet" href="styles.css?v=60">
 </head>
 <body>
 
@@ -22,10 +22,10 @@
 
   <header class="topbar">
     <div class="brand">
-      <div class="logo"><img class="logo-img" src="icon-192.png?v=59" alt="바이코 AI 오피스"></div>
+      <div class="logo"><img class="logo-img" src="icon-192.png?v=60" alt="바이코 AI 오피스"></div>
       <div class="brand-text">
         <h1>바이코 AI 오피스</h1>
-        <p class="brand-sub"><span class="live-dot" aria-hidden="true"></span>회장님 전용</p>
+        <p class="brand-sub"><span class="live-dot" aria-hidden="true"></span>재영회장 전용</p>
       </div>
     </div>
     <div class="top-actions">
@@ -50,17 +50,17 @@
         <div class="mh-row">
           <div class="mh-title">
             <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span>LIVE · 바이코 본부</span>
-            <h2>5개 층(5F~1F) 오피스</h2>
+            <h2>7개 층(6F~B1F) 오피스</h2>
           </div>
           <span class="chip chip-clock" id="clockChip">🕘 --:--</span>
         </div>
         <p class="mh-desc">층을 누르면 엘리베이터로 이동 · 캐릭터를 누르면 지금 하는 일을 알려 줘요.</p>
         <div class="status-chips">
-          <span class="chip chip-green"><span class="live-dot" aria-hidden="true"></span><span id="floorCountChip">5개 층 가동</span></span>
-          <span class="chip" id="onCount">👥 15명 ON</span>
-          <span class="chip chip-floor" id="floorChip">🏢 전체 5개 층</span>
+          <span class="chip chip-green"><span class="live-dot" aria-hidden="true"></span><span id="floorCountChip">7개 층 가동</span></span>
+          <span class="chip" id="onCount">👥 19명 ON</span>
+          <span class="chip chip-floor" id="floorChip">🏢 전체 7개 층</span>
         </div>
-        <p class="map-roster" id="mapRoster">회장님 · 피비서 · 클부장 · 그록 차장 · 지과장 · 제미대리 · 피주임 · 피사원 · 피인턴 · 뮤즈1 · 뮤즈2 · 키노예1 · 키노예2 · 키노예3 · 버드</p>
+        <p class="map-roster" id="mapRoster">재영회장 · 피비서 · 클부장 · 그록 차장 · 지과장 · 제미대리 · 피주임 · 피사원 · 피인턴 · 뮤즈1 · 뮤즈2 · 뮤즈3 · 키노예1 · 키노예2 · 키노예3 · 버드 · 하니 · 나윤 · 포도</p>
       </div>
 
       <div class="map-controls">
@@ -80,16 +80,18 @@
         </div>
         <div class="seg floor-switch" role="group" aria-label="층 선택">
           <button class="seg-btn floor-btn is-on" type="button" data-floor="all" aria-pressed="true">전체</button>
+          <button class="seg-btn floor-btn" type="button" data-floor="6" aria-pressed="false">6F</button>
           <button class="seg-btn floor-btn" type="button" data-floor="5" aria-pressed="false">5F</button>
           <button class="seg-btn floor-btn" type="button" data-floor="4" aria-pressed="false">4F</button>
           <button class="seg-btn floor-btn" type="button" data-floor="3" aria-pressed="false">3F</button>
           <button class="seg-btn floor-btn" type="button" data-floor="2" aria-pressed="false">2F</button>
           <button class="seg-btn floor-btn" type="button" data-floor="1" aria-pressed="false">1F</button>
+          <button class="seg-btn floor-btn" type="button" data-floor="B1" aria-pressed="false">B1F</button>
         </div>
       </div>
 
       <div class="stage-wrap">
-        <div class="office-stage style-basic" id="officeStage" aria-label="지상 5개 층(5F~1F) AI 오피스 건물">
+        <div class="office-stage style-basic" id="officeStage" aria-label="6F~B1F 7개 층 AI 오피스 건물">
           <div class="bld-roof" aria-hidden="true">
             <span class="bld-sign">🏢 바이코 AI 오피스</span>
             <span class="roof-lights"><i></i><i></i><i></i></span>
@@ -97,7 +99,7 @@
           <div class="bld-body">
             <div class="bld-shaft" aria-hidden="true">
               <span class="shaft-rail"></span>
-              <span class="shaft-stops"><i data-stop="5"></i><i data-stop="4"></i><i data-stop="3"></i><i data-stop="2"></i><i data-stop="1"></i></span>
+              <span class="shaft-stops"><i data-stop="6"></i><i data-stop="5"></i><i data-stop="4"></i><i data-stop="3"></i><i data-stop="2"></i><i data-stop="1"></i><i data-stop="B1"></i></span>
               <span class="shaft-car" id="shaftCar">ALL</span>
             </div>
             <div class="bld-floors" id="floorStack"></div>
@@ -113,20 +115,20 @@
       <div class="sec-title-row"><h3 class="sec-title">🆕 새로 만든 앱</h3><span class="muted-sm">폰 홈화면에 추가해서 사용</span></div>
       <div class="mini-list" id="appMini"></div>
 
-      <p class="foot-note">5개 층 · 멤버 <span id="botCount">15</span>명 · 오늘 처리 <strong id="todayCount">–</strong>건 · 데이터는 이 기기에 저장됩니다</p>
+      <p class="foot-note">7개 층 · 멤버 <span id="botCount">19</span>명 · 오늘 처리 <strong id="todayCount">–</strong>건 · 데이터는 이 기기에 저장됩니다</p>
     </section>
 
     <!-- ================= 회의실 ================= -->
     <section class="view" id="view-meeting" data-view="meeting" role="tabpanel" aria-labelledby="tab-meeting" hidden>
       <div class="sec-head">
         <h2>💬 회의실</h2>
-        <p>회장님이 5F 회장·비서 기획실에서 최종 결정을 내리고, 피비서가 보고·기획·조율과 직접 지시 건·문자 본인인증(엠보팅 OTP 등) 대행을 맡습니다(응모 실행 제외 · 토큰 절약). 클부장·그록 차장이 4F 핵심 실무·개발실에서 개발·코드 리뷰·GitHub 동기화를, 지과장·제미대리가 3F 전략 검수실에서 교차 검증·전략을 맡습니다. 2F 작업장은 5인 체제(12/23 12:33 역할 개편 + 12:41 뮤즈2 추가) — 피주임은 네이버 인증 전체(네이버폼·블로그/카페 체험단·댓글·네이버페이·쿠폰)+카카오톡 채널 무료 이벤트+비로그인·구글 로그인 웹폼·퀴즈+1F 4시간 독려, 피사원은 유튜브 커뮤니티·기관 공지 당첨 확인(매일 04:00)+인증·서명·보안문자 고가치 응모+100% 페이백 체험단·선착순 쿠폰+메디잡 감시+지과장 아침 브리핑, 피인턴은 X(@byeco86_jay) 응모 & DM 수령+유튜브·구글 로그인 폼+집컴 게임(제우스·이클립스·로드나인)+이카운트 ERP, 뮤즈1·뮤즈2는 인스타그램·쓰레드(Threads) 응모를 홀수/짝수 번호로 나눠 전담하며(인스타 팔로우 하루 10건 제한 · 계정별 · 노션 선점표로 중복 방지), 합산 하루 팔로우 20건까지 진행합니다. 1F 응모실은 키노예1(무인증 웹폼·퀴즈 + 서울시 엠보팅 시범 전담)·키노예2(무인증 웹폼·퀴즈 + 디시인사이드·에펨코리아 등 커뮤니티 이벤트 전담)·키노예3(X·타플랫폼)이 맡고, 버드(네이버 AI)는 응모 제출에서 빠져 네이버 리서치·후보 발굴 4종(블로그·카페·폼 후보 발굴 / 쇼핑 최저가·핫딜 / 과천·아이 플레이스 / 네이버 뉴스 요약)을 전담합니다.</p>
+        <p>재영회장이 5F 회장·비서 기획실에서 최종 결정을 내리고, 피비서가 보고·기획·조율과 직접 지시 건·문자 본인인증(엠보팅 OTP 등) 대행을 맡습니다(응모 실행 제외 · 토큰 절약). 6F 펜트하우스는 하니·나윤·포도(나윤비서)가 상주합니다. 클부장·그록 차장이 4F 핵심 실무·개발실에서 개발·코드 리뷰·GitHub 동기화를, 지과장·제미대리가 3F 전략 검수실에서 교차 검증·전략을 맡습니다. 2F 작업장은 3인 체제(12/24 07:39 개편) — 피주임은 네이버 인증 전체(네이버폼·블로그/카페 체험단·댓글·네이버페이·쿠폰)+카카오톡 채널 무료 이벤트+과천토리유치원+1F 4시간 독려(집컴 원격 23:59~익일 02:00 전), 피사원은 인증·고효율 응모+100% 페이백 체험단·선착순 쿠폰+메디잡 감시·지과장 아침 브리핑+쥬베뉴, 피인턴은 X(@byeco86_jay) 전담 하루 300건 목표(08:00·11:00·14:00·17:00·20:00 5회 분산·DM·알림 당첨 확인)+집컴 원격 게임 3종(02:05~23:59 전)+이카운트 ERP를 맡습니다. 1F SNS 응모실은 뮤즈1(인스타그램 전담)·뮤즈2(쓰레드 전담)·뮤즈3(엑스 전담, 신규)이 맡고, B1F 잡일담당은 키노예1(무인증 웹폼·퀴즈 + 서울시 엠보팅 시범 전담)·키노예2(무인증 웹폼·퀴즈 + 디시인사이드·에펨코리아 등 커뮤니티 이벤트 전담)·키노예3(X·타플랫폼)이 맡으며, 버드(네이버 AI)는 응모 제출에서 빠져 네이버 리서치·후보 발굴 4종(블로그·카페·폼 후보 발굴 / 쇼핑 최저가·핫딜 / 과천·아이 플레이스 / 네이버 뉴스 요약)을 전담합니다.</p>
       </div>
 
       <div class="card chain-card">
         <div class="card-head">
           <h3>지휘 체계</h3>
-          <span class="muted-sm">회장님 &gt; 피비서 &gt; 클부장 &gt; 그록 차장 &gt; 지과장 &gt; 제미대리 &gt; 피주임 &gt; 피사원 &gt; 피인턴 &gt; 뮤즈1 · 뮤즈2 · 키노예1·2·3 · 버드(네이버 AI · 1F)</span>
+          <span class="muted-sm">재영회장 &gt; 피비서 &gt; 클부장 &gt; 그록 차장 &gt; 지과장 &gt; 제미대리 &gt; 피주임 &gt; 피사원 &gt; 피인턴 &gt; 뮤즈1 · 뮤즈2 · 뮤즈3(1F SNS 응모실) · 키노예1·2·3 · 버드(B1F 잡일담당) · 하니 · 나윤 · 포도(6F 펜트하우스)</span>
         </div>
         <div class="chain-strip" id="chainStrip" aria-label="지휘 체계"></div>
       </div>
@@ -157,7 +159,7 @@
           <span class="pill pill-amber">검증 게이트 ON</span>
         </div>
         <div class="pipe" id="pipe"></div>
-        <p class="foot-note">제미대리 수집·사전검증 → 피사원 실행 → 제미대리 사후검수 → 클부장 총괄(그록 차장 교차 확인). 검증(3F)과 실행(2F 작업장·1F 응모실)을 나누고 개발(4F)을 따로 두어 자기 검증을 막습니다.</p>
+        <p class="foot-note">제미대리 수집·사전검증 → 피사원 실행 → 제미대리 사후검수 → 클부장 총괄(그록 차장 교차 확인). 검증(3F)과 실행(2F 작업장·1F SNS 응모실·B1F 잡일담당)을 나누고 개발(4F)을 따로 두어 자기 검증을 막습니다.</p>
       </div>
 
       <div class="card">
@@ -170,7 +172,7 @@
 
       <div class="card">
         <div class="card-head">
-          <h3>회장님 지시·메모</h3>
+          <h3>재영회장 지시·메모</h3>
           <button class="btn-ghost" id="btnExport" type="button">JSON 내보내기</button>
         </div>
         <div class="memo-form">
@@ -309,7 +311,7 @@
       </div>
 
       <div class="entries-summary" id="entriesSummary"></div>
-      <p class="eff-note" id="entryGoalNote">🎯 12/23 12:41 기준 — 누적 4,606건 = 2F 3,928건(피주임 651 · 피사원 1,699 · 피인턴 1,578 · 뮤즈1 0 · 뮤즈2 0) + 1F 516건(키노예1 150 · 키노예2 91 · 키노예3 205 · 버드 70) + 본체 162건. 12/23 12:33 역할 개편 + 12:41 뮤즈2 추가: 2F 5인(피주임 — 네이버 인증 전체+카카오톡 채널 무료 이벤트+비로그인·구글 로그인 웹폼·퀴즈+1F 4시간 독려 / 피사원 — 유튜브 커뮤니티·기관 공지 당첨 확인(매일 04:00)+인증·서명·보안문자 고가치 응모+100% 페이백 체험단·선착순 쿠폰+메디잡 감시+지과장 아침 브리핑 / 피인턴 — X(@byeco86_jay) 응모 & DM 수령+유튜브·구글 로그인 폼+집컴 게임(제우스·이클립스·로드나인)+이카운트 ERP / 뮤즈1·뮤즈2 — 인스타그램·쓰레드(Threads) 2인 분담(홀수/짝수 번호 · 인스타 팔로우 하루 10건 제한 · 계정별 · 합산 20건) · 12/23 합류 · 대기 27건 · 겹치지 않게 선점 관리), 1F 4인(키노예1 — 무인증 웹폼·퀴즈 + 서울시 엠보팅 시범 전담 / 키노예2 — 무인증 웹폼·퀴즈 + 디시인사이드·에펨코리아 등 커뮤니티 이벤트 전담 / 키노예3 — X·타플랫폼 / 버드 — 응모 제출 배제 → 네이버 리서치·후보 발굴 4종: 블로그·카페·폼 후보 발굴 / 쇼핑 최저가·핫딜 / 과천·아이 플레이스 / 네이버 뉴스 요약). 번호 분리 010-3711-8587(키노예1·3) / 010-8031-8576(키노예2). 오늘 응모 14건(피사원 04·06시) · 12/23 05:45 기준 키노예1·키노예2·키노예3 각 0/170건(기본 50 + 매시간 +20) · 당첨 17건 · 수령 7건.</p>
+      <p class="eff-note" id="entryGoalNote">🎯 12/24 07:45 기준 — 누적 4,882건 = 2F 4,184건(피주임 679 · 피사원 1,790 · 피인턴 1,715) + 1F SNS 응모실 0건(뮤즈1 0 · 뮤즈2 0 · 뮤즈3 0) + B1F 536건(키노예1 150 · 키노예2 91 · 키노예3 225 · 버드 70) + 본체 162건. 12/24 07:39 6F~B1F 7개 층 19명 개편: 6F 펜트하우스(하니·나윤·포도) / 5F 회장·비서 기획실(재영회장·피비서) / 4F 핵심 실무·개발실(클부장·그록 차장) / 3F 전략 검수실(지과장·제미대리) / 2F 3인(피주임 — 네이버 인증 전체·카카오톡 채널·과천토리유치원·1F 4시간 독려 · 집컴 원격 23:59~02:00 전 / 피사원 — 인증·고효율 응모·체험단·쿠폰·메디잡·지과장 아침 브리핑·쥬베뉴 / 피인턴 — X(@byeco86_jay) 전담 하루 300건 목표 · 집컴 원격 게임 3종 02:05~23:59 전 · 이카운트 ERP) / 1F SNS 응모실(뮤즈1 인스타 · 뮤즈2 쓰레드 · 뮤즈3 엑스) / B1F 잡일담당(키노예1 — 서울시 엠보팅 시범 전담 / 키노예2 — 디시·에펨 커뮤니티 / 키노예3 — X·타플랫폼 / 버드 — 네이버 리서치·후보 발굴 4종). 번호 분리 010-3711-8587(키노예1·3) / 010-8031-8576(키노예2). 오늘 응모 154건(피사원 22 · 피주임 5 · 피인턴 밤샘 X 107 · 키노예3 20) · 12/24 05:46 기준 키노예1 0/170 · 키노예2 0/170 · 키노예3 20/170 · 당첨 18건(「한글로 5개국어 물려준 엄마이야기」 도서 포함) · 수령 8건.</p>
 
       <div class="card">
         <div class="card-head">
@@ -353,7 +355,7 @@
     <section class="view" id="view-money" data-view="money" role="tabpanel" aria-labelledby="tab-money" hidden>
       <div class="sec-head">
         <h2>💰 수익화 8대 트랙</h2>
-        <p>트랙별 예상 수익·자본·리스크·주간 체크리스트와 회장님 결정 대기 항목.</p>
+        <p>트랙별 예상 수익·자본·리스크·주간 체크리스트와 재영회장 결정 대기 항목.</p>
       </div>
 
       <div class="money-summary" id="moneySummary"></div>
@@ -364,7 +366,7 @@
 
       <div class="card decide-card" id="decideCard">
         <div class="card-head">
-          <h3>👑 회장님 의사결정 대기</h3>
+          <h3>👑 재영회장 의사결정 대기</h3>
           <span class="pill pill-amber" id="decidePill">대기</span>
         </div>
         <div class="decide-list" id="decisionList"></div>
@@ -407,9 +409,9 @@
   </nav>
 
   <footer class="app-foot">
-    <span>바이코 AI 오피스 v59</span>
+    <span>바이코 AI 오피스 v60</span>
     <span class="dot-sep" aria-hidden="true">·</span>
-    <span>회장님 · 피비서 · 클부장 · 그록 차장 · 지과장 · 제미대리 · 피주임 · 피사원 · 피인턴 · 뮤즈1 · 뮤즈2 · 키노예1 · 키노예2 · 키노예3 · 버드</span>
+    <span>재영회장 · 피비서 · 클부장 · 그록 차장 · 지과장 · 제미대리 · 피주임 · 피사원 · 피인턴 · 뮤즈1 · 뮤즈2 · 뮤즈3 · 키노예1 · 키노예2 · 키노예3 · 버드 · 하니 · 나윤 · 포도</span>
   </footer>
 </div>
 
@@ -426,7 +428,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="seed.js?v=59"></script>
-<script src="app.js?v=59"></script>
+<script src="seed.js?v=60"></script>
+<script src="app.js?v=60"></script>
 </body>
 </html>
