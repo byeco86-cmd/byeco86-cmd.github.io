@@ -158,14 +158,20 @@
       suit: "#3FCDA0", suitLight: "#57DDB2", lapel: "#78E9C8", trouser: "#2BB98C",
       shirt: "#FFFFFF", tie: "#0C7A55", tieStyle: "necktie"
     },
-    /* 2F 뮤즈 — 인스타그램·쓰레드 전담 (v58 · 연분홍 사슴 · 라즈베리 정장) */
-    muse: {
+    /* 2F 뮤즈1 — 인스타그램·쓰레드 홀수 번호 전담 (v58 · 연분홍 사슴 · 라즈베리 정장) */
+    muse1: {
       fur: "#F6E0E8", furDark: "#C99BAE", furLight: "#FFF8FB", cheek: "#F2A9BE", nose: "#A65A76",
       suit: "#7A2E5A", suitLight: "#963D74", lapel: "#B25592", trouser: "#5E2246",
       shirt: "#FFFFFF", tie: "#F3B5CE", tieStyle: "necktie"
+    },
+    /* 2F 뮤즈2 — 인스타그램·쓰레드 짝수 번호 전담 (v59 · 라벤더 사슴 · 보라 정장) */
+    muse2: {
+      fur: "#E7E1F6", furDark: "#A99BCB", furLight: "#FBF9FF", cheek: "#C7B6E8", nose: "#6F5A9C",
+      suit: "#3E3370", suitLight: "#54459A", lapel: "#6D5CB8", trouser: "#2E2557",
+      shirt: "#FFFFFF", tie: "#C9B8F0", tieStyle: "necktie"
     }
   };
-  var EAR = { captain: "tiger", p1: "shiba", p2: "rabbit", p0: "bear", p4: "fox", p3: "squirrel", p5: "wolf", p6: "penguin", p7: "hamster", k1: "cat", k2: "mouse", k3: "hamster", bird: "bird", muse: "deer" };
+  var EAR = { captain: "tiger", p1: "shiba", p2: "rabbit", p0: "bear", p4: "fox", p3: "squirrel", p5: "wolf", p6: "penguin", p7: "hamster", k1: "cat", k2: "mouse", k3: "hamster", bird: "bird", muse1: "deer", muse2: "deer" };
 
   /* 직급별 수트 디테일 — 라펠·조끼·단추·포켓스퀘어·커프스 (회장님 호랑이는 별도 룩 유지) */
   var SUIT = {
@@ -181,7 +187,8 @@
     k2: { lapel: "notch", vest: false, db: false, sheen: "#8FC9BC", pin: "silver", square: "#E6F5F0", squareEdge: "#8FBDB2", cuff: "#CFE8E1", watch: null, buttons: "silver" },
     k3: { lapel: "shawl", vest: false, db: false, sheen: "#E0A9B8", pin: "pearl", square: "#FBEDF1", squareEdge: "#C08E9C", cuff: "#EBCBD3", watch: null, buttons: "pale" },
     bird: { lapel: "peak", vest: false, db: false, sheen: "#E4FFF4", pin: "silver", square: "#FFFFFF", squareEdge: "#4EC9A0", cuff: "#DCFFF0", watch: null, buttons: "pale" },
-    muse: { lapel: "peak", vest: false, db: false, sheen: "#F2B8D0", pin: "pearl", square: "#FDEFF5", squareEdge: "#D7A8C0", cuff: "#F3D3E0", watch: null, buttons: "silver" }
+    muse1: { lapel: "peak", vest: false, db: false, sheen: "#F2B8D0", pin: "pearl", square: "#FDEFF5", squareEdge: "#D7A8C0", cuff: "#F3D3E0", watch: null, buttons: "silver" },
+    muse2: { lapel: "peak", vest: false, db: false, sheen: "#CFC0F0", pin: "silver", square: "#F4F0FF", squareEdge: "#B9A8E0", cuff: "#DCD2F5", watch: null, buttons: "silver" }
   };
   var PIN_COL = { gold: "#E9C46A", silver: "#D2DCE6", pale: "#DFF7EE", pearl: "#FBF3F7" };
   var BTN_COL = { gold: "#E2BC5C", silver: "#C2CCD6", pale: "#5D6B80" };
@@ -190,7 +197,7 @@
   function suitSvg(kind, a, id) {
     var c = SUIT[id] || SUIT.p2;
     var s = [];
-    var btn = id === "p3" || id === "p4" || id === "p6" || id === "p2" || id === "p7" || id === "muse" ? a.suitLight : (BTN_COL[c.buttons] || a.suitLight);
+    var btn = id === "p3" || id === "p4" || id === "p6" || id === "p2" || id === "p7" || id === "muse1" || id === "muse2" ? a.suitLight : (BTN_COL[c.buttons] || a.suitLight);
 
     /* 재킷 실루엣 — 어깨는 각지게, 허리는 조이게, 밑단은 살짝만 퍼지게 */
     s.push('<path d="M17.3 40.5C18.6 37.4 20.2 36.1 22.4 36.0L33.6 36.0C35.8 36.1 37.4 37.4 38.7 40.5' +
@@ -668,8 +675,8 @@
         '<circle cx="28.8" cy="45.6" r="1.05" fill="#7FB3DC"/>' +
         '<path d="M27.4 47.4h2.8M27.4 48.2h2.2" stroke="#9AA9B8" stroke-width=".45" stroke-linecap="round"/>' +
         '<path d="M31.8 43.4 36.0 43.8 35.8 45.4 31.6 45.0Z" fill="#000" opacity=".08"/>');
-    } else if (id === "muse") {
-      /* 뮤즈 — 하트 라펠 핀 · 스마트폰(인스타·쓰레드) · 이마 무늬 */
+    } else if (id === "muse1" || id === "muse2") {
+      /* 뮤즈1·뮤즈2 — 하트 라펠 핀 · 스마트폰(인스타·쓰레드) · 이마 무늬 */
       s.push('<ellipse cx="25.2" cy="18.4" rx="1.3" ry="1.9" fill="#FFF8FB" opacity=".9" transform="rotate(-18 25.2 18.4)"/>' +
         '<ellipse cx="30.8" cy="18.4" rx="1.3" ry="1.9" fill="#FFF8FB" opacity=".9" transform="rotate(18 30.8 18.4)"/>' +
         '<path d="M20.6 42.4c.5-.7 1.5-.5 1.7.2.2-.7 1.2-.9 1.7-.2.5.8-.3 1.7-1.7 2.8-1.4-1.1-2.2-2-1.7-2.8z" fill="#FF7FA8" stroke="#D95D88" stroke-width=".3"/>' +
@@ -1076,7 +1083,7 @@
       }).join("") + '</ol><p class="eff-note">' + esc(p.note || "") + '</p>';
   }
 
-  var WHO = { p0: "클부장", p1: "피비서", p2: "피사원", p3: "제미대리", p4: "지과장", p5: "그록 차장", p6: "피주임", p7: "피인턴", muse: "뮤즈", captain: "회장님" };
+  var WHO = { p0: "클부장", p1: "피비서", p2: "피사원", p3: "제미대리", p4: "지과장", p5: "그록 차장", p6: "피주임", p7: "피인턴", muse1: "뮤즈1", muse2: "뮤즈2", captain: "회장님" };
 
   function renderLogs() {
     var box = $("#logList");
@@ -1400,7 +1407,7 @@
     var tb = e && e.todayBy;
     if (!tb) return "오늘 응모 (1F 하루 " + ((e && e.dailyGoal) || 240) + "건 목표)";
     var parts = [];
-    ["p6", "p2", "p7", "muse", "k1", "k2", "k3"].forEach(function (id) {
+    ["p6", "p2", "p7", "muse1", "muse2", "k1", "k2", "k3"].forEach(function (id) {
       if (tb[id] === null || tb[id] === undefined) return;
       var t = teamById(id);
       parts.push((t ? t.name : id) + " " + tb[id]);
@@ -1968,7 +1975,7 @@
     "5": [[46, 74], [57, 78], [66, 72], [52, 82]],
     "4": [[24, 76], [36, 80], [64, 74], [75, 78]],
     "3": [[38, 78], [50, 74], [60, 80], [45, 84]],
-    "2": [[28, 68], [50, 69], [73.3, 73], [62.5, 74.5]],
+    "2": [[26, 68], [38.5, 72.5], [50, 69], [62, 74], [74.5, 73]],
     "1": [[30, 68], [47, 71], [64, 69], [42, 76], [77, 64]]
   };
   /* 좌표는 바닥 배경 이미지에 그려진 3D 책상·의자 위치에 맞춰 둡니다 (책상 앞·옆에 서는 구도)
@@ -1978,7 +1985,7 @@
     captain: [68.3, 78.4], p1: [39.0, 76.9],
     p0: [33.0, 60.0], p5: [63.4, 67.0],
     p4: [34.0, 60.0], p3: [67.0, 72.2],
-    p6: [28.0, 68.0], p2: [50.0, 69.0], p7: [73.3, 73.0], muse: [62.5, 74.5],
+    p6: [26.0, 68.0], p2: [50.0, 69.0], p7: [74.5, 73.0], muse1: [62.0, 74.0], muse2: [38.5, 72.5],
     k1: [30.0, 68.0], k2: [47.0, 71.0], k3: [64.0, 69.0], bird: [77.0, 64.0]
   };
   /* 각자 자기 자리 곁 바닥 여백을 오가며 걷습니다 — 3F·4F 중앙 라운지 테이블·스툴과
@@ -1990,10 +1997,11 @@
     p5: [[63.4, 67.0], [61.9, 69.8], [65.2, 68.6], [62.6, 63.6]],
     p4: [[34.0, 60.0], [31.0, 62.4], [35.4, 63.2], [32.0, 57.6]],
     p3: [[67.0, 72.2], [63.8, 74.6], [68.4, 74.0], [64.6, 69.9]],
-    p6: [[28.0, 68.0], [24.6, 70.4], [31.4, 69.6], [26.4, 67.6]],
+    p6: [[26.0, 68.0], [23.6, 70.4], [30.4, 69.6], [25.4, 67.6]],
     p2: [[50.0, 69.0], [46.4, 71.2], [53.6, 70.2], [48.6, 68.0]],
-    p7: [[73.3, 73.0], [72.2, 71.8], [77.0, 72.8], [74.0, 74.8]],
-    muse: [[62.5, 74.5], [59.8, 76.6], [65.4, 76.2], [60.4, 72.2]],
+    p7: [[74.5, 73.0], [73.0, 71.8], [77.2, 72.8], [75.0, 74.8]],
+    muse1: [[62.0, 74.0], [59.4, 76.0], [64.8, 75.8], [60.2, 71.8]],
+    muse2: [[38.5, 72.5], [35.8, 74.8], [41.2, 74.4], [38.8, 70.2]],
     k1: [[30.0, 68.0], [27.4, 70.8], [33.6, 70.2], [28.6, 65.6]],
     k2: [[47.0, 71.0], [43.8, 73.6], [50.4, 72.6], [45.4, 68.8]],
     k3: [[64.0, 69.0], [60.8, 71.6], [67.4, 70.8], [62.4, 66.8]],
@@ -2009,7 +2017,8 @@
     p6: ["🦜 네이버 인증 전체 전담", "💛 카카오톡 채널 무료 이벤트", "📝 비로그인·구글 로그인 웹폼·퀴즈", "📣 1F 4시간 독려"],
     p2: ["🏆 04:00 당첨 확인(유튜브·기관 공지)", "🎯 인증·서명·보안문자 고가치 응모", "🛒 100% 페이백 체험단·선착순 쿠폰", "💼 메디잡 감시·지과장 아침 브리핑"],
     p7: ["🐦 X(@byeco86_jay) 응모 & DM 수령", "▶️ 유튜브·구글 로그인 폼", "🎮 집컴 게임(제우스·이클립스·로드나인)", "🧾 이카운트 ERP 전담"],
-    muse: ["🎨 인스타그램 응모 전담", "🧵 쓰레드(Threads) 응모 전담", "📥 12/23 합류 · 대기 27건", "📝 노션 작업실 체크"],
+    muse2: ["🎨 인스타그램 짝수 번호 담당", "🧵 쓰레드 짝수 번호 담당", "⏳ 팔로우 하루 10건 제한", "🤝 뮤즈1과 선점표 관리"],
+    muse1: ["🎨 인스타그램 홀수 번호 담당", "🧵 쓰레드 홀수 번호 담당", "⏳ 팔로우 하루 10건 제한", "🤝 뮤즈2와 선점표 관리"],
     k1: ["🔑 010-3711-8587 · 4시간 50건", "🗳️ 서울시 엠보팅 시범 전담", "🎟️ 무인증 웹폼·퀴즈 응모", "📨 노션 완료 보고"],
     k2: ["🔑 010-8031-8576 · 4시간 50건", "💬 디시·에펨 커뮤니티 전담", "🎟️ 무인증 웹폼·퀴즈 응모", "📨 노션 완료 보고"],
     k3: ["🔑 010-3711-8587 · 4시간 50건", "🐦 X·타플랫폼 대량 응모", "🎟️ 번호 010-3711-8587", "📨 노션 완료 보고"],
@@ -2032,7 +2041,8 @@
       p2: ["🏆 04:00 당첨 확인(유튜브·기관 공지)", "🎯 인증·서명·보안문자 고가치 응모", "🛒 100% 페이백 체험단·선착순 쿠폰", "💼 메디잡 감시·지과장 아침 브리핑"],
       p6: ["🦜 네이버 인증 전체 전담", "💛 카카오톡 채널 무료 이벤트", "📝 비로그인·구글 로그인 웹폼·퀴즈", "📣 1F 4시간 독려"],
       p7: ["🐦 X(@byeco86_jay) 응모 & DM 수령", "▶️ 유튜브·구글 로그인 폼", "🎮 집컴 게임(제우스·이클립스·로드나인)", "🧾 이카운트 ERP 전담"],
-      muse: ["🎨 인스타그램 응모 전담", "🧵 쓰레드(Threads) 응모 전담", "📥 12/23 합류 · 대기 27건", "📝 노션 작업실 체크"]
+      muse1: ["🎨 인스타그램 홀수 번호 담당", "🧵 쓰레드 홀수 번호 담당", "⏳ 팔로우 하루 10건 제한", "🤝 뮤즈2와 선점표 관리"],
+      muse2: ["🎨 인스타그램 짝수 번호 담당", "🧵 쓰레드 짝수 번호 담당", "⏳ 팔로우 하루 10건 제한", "🤝 뮤즈1과 선점표 관리"]
     },
     "1": {
       k1: ["🔑 010-3711-8587 · 4시간 50건", "🗳️ 서울시 엠보팅 시범 전담", "🎟️ 무인증 웹폼·퀴즈 응모", "📨 노션 완료 보고"],
